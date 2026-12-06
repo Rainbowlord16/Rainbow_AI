@@ -25,7 +25,8 @@ async function getLatestRelease() {
   if (!release.tag_name || !asset?.browser_download_url) {
     throw new Error("The latest web update is not ready yet.");
   }
-  return { version: release.tag_name, url: asset.browser_download_url };
+  const nativeVersion = release.body?.match(/Native version:\\s*([0-9.]+)/i)?.[1] || "1.0.1";
+  return { version: release.tag_name, url: asset.browser_download_url, nativeVersion };
 }
 
 async function updateNativeApp() {
@@ -38,7 +39,19 @@ async function updateNativeApp() {
   const active = current?.bundle;
   const activeVersion =
     active?.version ||
-    (active?.id === "builtin" ? "1.0.0" : null);
+    (active?.id === "builtin" ? "1.0.1" : null);
+  const installedNativeVersion = current?.native?.version || "1.0.1";
+  const apkLink = document.getElementById("appUpdateDownloadLink");
+
+  if (installedNativeVersion !== latest.nativeVersion) {
+    if (apkLink) {
+      apkLink.href = `https://github.com/Rainbowlord16/Rainbow_AI/releases/download/android-v${latest.nativeVersion}/rainbow-ai-android.apk`;
+      apkLink.hidden = false;
+    }
+    setStatus("APK required", `Native version ${latest.nativeVersion} is required. Use the Download APK update link.`);
+    return;
+  }
+  if (apkLink) apkLink.hidden = true;
 
   if (activeVersion === latest.version) {
     setStatus("Up to date", "Rainbow AI is already using the latest web bundle.");
@@ -128,4 +141,6 @@ document.addEventListener("DOMContentLoaded", () => {
   control.addEventListener("click", handleUpdateClick);
   if (isNative) setStatus("App updates", "Check for a new Rainbow AI web bundle.");
   else setStatus("Website updates", "Refresh the latest Rainbow AI website files.");
+  const apkLink = document.getElementById("appUpdateDownloadLink");
+  if (apkLink) apkLink.hidden = true;
 });
