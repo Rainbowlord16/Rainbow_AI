@@ -25,7 +25,7 @@ async function getLatestRelease() {
   if (!release.tag_name || !asset?.browser_download_url) {
     throw new Error("The latest web update is not ready yet.");
   }
-  const nativeVersion = release.body?.match(/Native version:\\s*([0-9.]+)/i)?.[1] || "1.0.1";
+  const nativeVersion = release.body?.match(/Native version:\s*([0-9.]+)/i)?.[1] || "1.0.1";
   return { version: release.tag_name, url: asset.browser_download_url, nativeVersion };
 }
 
