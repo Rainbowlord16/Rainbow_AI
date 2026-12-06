@@ -44,8 +44,24 @@ async function updateNativeApp() {
   const apkLink = document.getElementById("appUpdateDownloadLink");
 
   if (installedNativeVersion !== latest.nativeVersion) {
+    const apkReleaseResponse = await fetch(
+      `https://api.github.com/repos/Rainbowlord16/Rainbow_AI/releases/tags/android-v${latest.nativeVersion}`,
+      { cache: "no-store", headers: { Accept: "application/vnd.github+json" } }
+    );
+    if (!apkReleaseResponse.ok) {
+      if (apkLink) apkLink.hidden = true;
+      setStatus("APK building", `Native version ${latest.nativeVersion} is required, but its APK has not been published yet.`);
+      return;
+    }
+    const apkRelease = await apkReleaseResponse.json();
+    const apkAsset = apkRelease.assets?.find(item => item.name === "rainbow-ai-android.apk");
+    if (!apkAsset?.browser_download_url) {
+      if (apkLink) apkLink.hidden = true;
+      setStatus("APK pending", "The native APK release exists, but its download asset is not ready yet.");
+      return;
+    }
     if (apkLink) {
-      apkLink.href = `https://github.com/Rainbowlord16/Rainbow_AI/releases/download/android-v${latest.nativeVersion}/rainbow-ai-android.apk`;
+      apkLink.href = apkAsset.browser_download_url;
       apkLink.hidden = false;
     }
     setStatus("APK required", `Native version ${latest.nativeVersion} is required. Use the Download APK update link.`);
