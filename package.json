@@ -1,0 +1,19 @@
+{
+  "name": "rainbow-ai-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor packaging for the Rainbow AI web workspace",
+  "scripts": {
+    "build:mobile": "node scripts/build-mobile.mjs",
+    "cap:sync": "npm run build:mobile && cap sync",
+    "cap:android": "npm run build:mobile && cap sync android",
+    "cap:ios": "npm run build:mobile && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "typescript": "^5.9.3"
+  }
+}
