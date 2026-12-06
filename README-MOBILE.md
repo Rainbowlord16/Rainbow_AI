@@ -70,11 +70,11 @@ Rainbow AI uses a hybrid update path so normal interface improvements do not req
 
 - **Website/PWA:** the in-app **Update app** control checks the service worker and refreshes the latest website files. The service worker uses a network-first strategy with a cached app-shell fallback for offline startup.
 - **Android/iOS native shell:** the same control checks the latest public GitHub Release, downloads the versioned `rainbow-ai-web-bundle.zip`, and applies the web bundle through the open-source Capacitor Updater plugin. The updater confirms successful startup and can roll back a failed bundle.
-- **Native-only changes:** changes to Capacitor, native plugins, permissions, or platform projects still require a new APK/IPA. Ordinary HTML, CSS, JavaScript, and image changes publish as live web updates and do not trigger a native build.
+- **Native-only changes:** changes to Capacitor, native plugins, permissions, or platform projects still require a new APK/IPA. The updater compares the installed native version with the version required by the latest web bundle; if they differ, it reveals a direct **Download APK update** link. Ordinary HTML, CSS, JavaScript, and image changes publish as live web updates and do not trigger a native build.
 
 Live bundles are hosted as GitHub Release assets. Rainbow AI does not use a Capgo Cloud account or send updater statistics to Capgo. Updates require an internet connection; the last working local bundle remains available offline. Chats and settings remain in the app's existing local storage.
 
-The Android workflow now runs for native-shell dependency/configuration changes or manual dispatch, not for routine frontend edits. The first APK containing the updater is a one-time installation step; later frontend updates use the in-app button.
+The Android workflow now runs for native-shell dependency/configuration changes or manual dispatch, not for routine frontend edits. It publishes the debug APK both as an Actions artifact and as a versioned GitHub Release asset for the in-app APK link. The first APK containing the updater is a one-time installation step; later frontend updates use the in-app button.
 
 ## Connect the AI backend
 
