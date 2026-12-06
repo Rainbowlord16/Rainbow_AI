@@ -36,7 +36,7 @@ button, [role="button"] {
   -webkit-tap-highlight-color: transparent;
 }
 button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active {
-  transform: translateY(1px);
+  filter: brightness(.97);
 }
 button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
 input:focus-visible, textarea:focus-visible, select:focus-visible {
