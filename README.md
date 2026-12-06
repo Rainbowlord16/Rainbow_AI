@@ -13,6 +13,12 @@ Rainbow AI is a connected set of browser-based tools built around one shared wor
 
 The shared `rainbow-ecosystem.css` and `rainbow-ecosystem.js` files provide consistent navigation and contextual handoff between the tools. The **Ask Rainbow** action prepares a prompt containing the current page context in the main workspace; it does not send the prompt automatically.
 
+## Mobile app
+
+The main Rainbow AI workspace can also be installed as a PWA or packaged for Android and iOS with Capacitor. The mobile bundle includes the existing portal, workspace, Language Book, and Calculator pages while keeping the model gateway as a separate backend service.
+
+See [README-MOBILE.md](README-MOBILE.md) for PWA installation, Android APK builds, iOS setup, and device gateway configuration.
+
 ## Rainbow AI workspace
 
 The main workspace includes:
