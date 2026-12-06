@@ -1,0 +1,74 @@
+/* Rainbow AI spacing refinement.
+   Keeps the established phone and desktop behavior while giving tablet screens
+   the same deliberate, compact rhythm used in Duck Quack's tablet layout. */
+:root {
+  --rw-space-gutter: clamp(12px, 2vw, 20px);
+  --rw-space-panel: clamp(10px, 1.5vw, 16px);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .workspace-header {
+    gap: 8px 12px !important;
+    padding: 10px 16px !important;
+  }
+  .header-left,
+  .header-center,
+  .header-right {
+    min-width: 0;
+  }
+  .header-right { gap: 7px !important; }
+  .chat-scroll-container {
+    padding: 18px var(--rw-space-gutter) 20px !important;
+  }
+  .chat-stream-inner {
+    width: min(100%, 880px) !important;
+    gap: 18px !important;
+  }
+  .welcome-screen {
+    width: min(100%, 760px) !important;
+    padding: 20px 12px !important;
+    gap: 18px !important;
+  }
+  .welcome-capabilities { gap: 9px !important; }
+  .starter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+  .starter-card {
+    padding: 14px 15px !important;
+    gap: 9px !important;
+  }
+  .composer-region {
+    padding: 9px 16px max(12px, var(--rw-safe-bottom)) !important;
+  }
+  .composer-container { width: min(100%, 880px) !important; }
+  .composer-box { padding: 10px 12px !important; }
+  .composer-toolbar { gap: 9px !important; }
+  .modal-backdrop { padding: 14px !important; }
+  .modal-dialog,
+  .modal-panel {
+    width: min(100%, 760px) !important;
+    max-height: calc(100dvh - 28px - var(--rw-safe-top) - var(--rw-safe-bottom)) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .chat-scroll-container {
+    padding-inline: max(10px, var(--rw-safe-left)) max(10px, var(--rw-safe-right));
+  }
+  .chat-stream-inner { gap: 14px !important; }
+  .composer-region {
+    padding-inline: max(8px, var(--rw-safe-left)) max(8px, var(--rw-safe-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .chat-scroll-container { padding-inline: clamp(20px, 3vw, 36px); }
+  .composer-region { padding-inline: clamp(18px, 2vw, 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-scroll-container,
+  .composer-region,
+  .starter-card { scroll-behavior: auto !important; }
+}
