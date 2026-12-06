@@ -9734,5 +9734,60 @@ body { overflow: hidden; }
   window.addEventListener("pageshow",render);
 })();
 </script>
+<!-- RAINBOW_STARTER_PROMPTS_REPAIR_V2 -->
+<script>
+/* RAINBOW_STARTER_PROMPTS_REPAIR_V2: independent welcome-screen prompt renderer */
+(() => {
+  "use strict";
+  const items = [
+    ["Explain a difficult topic","Explain a difficult topic in simple steps, with a clear example. Check my understanding as we go."],
+    ["Help me write code","Help me write and debug code. Ask for missing requirements first, then explain the solution and tests."],
+    ["Plan a project","Help me plan a project with milestones, dependencies, risks, and practical next actions."],
+    ["Summarize and analyze","Give me a structured summary, key insights, important details, and open questions."],
+    ["Brainstorm creative ideas","Generate several original ideas for my goal, explore different directions, and develop the strongest ones."],
+    ["Research a topic","Prepare a balanced research brief. Separate verified facts from assumptions and highlight what needs checking."]
+  ];
+  const grid=document.getElementById("starterPromptsGrid");
+  if(!grid)return;
+  let offset=0;
+  function render(){
+    grid.replaceChildren();
+    const ordered=items.slice(offset).concat(items.slice(0,offset));
+    ordered.slice(0,4).forEach(([label,prompt])=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="starter-card starter-prompt-btn";
+      button.dataset.prompt=prompt;
+      const title=document.createElement("span");
+      title.className="starter-card-title";
+      title.textContent=label;
+      const desc=document.createElement("span");
+      desc.className="starter-card-desc";
+      desc.textContent=prompt;
+      button.append(title,desc);
+      grid.append(button);
+    });
+  }
+  function usePrompt(prompt){
+    const input=document.getElementById("composerInput");
+    if(!input)return;
+    input.value=prompt;
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    input.focus();
+    const send=document.getElementById("sendMessageBtn")||document.getElementById("sendBtn");
+    if(send&&!send.disabled)send.click();
+  }
+  grid.addEventListener("click",event=>{
+    const button=event.target.closest("button[data-prompt]");
+    if(button)usePrompt(button.dataset.prompt);
+  });
+  document.getElementById("shuffleStartersBtn")?.addEventListener("click",()=>{
+    offset=(offset+2)%items.length;
+    render();
+  });
+  render();
+  window.addEventListener("pageshow",render);
+})();
+</script>
 </body>
 </html>
