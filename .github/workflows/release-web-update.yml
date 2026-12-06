@@ -44,10 +44,10 @@ jobs:
       - name: Publish the updater bridge for GitHub Pages
         run: |
           cp www/rainbow-app-updates.bundle.js ./rainbow-app-updates.bundle.js
-          if ! git diff --quiet -- rainbow-app-updates.bundle.js; then
+          git add rainbow-app-updates.bundle.js
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add rainbow-app-updates.bundle.js
             git commit -m "Build Rainbow AI updater bridge"
             git push
           fi
