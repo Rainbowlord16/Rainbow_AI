@@ -139,3 +139,125 @@ input::placeholder, textarea::placeholder {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+
+/* Conversation surfaces and action targets: the finishing pass. */
+.message-row { gap: 8px; }
+.message-header { min-height: 26px; }
+.assistant-row .message-bubble {
+  border-radius: 16px 16px 16px 5px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.035);
+}
+.user-row .message-bubble {
+  border-radius: 16px 16px 5px 16px;
+  max-width: min(88%, 720px);
+}
+.message-actions { gap: 5px; }
+.msg-action-btn {
+  min-height: 32px;
+  padding-inline: 9px;
+  border: 1px solid transparent;
+}
+.msg-action-btn:hover {
+  border-color: var(--border-subtle);
+}
+.message-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.message-content pre {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.message-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  overscroll-behavior-x: contain;
+}
+.message-content th,
+.message-content td {
+  min-width: 88px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+}
+.message-content th {
+  background: var(--bg-surface-2);
+  font-weight: 650;
+}
+.message-content tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--bg-surface-2) 42%, transparent);
+}
+
+/* Welcome screen cards and composer controls get consistent touch sizing. */
+.starter-card {
+  min-height: 112px;
+  border-color: var(--border-subtle);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.starter-card:focus-visible,
+.capability-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.composer-toolbar { flex-wrap: wrap; row-gap: 6px; }
+.composer-tools-left { min-width: 0; flex-wrap: wrap; }
+.composer-tools-right { flex-shrink: 0; }
+.composer-tool-btn,
+.send-btn,
+.stop-btn {
+  min-height: 38px;
+}
+.composer-textarea {
+  overflow-wrap: anywhere;
+  overscroll-behavior-y: contain;
+}
+
+/* Keep the sidebar footer tidy in both expanded and icon-only modes. */
+.rainbow-update-control { display: flex; flex-direction: column; gap: 5px; }
+.rainbow-update-button {
+  min-height: 42px;
+  border-radius: var(--radius-md);
+}
+.rainbow-update-download {
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  white-space: normal;
+}
+.app-shell.sidebar-collapsed .rainbow-update-button {
+  justify-content: center;
+  padding-inline: 8px;
+}
+.app-shell.sidebar-collapsed .rainbow-update-download {
+  display: none;
+}
+
+/* Tablet: preserve the established 1024px desktop transition while preventing
+   message actions and the composer from competing for narrow horizontal space. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .message-row { max-width: 100%; }
+  .user-row .message-bubble { max-width: min(90%, 680px); }
+  .message-actions { flex-wrap: wrap; }
+  .composer-tools-left { gap: 3px; }
+  .composer-tool-btn { min-height: 36px; padding-inline: 7px; }
+}
+@media (max-width: 767px) {
+  .message-row { gap: 6px; }
+  .user-row .message-bubble { max-width: 94%; padding: 10px 12px; }
+  .assistant-row .message-bubble { padding: 10px 11px !important; }
+  .message-actions { opacity: 1; }
+  .msg-action-btn { min-height: 36px; }
+  .starter-card { min-height: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .message-row { animation: none !important; }
+  .starter-card,
+  .composer-box,
+  .sidebar-nav-btn,
+  .chat-item { transition: none !important; }
+}
