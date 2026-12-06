@@ -38,3 +38,21 @@
 @media (max-width: 768px) {
   .rainbow-update-button { min-height: 40px; }
 }
+
+.rainbow-update-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  margin: 3px 0 2px 28px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-accent);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-size: .76rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.rainbow-update-download:hover { background: var(--bg-surface-hover); }
+.rainbow-update-download[hidden] { display: none !important; }
