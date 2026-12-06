@@ -21,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: rainbow-ai-web-update-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   publish-web-update:
     runs-on: ubuntu-latest
