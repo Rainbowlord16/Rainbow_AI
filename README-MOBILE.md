@@ -64,6 +64,18 @@ cd android
 
 The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Store distribution requires a properly signed release build. iOS distribution requires signing and provisioning in Xcode.
 
+## Hybrid app updates
+
+Rainbow AI uses a hybrid update path so normal interface improvements do not require a new APK:
+
+- **Website/PWA:** the in-app **Update app** control checks the service worker and refreshes the latest website files. The service worker uses a network-first strategy with a cached app-shell fallback for offline startup.
+- **Android/iOS native shell:** the same control checks the latest public GitHub Release, downloads the versioned `rainbow-ai-web-bundle.zip`, and applies the web bundle through the open-source Capacitor Updater plugin. The updater confirms successful startup and can roll back a failed bundle.
+- **Native-only changes:** changes to Capacitor, native plugins, permissions, or platform projects still require a new APK/IPA. Ordinary HTML, CSS, JavaScript, and image changes publish as live web updates and do not trigger a native build.
+
+Live bundles are hosted as GitHub Release assets. Rainbow AI does not use a Capgo Cloud account or send updater statistics to Capgo. Updates require an internet connection; the last working local bundle remains available offline. Chats and settings remain in the app's existing local storage.
+
+The Android workflow now runs for native-shell dependency/configuration changes or manual dispatch, not for routine frontend edits. The first APK containing the updater is a one-time installation step; later frontend updates use the in-app button.
+
 ## Connect the AI backend
 
 The native app has its own WebView storage, separate from the desktop browser. On the device, open Rainbow AI Settings and configure the **Inference Gateway Base URL** to the reachable HTTPS URL of your Rainbow AI FastAPI adapter. Keep model credentials and secrets on the server. The model server and tunnel must be online for inference; the bundled app shell does not include model weights or a Python backend.
