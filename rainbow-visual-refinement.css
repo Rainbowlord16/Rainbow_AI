@@ -380,3 +380,77 @@ html, body, .app-shell, .app-shell button, .app-shell input,
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Prompt Library cards: visible, scannable and comfortable on touch screens. */
+#promptStudioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  width: 100%;
+}
+#promptStudioGrid .prompt-template-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-1);
+  transition: border-color var(--rw-motion-smooth), background-color var(--rw-motion-smooth), transform var(--rw-motion-smooth);
+}
+#promptStudioGrid .prompt-template-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-surface-2);
+  transform: translateY(-2px);
+}
+#promptStudioGrid .prompt-template-card > strong {
+  color: var(--text-primary);
+  font-size: .96rem;
+  line-height: 1.35;
+}
+#promptStudioGrid .prompt-template-card > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+#promptStudioGrid .prompt-template-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: .7rem;
+  font-weight: 650;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+#promptStudioGrid .prompt-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+#promptStudioGrid .prompt-template-actions .btn {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: .76rem;
+}
+#promptStudioGrid .prompt-library-empty {
+  grid-column: 1 / -1;
+  padding: 28px 18px;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  #promptStudioGrid { grid-template-columns: minmax(0, 1fr); }
+  #promptStudioGrid .prompt-template-card { padding: 13px; }
+}
