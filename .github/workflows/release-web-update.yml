@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rainbow-ai-web-update-${{ github.ref }}
+  group: rainbow-ai-web-update-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
