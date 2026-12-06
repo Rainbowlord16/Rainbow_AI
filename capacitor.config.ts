@@ -11,7 +11,7 @@ const config: CapacitorConfig = {
     CapacitorUpdater: {
       autoUpdate: "off",
       statsUrl: "",
-      version: "1.0.0",
+      version: "1.0.1",
       autoDeleteFailed: true,
       autoDeletePrevious: true
     }
