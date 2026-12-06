@@ -40,7 +40,7 @@ async function updateNativeApp() {
   const activeVersion =
     active?.version ||
     (active?.id === "builtin" ? "1.0.1" : null);
-  const installedNativeVersion = current?.native?.version || "1.0.1";
+  const installedNativeVersion = current?.native || "1.0.1";
   const apkLink = document.getElementById("appUpdateDownloadLink");
 
   if (installedNativeVersion !== latest.nativeVersion) {
