@@ -28,14 +28,6 @@ async function getLatestRelease() {
   return { version: release.tag_name, url: asset.browser_download_url };
 }
 
-// Confirm every successfully booted native bundle so the updater can roll back
-// automatically if a future bundle fails during startup.
-if (isNative) {
-  CapacitorUpdater.notifyAppReady().catch(error => {
-    console.warn("Rainbow AI updater readiness check failed:", error);
-  });
-}
-
 async function updateNativeApp() {
   setStatus("Checking…");
   const [current, latest] = await Promise.all([
@@ -117,6 +109,20 @@ async function handleUpdateClick() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Confirm a native bundle only after the page has finished parsing. If a
+  // newly downloaded bundle cannot boot, Capacitor Updater can roll it back.
+  if (isNative) {
+    CapacitorUpdater.notifyAppReady().catch(error => {
+      console.warn("Rainbow AI updater readiness check failed:", error);
+    });
+  } else {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("_rw_update")) {
+      url.searchParams.delete("_rw_update");
+      history.replaceState(history.state, "", url.toString());
+    }
+  }
+
   const control = button();
   if (!control) return;
   control.addEventListener("click", handleUpdateClick);
