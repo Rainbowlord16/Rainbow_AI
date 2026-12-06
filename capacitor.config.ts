@@ -7,6 +7,15 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: "https"
   },
+  plugins: {
+    CapacitorUpdater: {
+      autoUpdate: "off",
+      statsUrl: "",
+      version: "1.0.0",
+      autoDeleteFailed: true,
+      autoDeletePrevious: true
+    }
+  },
   ios: {
     contentInset: "automatic"
   }
