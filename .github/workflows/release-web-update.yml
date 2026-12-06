@@ -1,0 +1,73 @@
+name: Publish Rainbow AI live web update
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "*.html"
+      - "*.css"
+      - "*.js"
+      - "*.png"
+      - "*.svg"
+      - "*.webmanifest"
+      - "package.json"
+      - "capacitor.config.ts"
+      - "scripts/**"
+      - ".github/workflows/release-web-update.yml"
+      - "!rainbow-app-updates.bundle.js"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-web-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build the complete web bundle
+        run: npm run build:mobile
+
+      - name: Publish the updater bridge for GitHub Pages
+        run: |
+          cp www/rainbow-app-updates.bundle.js ./rainbow-app-updates.bundle.js
+          if ! git diff --quiet -- rainbow-app-updates.bundle.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add rainbow-app-updates.bundle.js
+            git commit -m "Build Rainbow AI updater bridge"
+            git push
+          fi
+
+      - name: Package the OTA web bundle
+        run: |
+          cd www
+          zip -qr ../rainbow-ai-web-bundle.zip .
+
+      - name: Publish versioned live update
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: web-${{ github.sha }}
+          name: Rainbow AI web update ${{ github.sha }}
+          body: |
+            Live web bundle for Rainbow AI.
+            Source commit: ${{ github.sha }}
+
+            This update contains web assets only. Native Android/iOS changes still require a new app build.
+          files: rainbow-ai-web-bundle.zip
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
