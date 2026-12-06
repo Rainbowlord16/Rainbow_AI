@@ -11,7 +11,11 @@ on:
       - ".github/workflows/android-app.yml"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: rainbow-ai-android-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   android:
@@ -26,6 +30,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Read native app version
+        id: app-version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -42,9 +49,20 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: rainbow-ai-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publish native APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ steps.app-version.outputs.version }}
+          name: Rainbow AI Android APK v${{ steps.app-version.outputs.version }}
+          body: |
+            Native Android shell update for Rainbow AI.
+            Install this APK only when the in-app updater reports that a native update is required.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          make_latest: false
+          overwrite_files: true
