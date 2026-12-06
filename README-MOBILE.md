@@ -35,6 +35,26 @@ npx cap open android
 npx cap open ios
 ```
 
+For an unsigned iOS Simulator build, the repository also has a GitHub Actions workflow:
+
+- Open [Build Rainbow AI iOS Simulator App](https://github.com/Rainbowlord16/Rainbow_AI/actions/workflows/ios-app.yml).
+- Run the workflow manually, or let it run after a mobile frontend change.
+- Download the `rainbow-ai-ios-simulator` artifact from a successful run.
+
+The simulator build is unsigned and is for testing in the iOS Simulator. It is **not** an installable App Store IPA.
+
+On your M2 Mac, the native project can be generated and opened locally:
+
+```bash
+npm install
+npm run build:mobile
+npx cap add ios       # first time only
+npx cap sync ios
+npx cap open ios
+```
+
+In Xcode, select your Apple development Team under Signing & Capabilities, choose your iPhone as the run destination, and build/run. App Store or TestFlight distribution additionally requires the appropriate Apple Developer account, signing, and provisioning.
+
 For a local Android debug APK:
 
 ```bash
