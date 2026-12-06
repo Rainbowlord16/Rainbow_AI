@@ -9779,8 +9779,8 @@ body { overflow: hidden; }
   }
   grid.addEventListener("click",event=>{
     const button=event.target.closest("button[data-prompt]");
-    if(button)usePrompt(button.dataset.prompt);
-  });
+    if(button){event.preventDefault();event.stopImmediatePropagation();usePrompt(button.dataset.prompt);}
+  },true);
   document.getElementById("shuffleStartersBtn")?.addEventListener("click",()=>{
     offset=(offset+2)%items.length;
     render();
