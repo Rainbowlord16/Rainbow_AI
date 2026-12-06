@@ -32,7 +32,7 @@ jobs:
           node-version: 24
       - name: Read native app version
         id: app-version
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+        run: node -e 'console.log("version=" + require("./package.json").version)' >> "$GITHUB_OUTPUT"
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
