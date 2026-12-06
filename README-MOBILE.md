@@ -76,4 +76,8 @@ Conversation and workspace data that the web app stores in localStorage remains 
 
 - The Capacitor app ID is `com.rainbowlord16.rainbowai`.
 - The native bundle includes the existing HTML pages and local assets; it does not bundle the Python backend.
-- The current responsive workspace already uses a drawer navigation on tablet-sized screens and a compact multi-row header on phones. This app setup preserves that behavior rather than forcing a game-style three-column layout onto a chat workspace.
+- The responsive workspace uses drawer navigation on tablet-sized screens and a compact multi-row header on phones. The tablet spacing refinement adds balanced gutters, panel gaps, and composer spacing at 768–1023px while preserving the desktop layout from 1024px upward. It intentionally keeps the chat workspace's drawer model rather than forcing a game-style three-column layout onto a chat workspace.
+
+## Automated Android APK
+
+The GitHub Actions workflow [Build Rainbow AI Android APK](https://github.com/Rainbowlord16/Rainbow_AI/actions/workflows/android-app.yml) creates a `rainbow-ai-android-debug` artifact after changes to the mobile app on `main`. Download the ZIP from a successful run and extract the APK. These are debug builds for testing, not Play Store releases. Debug signing keys on hosted runners are ephemeral, so a later APK may not install over an earlier one. For seamless in-place upgrades, configure a persistent private release keystore in GitHub Actions secrets and build a signed release APK.
