@@ -58,7 +58,7 @@ jobs:
 
       - name: Read native app version
         id: app-version
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+        run: node -e 'console.log("version=" + require("./package.json").version)' >> "$GITHUB_OUTPUT"
 
       - name: Package the OTA web bundle
         run: |
