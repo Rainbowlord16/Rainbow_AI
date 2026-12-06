@@ -265,8 +265,6 @@ input::placeholder, textarea::placeholder {
 
 /* Fluid finish + clean conversational typography.
    Inter gives Rainbow AI the crisp, neutral sans feel of modern AI chat apps. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&display=swap');
-
 :root {
   --rw-font-ui: "Inter", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
   --rw-motion-fast: 160ms;
@@ -274,20 +272,20 @@ input::placeholder, textarea::placeholder {
   --rw-motion-slow: 360ms;
 }
 
-html, body, #appShell, #appShell button, #appShell input,
-#appShell textarea, #appShell select {
+html, body, .app-shell, .app-shell button, .app-shell input,
+.app-shell textarea, .app-shell select {
   font-family: var(--rw-font-ui);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#appShell {
+#app-shell {
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
 }
 
-#appShell :where(.workspace-header, .sidebar, .chat-item, .sidebar-nav-btn,
+.app-shell :where(.workspace-header, .sidebar, .chat-item, .sidebar-nav-btn,
   .composer-box, .starter-card, .capability-chip, .modal-dialog, .modal-panel,
   .dropdown-menu, .popover, .msg-action-btn, .composer-tool-btn, .icon-btn) {
   transition-timing-function: cubic-bezier(.2,.75,.25,1);
@@ -375,7 +373,7 @@ html, body, #appShell, #appShell button, #appShell input,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #appShell *, #appShell *::before, #appShell *::after {
+  .app-shell *, .app-shell *::before, .app-shell *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
