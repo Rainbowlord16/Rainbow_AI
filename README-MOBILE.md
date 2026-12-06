@@ -41,7 +41,7 @@ For an unsigned iOS Simulator build, the repository also has a GitHub Actions wo
 - Run the workflow manually, or let it run after a mobile frontend change.
 - Download the `rainbow-ai-ios-simulator` artifact from a successful run.
 
-The simulator build is unsigned and is for testing in the iOS Simulator. It is **not** an installable App Store IPA.
+The simulator build is unsigned and is for testing in the iOS Simulator. It is **not** an installable App Store IPA. The workflow builds the Capacitor-generated Xcode project and uploads a ZIP containing the simulator `.app`.
 
 On your M2 Mac, the native project can be generated and opened locally:
 
