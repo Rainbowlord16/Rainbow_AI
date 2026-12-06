@@ -1,0 +1,40 @@
+/* In-app updater control. */
+.rainbow-update-control { min-width: 0; }
+.rainbow-update-button {
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+}
+.rainbow-update-button:hover:not(:disabled) {
+  border-color: var(--border-accent);
+  background: var(--bg-surface-hover);
+}
+.rainbow-update-button:disabled {
+  opacity: .72;
+  cursor: progress;
+}
+.rainbow-update-button .sidebar-nav-btn-left {
+  min-width: 0;
+  gap: 10px;
+}
+.rainbow-update-button svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+.rainbow-update-status {
+  flex: 0 1 auto;
+  max-width: 42%;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: .68rem;
+  line-height: 1.2;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .rainbow-update-button { min-height: 40px; }
+}
