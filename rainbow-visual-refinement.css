@@ -261,3 +261,124 @@ input::placeholder, textarea::placeholder {
   .sidebar-nav-btn,
   .chat-item { transition: none !important; }
 }
+
+
+/* Fluid finish + clean conversational typography.
+   Inter gives Rainbow AI the crisp, neutral sans feel of modern AI chat apps. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&display=swap');
+
+:root {
+  --rw-font-ui: "Inter", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  --rw-motion-fast: 160ms;
+  --rw-motion-smooth: 240ms;
+  --rw-motion-slow: 360ms;
+}
+
+html, body, #appShell, #appShell button, #appShell input,
+#appShell textarea, #appShell select {
+  font-family: var(--rw-font-ui);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#appShell {
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+#appShell :where(.workspace-header, .sidebar, .chat-item, .sidebar-nav-btn,
+  .composer-box, .starter-card, .capability-chip, .modal-dialog, .modal-panel,
+  .dropdown-menu, .popover, .msg-action-btn, .composer-tool-btn, .icon-btn) {
+  transition-timing-function: cubic-bezier(.2,.75,.25,1);
+}
+
+#appShell :where(.sidebar-nav-btn, .chat-item, .filter-pill, .starter-card,
+  .capability-chip, .composer-tool-btn, .msg-action-btn, .icon-btn, .mode-toggle-btn) {
+  transition-duration: var(--rw-motion-smooth);
+}
+
+#appShell :where(button, a, [role="button"], input, textarea, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chat-scroll-container {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+}
+
+.message-content {
+  font-size: 0.965rem;
+  line-height: 1.76;
+  letter-spacing: -0.008em;
+  font-weight: 400;
+}
+
+.message-content :where(h1,h2,h3,h4,strong,b,th) {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.message-content :where(p,li) {
+  letter-spacing: -0.006em;
+}
+
+.workspace-header,
+.sidebar-header {
+  -webkit-backdrop-filter: saturate(130%) blur(14px);
+  backdrop-filter: saturate(130%) blur(14px);
+}
+
+.composer-box {
+  transition:
+    border-color var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    box-shadow var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    transform var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1);
+}
+
+.composer-box:focus-within {
+  transform: translateY(-1px);
+}
+
+.starter-card,
+.capability-chip,
+.sidebar-nav-btn,
+.chat-item,
+.msg-action-btn,
+.composer-tool-btn,
+.icon-btn,
+.mode-toggle-btn {
+  transition:
+    background-color var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    border-color var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    color var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    box-shadow var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    transform var(--rw-motion-smooth) cubic-bezier(.2,.75,.25,1),
+    opacity var(--rw-motion-smooth) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .assistant-row .message-bubble,
+  .user-row .message-bubble {
+    animation: rw-message-arrive 220ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  @keyframes rw-message-arrive {
+    from { opacity: .72; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .starter-card:hover,
+  .capability-chip:hover,
+  .sidebar-nav-btn:hover,
+  .msg-action-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #appShell *, #appShell *::before, #appShell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
