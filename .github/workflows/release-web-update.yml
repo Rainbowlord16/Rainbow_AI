@@ -56,6 +56,10 @@ jobs:
             git push
           fi
 
+      - name: Read native app version
+        id: app-version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Package the OTA web bundle
         run: |
           cd www
@@ -69,6 +73,7 @@ jobs:
           body: |
             Live web bundle for Rainbow AI.
             Source commit: ${{ github.sha }}
+            Native version: ${{ steps.app-version.outputs.version }}
 
             This update contains web assets only. Native Android/iOS changes still require a new app build.
           files: rainbow-ai-web-bundle.zip
