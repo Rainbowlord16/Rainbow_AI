@@ -5,13 +5,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"
-      - "*.html"
-      - "*.css"
-      - "*.js"
-      - "*.png"
-      - "*.svg"
-      - "*.webmanifest"
       - "package.json"
       - "capacitor.config.ts"
       - "scripts/**"
