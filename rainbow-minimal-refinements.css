@@ -1,0 +1,343 @@
+/* Rainbow AI minimal frontend refinement layer.
+   Presentation-only overrides: no DOM rewrites, event handlers, or feature changes.
+   All colors resolve through the existing theme and accent tokens. */
+
+:root {
+  --rw-minimal-panel-shadow: 0 8px 28px rgba(0, 0, 0, .10);
+  --rw-minimal-control-radius: 11px;
+  --rw-minimal-panel-radius: 18px;
+}
+
+/* Calm, consistent surfaces */
+.app-shell,
+.workspace-main {
+  background: var(--bg-app);
+}
+.sidebar {
+  background: var(--bg-sidebar);
+  border-right-color: var(--border-subtle);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.sidebar-header,
+.workspace-header {
+  background: var(--bg-app);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.workspace-header {
+  min-height: var(--header-height);
+}
+.sidebar-modules {
+  gap: 3px;
+}
+.sidebar-nav-btn,
+.sidebar-explore-btn,
+.chat-item,
+.history-item,
+.filter-pill {
+  border-radius: var(--rw-minimal-control-radius);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.sidebar-nav-btn:hover,
+.sidebar-explore-btn:hover,
+.chat-item:hover,
+.history-item:hover {
+  transform: none;
+  box-shadow: none;
+}
+.sidebar-nav-btn.active,
+.chat-item.active {
+  box-shadow: inset 2px 0 0 var(--accent-primary);
+}
+.new-chat-btn {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border-default));
+  border-radius: 12px;
+  box-shadow: none;
+}
+.new-chat-btn:hover {
+  background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-surface-2));
+  border-color: var(--border-accent);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Conversation reading rhythm */
+.chat-stream-inner {
+  gap: clamp(18px, 2.2vw, 26px);
+}
+.message-row {
+  gap: 7px;
+}
+.message-header {
+  gap: 8px;
+  padding-inline: 2px;
+}
+.message-avatar {
+  border-radius: 8px;
+}
+.message-author {
+  letter-spacing: .005em;
+}
+.message-bubble {
+  line-height: 1.68;
+}
+.user-row .message-bubble {
+  max-width: min(82%, 720px);
+  padding: 11px 15px;
+  border-radius: 17px 17px 5px 17px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--bg-user-bubble) 88%, var(--bg-surface-1));
+}
+.assistant-row .message-bubble {
+  padding: 7px 4px 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none;
+}
+.message-content {
+  letter-spacing: .002em;
+}
+.message-content p {
+  margin-bottom: .82em;
+}
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+  letter-spacing: -.025em;
+}
+.message-content pre,
+.markdown-body pre {
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  box-shadow: none;
+}
+.message-content table,
+.markdown-body table {
+  border-color: var(--border-subtle);
+}
+.message-actions {
+  gap: 5px;
+  opacity: .72;
+}
+.message-action-btn {
+  min-height: 29px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.message-action-btn:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+/* Composer: quiet focal point, without changing its controls or sizing model */
+.composer-region {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-app) 94%, transparent) 22%);
+}
+.composer-box {
+  border-radius: 19px;
+  border-color: var(--border-default);
+  background: var(--bg-surface-1);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+  padding: 9px 12px;
+}
+.composer-box:focus-within {
+  border-color: color-mix(in srgb, var(--accent-primary) 58%, var(--border-default));
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 8px 24px rgba(0, 0, 0, .08);
+  background: var(--bg-surface-1);
+}
+.composer-textarea {
+  line-height: 1.58;
+  padding: 7px 4px;
+}
+.composer-toolbar {
+  padding-top: 6px;
+}
+.composer-tool-btn {
+  border-radius: 9px;
+}
+.composer-tool-btn:hover:not(:disabled) {
+  background: var(--bg-surface-2);
+}
+.send-btn {
+  background: var(--accent-primary);
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 82%, #000);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.send-btn:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.send-btn:disabled {
+  background: var(--bg-surface-3);
+  border-color: var(--border-subtle);
+}
+.composer-footnote,
+.ai-accuracy-notice {
+  color: var(--text-muted);
+}
+
+/* Welcome screen and starter cards */
+.welcome-screen {
+  gap: clamp(17px, 2vw, 24px);
+}
+.welcome-heading {
+  letter-spacing: -.04em;
+}
+.starter-card {
+  border-radius: 14px;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface-1);
+  box-shadow: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.starter-card:hover {
+  border-color: var(--border-default);
+  background: var(--bg-surface-2);
+  box-shadow: none;
+  transform: none;
+}
+.starter-card-category {
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+}
+.starter-card-title {
+  letter-spacing: -.01em;
+}
+
+/* Dialogs, forms, tabs */
+.modal-backdrop {
+  background: color-mix(in srgb, var(--bg-app) 72%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.modal-dialog {
+  border-radius: 18px;
+  border-color: var(--border-default);
+  box-shadow: 0 18px 56px rgba(0, 0, 0, .22);
+}
+.modal-header,
+.modal-footer,
+.modal-tabs {
+  background: var(--bg-surface-1);
+}
+.modal-title {
+  letter-spacing: -.02em;
+}
+.modal-tab-btn {
+  border-radius: 9px;
+}
+.modal-tab-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+.form-input,
+.form-select,
+.form-textarea,
+.message-edit-textarea {
+  border-radius: 10px;
+  border-color: var(--border-default);
+  box-shadow: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus,
+.message-edit-textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.btn,
+.secondary-btn,
+.icon-btn {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.icon-btn {
+  border-radius: 10px;
+}
+.icon-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Nova panel: same identity, quieter framing */
+.nova-drawer {
+  border-color: var(--border-default);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .20);
+}
+.nova-head {
+  background: var(--bg-surface-1);
+  border-bottom-color: var(--border-subtle);
+}
+.nova-line {
+  border-radius: 13px;
+  box-shadow: none;
+}
+.nova-caption {
+  color: var(--text-muted);
+}
+
+/* Avoid hover-only affordances on touch screens. Keep every target usable. */
+@media (hover: none), (pointer: coarse) {
+  .message-actions { opacity: 1; }
+  .sidebar-nav-btn,
+  .chat-item,
+  .starter-card,
+  .message-action-btn,
+  .icon-btn {
+    transition-duration: 120ms;
+  }
+}
+
+/* Keep the established desktop/tablet/phone geometry intact. */
+@media (min-width: 1024px) {
+  .chat-stream-inner {
+    width: min(100%, var(--chat-max-width));
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .user-row .message-bubble { max-width: 88%; }
+  .composer-box { border-radius: 17px; }
+}
+@media (max-width: 767px) {
+  .user-row .message-bubble { max-width: 92%; }
+  .composer-box { border-radius: 16px; padding: 7px 9px; }
+  .modal-dialog { border-radius: 15px; }
+}
+
+/* Respect both OS-level and in-app reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-nav-btn,
+  .sidebar-explore-btn,
+  .chat-item,
+  .history-item,
+  .message-action-btn,
+  .composer-box,
+  .composer-tool-btn,
+  .send-btn,
+  .starter-card,
+  .modal-dialog,
+  .icon-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+[data-reduced-motion="true"] .sidebar-nav-btn,
+[data-reduced-motion="true"] .chat-item,
+[data-reduced-motion="true"] .message-action-btn,
+[data-reduced-motion="true"] .composer-box,
+[data-reduced-motion="true"] .starter-card,
+[data-reduced-motion="true"] .modal-dialog {
+  transition: none !important;
+  animation: none !important;
+}
