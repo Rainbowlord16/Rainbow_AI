@@ -50,10 +50,25 @@ async function showLatestApk(nativeVersion) {
   return true;
 }
 
-function forceReload() {
+function forceReload(version = "") {
   const url = new URL(window.location.href);
   url.searchParams.set("_rw_refresh", String(Date.now()));
+  if (version) url.searchParams.set("_rw_version", version);
   window.location.replace(url.toString());
+}
+
+async function waitForWorkerActivation(registration) {
+  const candidate = registration.installing || registration.waiting;
+  if (candidate) {
+    await new Promise(resolve => {
+      if (candidate.state === "activated") return resolve();
+      candidate.addEventListener("statechange", () => {
+        if (candidate.state === "activated" || candidate.state === "redundant") resolve();
+      }, { once: false });
+      setTimeout(resolve, 10000);
+    });
+  }
+  if (registration.waiting) registration.waiting.postMessage({ type: "SKIP_WAITING" });
 }
 
 async function updateNativeApp() {
@@ -102,15 +117,24 @@ async function updateWebApp() {
     throw new Error("You are offline. Connect to the internet and try again.");
   }
 
+  // The website updater must target the newest published source, not simply
+  // reload whatever version the current browser tab happens to be serving.
+  const latest = await getLatestWebRelease();
   const registration = "serviceWorker" in navigator
     ? await navigator.serviceWorker.getRegistration()
     : null;
 
   if (registration) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
     await registration.update();
-    if (registration.waiting) {
+    await waitForWorkerActivation(registration);
+    if (hadController && registration.waiting) {
       registration.waiting.postMessage({ type: "SKIP_WAITING" });
     }
+    await Promise.race([
+      new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true })),
+      new Promise(resolve => setTimeout(resolve, 2500))
+    ]);
   }
 
   // Remove only Rainbow AI's own shell caches, not unrelated site data.
@@ -121,8 +145,8 @@ async function updateWebApp() {
       .map(key => caches.delete(key)));
   }
 
-  setStatus("Hard refreshing…", "Cleared Rainbow AI's cached shell and reloading fresh files.");
-  forceReload();
+  setStatus("Loading latest version…", `Refreshing the website to web bundle ${latest.version}.`);
+  forceReload(latest.version);
 }
 
 async function handleUpdateClick() {
