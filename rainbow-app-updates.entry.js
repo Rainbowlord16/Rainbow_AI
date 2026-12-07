@@ -32,7 +32,7 @@ async function getLatestWebRelease() {
   if (!release.tag_name || !asset?.browser_download_url) {
     throw new Error("The latest web update has not finished publishing.");
   }
-  const nativeVersion = release.body?.match(/Native version:\\s*([0-9.]+)/i)?.[1] || FALLBACK_NATIVE_VERSION;
+  const nativeVersion = release.body?.match(/Native version:\s*([0-9.]+)/i)?.[1] || FALLBACK_NATIVE_VERSION;
   return { version: release.tag_name, url: asset.browser_download_url, nativeVersion };
 }
 
