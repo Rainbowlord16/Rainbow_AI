@@ -452,3 +452,96 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Final mobile header audit: reserve a full title row and a dedicated control row.
+   This prevents the model picker and chat actions from being clipped at 320px. */
+@media (max-width: 480px) {
+  #appShell .workspace-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "title title title"
+      "model nova actions";
+    align-items: center;
+    gap: 4px 6px;
+    min-height: 0;
+    padding: 6px max(8px, env(safe-area-inset-left, 0px)) 7px;
+    overflow: visible;
+  }
+  #appShell .header-left {
+    grid-area: title;
+    width: 100%;
+    min-width: 0;
+    flex: initial;
+  }
+  #appShell .header-center {
+    grid-area: model;
+    min-width: 0;
+    max-width: 100%;
+    flex: initial;
+  }
+  #appShell #openNovaBtn {
+    grid-area: nova;
+    min-width: 34px;
+    min-height: 36px;
+    justify-self: center;
+    padding: 5px 7px;
+  }
+  #appShell #openNovaBtn span { display: none; }
+  #appShell .header-right {
+    grid-area: actions;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: initial;
+  }
+  #appShell .header-right::-webkit-scrollbar { display: none; }
+  #appShell .header-right .icon-btn,
+  #appShell .header-right .mode-toggle-btn {
+    flex: 0 0 34px;
+    width: 34px;
+    min-width: 34px;
+    min-height: 36px;
+    padding: 5px;
+  }
+  #appShell .header-right .mode-toggle-btn span { display: none; }
+  #appShell .header-center .control-pill-select {
+    max-width: 100%;
+    min-height: 36px;
+    padding-inline: 7px;
+  }
+  #appShell .header-center select {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    font-size: 10px;
+  }
+}
+@media (max-width: 359px) {
+  #appShell .workspace-header {
+    grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  #appShell #openNovaBtn {
+    min-width: 30px;
+    width: 30px;
+    min-height: 34px;
+    padding: 4px;
+  }
+  #appShell .header-right { gap: 2px; }
+  #appShell .header-right .icon-btn,
+  #appShell .header-right .mode-toggle-btn {
+    flex-basis: 30px;
+    width: 30px;
+    min-width: 30px;
+    min-height: 34px;
+  }
+  #appShell .header-center select { max-width: 96px; font-size: 9px; }
+}
