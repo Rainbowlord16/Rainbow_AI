@@ -1,0 +1,454 @@
+/* Rainbow AI responsive layout system
+   A composition-first layer for phone, tablet and desktop.
+   Loaded after the refinement layers so each viewport has one clear layout intent. */
+
+:root {
+  --rw-layout-gutter: clamp(10px, 2.4vw, 34px);
+  --rw-layout-content: 820px;
+  --rw-layout-card-gap: 14px;
+}
+
+/* Shared structural foundations */
+#appShell,
+#appShell .workspace-main,
+#appShell .workspace-body,
+#appShell .chat-column,
+#appShell .chat-scroll-container,
+#appShell .chat-stream-inner {
+  min-width: 0;
+}
+
+#appShell .workspace-body {
+  min-height: 0;
+}
+
+#appShell .chat-scroll-container {
+  padding-inline: var(--rw-layout-gutter);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+#appShell .chat-stream-inner {
+  width: min(100%, var(--rw-layout-content));
+  margin-inline: auto;
+}
+
+#appShell .welcome-screen {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 34px) 0;
+  gap: clamp(15px, 2.2vw, 25px);
+}
+
+#appShell .welcome-prism-badge {
+  flex: 0 0 auto;
+}
+
+#appShell .welcome-heading {
+  max-width: 18ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+#appShell .welcome-subtext {
+  max-width: 54ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+#appShell .welcome-capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  width: min(100%, 560px);
+}
+
+#appShell .capability-chip {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#appShell .starter-prompts-section {
+  width: 100%;
+  min-width: 0;
+}
+
+#appShell .starter-prompts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+#appShell .starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--rw-layout-card-gap);
+  width: 100%;
+}
+
+#appShell .starter-grid > * {
+  min-width: 0;
+  height: 100%;
+}
+
+#appShell .starter-grid .starter-card {
+  height: 100%;
+  min-height: 112px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#appShell .composer-region {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+#appShell .composer-container {
+  width: min(100%, 900px);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+#appShell .composer-box,
+#appShell .composer-toolbar,
+#appShell .composer-tools-left,
+#appShell .composer-tools-right {
+  min-width: 0;
+}
+
+#appShell .composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+
+#appShell .composer-tools-left,
+#appShell .composer-tools-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#appShell .message-content img,
+#appShell .message-content video,
+#appShell .message-content iframe,
+#appShell .message-content table {
+  max-width: 100%;
+}
+
+#appShell .message-content pre,
+#appShell .markdown-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+#appShell .message-content pre code,
+#appShell .markdown-body pre code {
+  overflow-wrap: normal;
+}
+
+/* 01 · Tiny phones: 320–359px. One-column content, compact controls. */
+@media (min-width: 320px) and (max-width: 359px) {
+  :root { --rw-layout-gutter: 7px; --rw-layout-card-gap: 8px; }
+  #appShell .workspace-header {
+    min-height: 48px;
+    padding-inline: 5px;
+    gap: 3px;
+  }
+  #appShell .header-left { flex: 1 1 100%; min-width: 0; }
+  #appShell .header-chat-title { max-width: 20ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #appShell .header-center { flex: 0 1 auto; min-width: 0; max-width: 48%; }
+  #appShell .control-pill-select { min-width: 0; max-width: 100%; padding-inline: 7px; }
+  #appShell #modelSelect { width: 100%; min-width: 0; max-width: 116px; font-size: 10px; }
+  #appShell .header-right { gap: 2px; }
+  #appShell .header-right .icon-btn,
+  #appShell .header-right .mode-toggle-btn { min-width: 32px; min-height: 34px; padding: 5px; }
+  #appShell .header-right .mode-toggle-btn span { display: none; }
+  #appShell .chat-scroll-container { padding-inline: 5px; }
+  #appShell .chat-stream-inner { gap: 13px; }
+  #appShell .welcome-screen { padding-block: 14px; gap: 13px; }
+  #appShell .welcome-prism-badge { width: 54px; height: 54px; }
+  #appShell .welcome-heading { font-size: clamp(1.3rem, 6vw, 1.55rem); }
+  #appShell .welcome-subtext { max-width: 32ch; font-size: .88rem; line-height: 1.55; }
+  #appShell .welcome-capabilities { grid-template-columns: 1fr 1fr; gap: 6px; }
+  #appShell .capability-chip { min-height: 38px; padding: 7px 6px; font-size: .72rem; }
+  #appShell .starter-grid { grid-template-columns: 1fr; gap: 8px; }
+  #appShell .starter-grid .starter-card { min-height: 82px; }
+  #appShell .starter-prompts-header { align-items: flex-start; }
+  #appShell .composer-region { padding-inline: 5px; }
+  #appShell .composer-toolbar { gap: 4px; }
+  #appShell .composer-tools-left { flex: 1 1 auto; gap: 2px; }
+  #appShell .composer-tools-left .composer-tool-btn { min-width: 32px; min-height: 34px; padding: 5px; }
+  #appShell .composer-tools-left .composer-tool-btn span { display: none; }
+  #appShell .composer-tools-right { gap: 3px; }
+  #appShell #charCounter { display: none; }
+  #appShell .rw-mobile-tabbar { left: 6px; right: 6px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  #appShell .rw-mobile-tabbar button { font-size: 9px; }
+}
+
+/* 02 · Narrow phones: 360–374px. Compact, but keep useful labels. */
+@media (min-width: 360px) and (max-width: 374px) {
+  :root { --rw-layout-gutter: 8px; --rw-layout-card-gap: 9px; }
+  #appShell .header-chat-title { max-width: 19ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #appShell .header-center { min-width: 0; }
+  #appShell #modelSelect { max-width: 125px; font-size: 11px; }
+  #appShell .header-right { gap: 3px; }
+  #appShell .header-right .mode-toggle-btn span { display: none; }
+  #appShell .welcome-screen { padding-block: 16px; }
+  #appShell .welcome-prism-badge { width: 58px; height: 58px; }
+  #appShell .welcome-subtext { max-width: 36ch; font-size: .9rem; }
+  #appShell .starter-grid { grid-template-columns: 1fr; }
+  #appShell .starter-grid .starter-card { min-height: 88px; }
+  #appShell .composer-tools-left { gap: 3px; }
+  #appShell .composer-tools-left .composer-tool-btn { padding-inline: 6px; }
+  #appShell #charCounter { display: none; }
+}
+
+/* 03 · Standard phones: 375–389px. Two-column discovery, single-column chat. */
+@media (min-width: 375px) and (max-width: 389px) {
+  :root { --rw-layout-gutter: 10px; --rw-layout-card-gap: 10px; }
+  #appShell .workspace-header { gap: 5px; }
+  #appShell .header-chat-title { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #appShell .header-center { min-width: 0; }
+  #appShell #modelSelect { max-width: 132px; font-size: 11px; }
+  #appShell .header-right { gap: 3px; }
+  #appShell .header-right .mode-toggle-btn span { display: none; }
+  #appShell .welcome-screen { padding-block: 18px; }
+  #appShell .welcome-prism-badge { width: 62px; height: 62px; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 104px; }
+  #appShell .composer-tools-left { gap: 4px; }
+  #appShell .composer-tools-left .composer-tool-btn { min-width: 35px; padding-inline: 7px; }
+  #appShell #charCounter { display: none; }
+}
+
+/* 04 · Large standard phones: 390–413px. Roomier chat and balanced toolbar. */
+@media (min-width: 390px) and (max-width: 413px) {
+  :root { --rw-layout-gutter: 12px; --rw-layout-card-gap: 11px; }
+  #appShell .workspace-header { min-height: 54px; padding-inline: 8px; gap: 6px; }
+  #appShell .header-chat-title { max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #appShell #modelSelect { max-width: 145px; font-size: 11px; }
+  #appShell .header-right { gap: 4px; }
+  #appShell .header-right .mode-toggle-btn span { display: none; }
+  #appShell .welcome-screen { padding-block: 20px; }
+  #appShell .welcome-prism-badge { width: 66px; height: 66px; }
+  #appShell .welcome-subtext { max-width: 42ch; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 108px; }
+  #appShell .composer-tools-left .composer-tool-btn { min-height: 38px; }
+}
+
+/* 05 · Large phones: 414–429px. Larger welcome composition and breathing room. */
+@media (min-width: 414px) and (max-width: 429px) {
+  :root { --rw-layout-gutter: 14px; --rw-layout-card-gap: 12px; }
+  #appShell .workspace-header { min-height: 56px; padding-inline: 10px; }
+  #appShell #modelSelect { max-width: 154px; }
+  #appShell .header-right { gap: 5px; }
+  #appShell .header-right .mode-toggle-btn span { display: inline; }
+  #appShell .header-right .mode-toggle-btn { padding-inline: 8px; }
+  #appShell .welcome-screen { padding-block: 22px; gap: 18px; }
+  #appShell .welcome-prism-badge { width: 70px; height: 70px; }
+  #appShell .welcome-heading { font-size: clamp(1.55rem, 5vw, 1.9rem); }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 116px; }
+  #appShell .composer-region { padding-inline: 12px; }
+}
+
+/* 06 · Extra-large phones: 430–480px. App-like canvas, wider cards. */
+@media (min-width: 430px) and (max-width: 480px) {
+  :root { --rw-layout-gutter: 16px; --rw-layout-card-gap: 13px; }
+  #appShell .workspace-header { min-height: 58px; padding-inline: 12px; }
+  #appShell .header-center { gap: 7px; }
+  #appShell #modelSelect { max-width: 164px; }
+  #appShell .header-right { gap: 6px; }
+  #appShell .welcome-screen { padding-block: 24px; gap: 20px; }
+  #appShell .welcome-prism-badge { width: 74px; height: 74px; }
+  #appShell .welcome-subtext { max-width: 48ch; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 122px; }
+  #appShell .composer-region { padding-inline: 14px; }
+  #appShell .composer-box { border-radius: 20px; }
+}
+
+/* 07 · Small tablets and foldables: 481–599px. More spacious two-column home. */
+@media (min-width: 481px) and (max-width: 599px) {
+  :root { --rw-layout-gutter: 18px; --rw-layout-card-gap: 13px; }
+  #appShell .workspace-header { min-height: 58px; padding-inline: 14px; }
+  #appShell .header-chat-title { max-width: 28ch; }
+  #appShell .header-center { gap: 8px; }
+  #appShell .welcome-screen { width: min(100%, 540px); padding-block: 26px; }
+  #appShell .welcome-prism-badge { width: 76px; height: 76px; }
+  #appShell .welcome-capabilities { width: min(100%, 500px); }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 126px; }
+  #appShell .composer-container { width: min(100%, 620px); }
+  #appShell .rw-mobile-tabbar { left: 18px; right: 18px; max-width: 520px; margin-inline: auto; }
+}
+
+/* 08 · Large small-tablets: 600–767px. Tablet-like welcome and controls. */
+@media (min-width: 600px) and (max-width: 767px) {
+  :root { --rw-layout-gutter: 24px; --rw-layout-card-gap: 14px; }
+  #appShell .workspace-header { min-height: 62px; padding-inline: 18px; }
+  #appShell .header-chat-title { max-width: 34ch; }
+  #appShell .welcome-screen { width: min(100%, 620px); padding-block: 30px; gap: 22px; }
+  #appShell .welcome-prism-badge { width: 82px; height: 82px; }
+  #appShell .welcome-capabilities { width: min(100%, 540px); }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 132px; }
+  #appShell .composer-container { width: min(100%, 680px); }
+  #appShell .rw-mobile-tabbar { left: 22px; right: 22px; max-width: 560px; margin-inline: auto; }
+}
+
+/* 09 · Compact tablets: 768–819px. Tablet canvas with broad reading column. */
+@media (min-width: 768px) and (max-width: 819px) {
+  :root { --rw-layout-gutter: 26px; --rw-layout-content: 700px; --rw-layout-card-gap: 15px; }
+  #appShell .workspace-header { min-height: 64px; padding-inline: 20px; }
+  #appShell .welcome-screen { width: min(100%, 660px); padding-block: 32px; }
+  #appShell .welcome-capabilities { width: min(100%, 580px); }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 138px; }
+  #appShell .composer-container { width: min(100%, 700px); }
+}
+
+/* 10 · Medium tablets: 820–1023px. Three-column starter gallery. */
+@media (min-width: 820px) and (max-width: 1023px) {
+  :root { --rw-layout-gutter: 30px; --rw-layout-content: 760px; --rw-layout-card-gap: 16px; }
+  #appShell .workspace-header { min-height: 66px; padding-inline: 22px; }
+  #appShell .welcome-screen { width: min(100%, 720px); padding-block: 34px; }
+  #appShell .welcome-capabilities { width: min(100%, 600px); }
+  #appShell .starter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 148px; }
+  #appShell .composer-container { width: min(100%, 760px); }
+}
+
+/* 11 · Large tablets / small laptops: 1024–1279px. Balanced wide workspace. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root { --rw-layout-gutter: 34px; --rw-layout-content: 780px; --rw-layout-card-gap: 17px; }
+  #appShell .workspace-header { min-height: 68px; padding-inline: 24px; }
+  #appShell .welcome-screen { width: min(100%, 760px); padding-block: 36px; }
+  #appShell .starter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 150px; }
+  #appShell .composer-container { width: min(100%, 800px); }
+}
+
+/* 12 · Desktop: 1280–1439px. Centered conversation, wider discovery grid. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  :root { --rw-layout-gutter: 38px; --rw-layout-content: 820px; --rw-layout-card-gap: 18px; }
+  #appShell .workspace-header { min-height: 70px; padding-inline: 28px; }
+  #appShell .welcome-screen { width: min(100%, 800px); padding-block: 38px; }
+  #appShell .starter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 154px; }
+  #appShell .composer-container { width: min(100%, 860px); }
+}
+
+/* 13 · Wide desktop: 1440px+. Use generous whitespace, not stretched text. */
+@media (min-width: 1440px) {
+  :root { --rw-layout-gutter: 44px; --rw-layout-content: 860px; --rw-layout-card-gap: 19px; }
+  #appShell .workspace-header { min-height: 72px; padding-inline: 34px; }
+  #appShell .welcome-screen { width: min(100%, 840px); padding-block: 42px; gap: 26px; }
+  #appShell .welcome-prism-badge { width: 88px; height: 88px; }
+  #appShell .welcome-capabilities { width: min(100%, 640px); }
+  #appShell .starter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 160px; }
+  #appShell .composer-container { width: min(100%, 900px); }
+}
+
+/* Touch-first navigation and controls. Keep all actions visible and tappable. */
+@media (max-width: 767px) {
+  #appShell .workspace-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  #appShell .header-left { flex: 1 1 auto; min-width: 0; }
+  #appShell .header-center { flex: 0 1 auto; min-width: 0; }
+  #appShell .header-right { flex: 0 0 auto; min-width: 0; }
+  #appShell .header-chat-title-wrap { min-width: 0; }
+  #appShell .header-chat-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #appShell .header-right .icon-btn,
+  #appShell .header-right .mode-toggle-btn,
+  #appShell .header-left .icon-btn {
+    min-width: 38px;
+    min-height: 38px;
+    flex: 0 0 auto;
+  }
+  #appShell .header-center .control-pill-select { min-width: 0; }
+  #appShell .header-center select { max-width: min(34vw, 165px); }
+  #appShell .composer-region {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #appShell .composer-textarea {
+    min-height: 42px;
+    max-height: min(24dvh, 150px);
+    resize: none;
+  }
+  #appShell .composer-tools-left .composer-tool-btn,
+  #appShell .composer-tools-right .send-btn,
+  #appShell .composer-tools-right .stop-btn {
+    min-height: 40px;
+  }
+  #appShell .rw-mobile-tabbar {
+    bottom: calc(7px + env(safe-area-inset-bottom, 0px));
+    min-height: 62px;
+    border-radius: 20px;
+  }
+  #appShell .rw-mobile-tabbar button {
+    min-height: 48px;
+    font-size: 10px;
+  }
+  #appShell .starter-grid .starter-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #appShell .message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+
+/* Avoid cramped two-row toolbars on very narrow landscape screens. */
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 520px) {
+  #appShell .workspace-header { min-height: 42px; }
+  #appShell .welcome-screen { padding-block: 10px; gap: 9px; }
+  #appShell .welcome-prism-badge { width: 42px; height: 42px; }
+  #appShell .welcome-capabilities { display: none; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 72px; }
+  #appShell .composer-region { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)) !important; }
+  #appShell .rw-mobile-tabbar { min-height: 44px; }
+  #appShell .rw-mobile-tabbar button { min-height: 34px; }
+}
+
+/* Accessibility: retain comfortable target sizes and clear keyboard focus. */
+#appShell button:focus-visible,
+#appShell a:focus-visible,
+#appShell select:focus-visible,
+#appShell textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #appShell *,
+  #appShell *::before,
+  #appShell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
