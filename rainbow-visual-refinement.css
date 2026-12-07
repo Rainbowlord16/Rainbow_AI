@@ -455,3 +455,150 @@ html, body, .app-shell, .app-shell button, .app-shell input,
   #promptStudioGrid .prompt-template-card { padding: 13px; }
 }
 
+
+
+/* Rainbow AI · restrained Liquid Glass
+   A soft, lightly translucent material: glass is present, never milky or crystal-clear. */
+:root {
+  --rw-glass-fill: color-mix(in srgb, var(--bg-surface-1) 88%, transparent);
+  --rw-glass-strong: color-mix(in srgb, var(--bg-sidebar) 92%, transparent);
+  --rw-glass-edge: color-mix(in srgb, var(--border-default) 72%, transparent);
+  --rw-glass-highlight: color-mix(in srgb, white 9%, transparent);
+  --rw-glass-shadow: 0 10px 30px rgba(0,0,0,.085), 0 1px 2px rgba(0,0,0,.045);
+  --rw-fluid-ease: cubic-bezier(.22,.72,.18,1);
+  --rw-fluid-time: 260ms;
+}
+
+/* Layered window chrome, with enough opacity to keep text crisp. */
+#appShell .sidebar {
+  background: var(--rw-glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
+  border-right: 1px solid var(--rw-glass-edge);
+}
+#appShell .sidebar-header,
+#appShell .workspace-header {
+  background: color-mix(in srgb, var(--bg-app) 90%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(116%);
+  backdrop-filter: blur(16px) saturate(116%);
+  border-bottom: 1px solid var(--rw-glass-edge);
+}
+
+/* Floating composer: the most tactile glass surface in the workspace. */
+#appShell .composer-box {
+  position: relative;
+  isolation: isolate;
+  background: var(--rw-glass-fill);
+  border: 1px solid var(--rw-glass-edge);
+  box-shadow: var(--rw-glass-shadow), inset 0 1px 0 var(--rw-glass-highlight);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+  transition:
+    background-color var(--rw-fluid-time) var(--rw-fluid-ease),
+    border-color var(--rw-fluid-time) var(--rw-fluid-ease),
+    box-shadow var(--rw-fluid-time) var(--rw-fluid-ease),
+    transform var(--rw-fluid-time) var(--rw-fluid-ease);
+}
+#appShell .composer-box:focus-within {
+  background: color-mix(in srgb, var(--bg-surface-1) 92%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 34%, var(--border-default));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 9%, transparent),
+    0 14px 34px rgba(0,0,0,.11), inset 0 1px 0 var(--rw-glass-highlight);
+  transform: translateY(-1px);
+}
+
+/* Menus and dialogs float above the app instead of becoming transparent panes. */
+#appShell .modal-panel,
+#appShell .modal-dialog,
+#appShell .dropdown-menu,
+#appShell .popover,
+#appShell [role="menu"] {
+  background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+  border: 1px solid var(--rw-glass-edge);
+  box-shadow: 0 18px 48px rgba(0,0,0,.16), inset 0 1px 0 var(--rw-glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
+}
+#appShell .modal-backdrop {
+  background: color-mix(in srgb, var(--bg-app) 48%, transparent);
+  -webkit-backdrop-filter: blur(9px) saturate(108%);
+  backdrop-filter: blur(9px) saturate(108%);
+}
+
+/* Cards have a quiet reflective edge and a gentle lift, not a neon glow. */
+#appShell .starter-card,
+#appShell .prompt-template-card {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--bg-surface-1) 96%, white 4%),
+    color-mix(in srgb, var(--bg-surface-1) 98%, transparent));
+  border: 1px solid var(--rw-glass-edge);
+  box-shadow: 0 3px 12px rgba(0,0,0,.035), inset 0 1px 0 var(--rw-glass-highlight);
+  transition:
+    background-color var(--rw-fluid-time) var(--rw-fluid-ease),
+    border-color var(--rw-fluid-time) var(--rw-fluid-ease),
+    box-shadow var(--rw-fluid-time) var(--rw-fluid-ease),
+    transform var(--rw-fluid-time) var(--rw-fluid-ease);
+}
+
+/* Fluid micro-interactions. Restrained movement keeps the interface calm. */
+#appShell :where(.sidebar-nav-btn, .chat-item, .filter-pill, .capability-chip,
+  .composer-tool-btn, .msg-action-btn, .icon-btn, .mode-toggle-btn, .new-chat-btn) {
+  transition:
+    color var(--rw-fluid-time) var(--rw-fluid-ease),
+    background-color var(--rw-fluid-time) var(--rw-fluid-ease),
+    border-color var(--rw-fluid-time) var(--rw-fluid-ease),
+    box-shadow var(--rw-fluid-time) var(--rw-fluid-ease),
+    transform var(--rw-fluid-time) var(--rw-fluid-ease);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #appShell .starter-card:hover,
+  #appShell .prompt-template-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,.075), inset 0 1px 0 var(--rw-glass-highlight);
+  }
+  #appShell .sidebar-nav-btn:hover,
+  #appShell .chat-item:hover,
+  #appShell .capability-chip:hover {
+    transform: translateY(-1px);
+  }
+}
+#appShell :where(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+#appShell :where(button, a, [role="button"]):focus-visible {
+  outline-offset: 3px;
+}
+
+/* Reduce translucency automatically when the OS requests it. */
+@media (prefers-reduced-transparency: reduce) {
+  #appShell .sidebar,
+  #appShell .sidebar-header,
+  #appShell .workspace-header,
+  #appShell .composer-box,
+  #appShell .modal-panel,
+  #appShell .modal-dialog,
+  #appShell .dropdown-menu,
+  #appShell .popover {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg-surface-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell :where(.sidebar-nav-btn, .chat-item, .filter-pill, .capability-chip,
+    .composer-box, .composer-tool-btn, .msg-action-btn, .icon-btn, .mode-toggle-btn,
+    .starter-card, .prompt-template-card) {
+    transition-duration: .01ms !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 767px) {
+  #appShell .sidebar {
+    -webkit-backdrop-filter: blur(20px) saturate(118%);
+    backdrop-filter: blur(20px) saturate(118%);
+  }
+  #appShell .composer-box {
+    -webkit-backdrop-filter: blur(16px) saturate(116%);
+    backdrop-filter: blur(16px) saturate(116%);
+  }
+}
