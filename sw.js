@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v3";
+const CACHE_NAME = "rainbow-ai-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const APP_SHELL = [
   "./rainbow-mobile-app.css",
   "./rainbow-spacing-refinement.css",
   "./rainbow-visual-refinement.css",
+  "./rainbow-minimal-refinements.css",
   "./rainbow-app-updates.css",
   "./rainbow-app-updates.bundle.js",
   "./rainbow-ecosystem.css",
@@ -51,9 +52,31 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     try {
-      const freshRequest = new Request(request, { cache: "no-cache" });
+      const page = event.clientId ? await self.clients.get(event.clientId) : null;
+      const pageUrl = page?.url ? new URL(page.url) : null;
+      const refreshVersion = pageUrl?.searchParams.get("_rw_version");
+      const refreshToken = pageUrl?.searchParams.get("_rw_refresh");
+      const target = new URL(request.url);
+
+      // During an explicit update, version every same-origin asset request too.
+      // This prevents the browser HTTP cache from reusing old CSS or JavaScript.
+      if (refreshVersion && refreshToken && target.origin === self.location.origin) {
+        target.searchParams.set("_rw_version", refreshVersion);
+        target.searchParams.set("_rw_refresh", refreshToken);
+      }
+
+      const freshRequest = new Request(target.toString(), {
+        method: request.method,
+        headers: request.headers,
+        mode: request.mode,
+        credentials: request.credentials,
+        redirect: request.redirect,
+        referrer: request.referrer,
+        referrerPolicy: request.referrerPolicy,
+        cache: "no-store"
+      });
       const response = await fetch(freshRequest);
-      if (response.ok) {
+      if (response.ok && !(refreshVersion && refreshToken)) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
       }
