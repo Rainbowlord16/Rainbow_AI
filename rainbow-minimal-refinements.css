@@ -341,3 +341,175 @@
   transition: none !important;
   animation: none !important;
 }
+
+
+/* Second-pass typography and spacing: visibly roomier, lighter, still easy to use. */
+:root {
+  --rw-reading-width: 780px;
+  --rw-reading-gap: clamp(25px, 3vw, 34px);
+}
+
+/* Use the already-loaded Inter family: neutral sans-serif, lighter Gemini-like rhythm. */
+html,
+body,
+button,
+input,
+textarea,
+select,
+.message-content,
+.modal,
+.sidebar,
+.workspace-header {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button,
+.sidebar-nav-btn,
+.sidebar-explore-btn,
+.chat-item,
+.message-action-btn,
+.composer-tool-btn,
+.modal-tab-btn,
+.form-label {
+  font-weight: 450;
+}
+.message-author,
+.modal-title,
+.welcome-heading,
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+  font-weight: 500;
+}
+.message-content,
+.message-bubble,
+.composer-textarea,
+.form-input,
+.form-select,
+.form-textarea {
+  font-weight: 400;
+}
+.message-content {
+  font-size: 1rem;
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+.message-content p {
+  margin-block: 0 1.05em;
+}
+.message-content li {
+  margin-block: .32em;
+  padding-inline-start: .12em;
+}
+.message-content h1 { line-height: 1.25; margin-block: 1.15em .55em; }
+.message-content h2 { line-height: 1.3; margin-block: 1.2em .55em; }
+.message-content h3 { line-height: 1.35; margin-block: 1.1em .5em; }
+
+/* More breathing room between turns and around each message. */
+.chat-stream-inner {
+  gap: var(--rw-reading-gap);
+  padding-block: 22px 28px;
+}
+.message-row {
+  gap: 10px;
+}
+.message-header {
+  gap: 10px;
+  margin-bottom: 3px;
+}
+.message-bubble {
+  line-height: 1.76;
+}
+.assistant-row .message-bubble {
+  padding: 12px 5px 14px !important;
+}
+.user-row .message-bubble {
+  padding: 13px 17px;
+  line-height: 1.68;
+}
+.message-actions {
+  gap: 7px;
+  margin-top: 4px;
+}
+.message-action-btn {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 6px 10px;
+}
+.message-avatar {
+  flex: 0 0 auto;
+}
+
+/* Comfortable hit areas without making the toolbar visually bulky. */
+.sidebar-nav-btn,
+.sidebar-explore-btn,
+.chat-item,
+.composer-tool-btn,
+.icon-btn,
+.modal-tab-btn {
+  min-height: 38px;
+}
+.composer-box {
+  padding: 11px 14px;
+}
+.composer-textarea {
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+.composer-toolbar {
+  padding-top: 8px;
+}
+.send-btn {
+  min-width: 40px;
+  min-height: 40px;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  font-size: .96rem;
+  line-height: 1.55;
+}
+.modal-dialog {
+  line-height: 1.6;
+}
+
+/* A little more line length control on large screens, while retaining tablet/phone gutters. */
+@media (min-width: 1024px) {
+  .chat-stream-inner {
+    width: min(100%, var(--rw-reading-width));
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .chat-stream-inner {
+    gap: 26px;
+    padding-block: 18px 24px;
+  }
+  .assistant-row .message-bubble {
+    padding-block: 10px 12px !important;
+  }
+}
+@media (max-width: 767px) {
+  .chat-stream-inner {
+    gap: 22px;
+    padding-block: 14px 20px;
+  }
+  .message-content {
+    font-size: .97rem;
+    line-height: 1.72;
+  }
+  .assistant-row .message-bubble {
+    padding: 8px 2px 10px !important;
+  }
+  .user-row .message-bubble {
+    padding: 11px 14px;
+  }
+  .message-action-btn,
+  .composer-tool-btn,
+  .icon-btn {
+    min-height: 38px;
+    min-width: 38px;
+  }
+}
