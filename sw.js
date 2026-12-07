@@ -66,11 +66,10 @@ self.addEventListener("fetch", event => {
       }
 
       const freshRequest = new Request(target.toString(), {
-        method: request.method,
+        method: "GET",
         headers: request.headers,
-        mode: request.mode,
-        credentials: request.credentials,
-        redirect: request.redirect,
+        credentials: "same-origin",
+        redirect: "follow",
         referrer: request.referrer,
         referrerPolicy: request.referrerPolicy,
         cache: "no-store"
