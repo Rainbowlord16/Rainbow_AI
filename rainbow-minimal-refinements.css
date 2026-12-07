@@ -805,3 +805,169 @@ button,
     padding-inline: 5px;
   }
 }
+
+
+/* Responsive conversation composition: preserve identity and separate each speaker. */
+#appShell .chat-scroll-container {
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+#appShell .chat-stream-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  width: min(100%, var(--rw-reading-width, 780px));
+}
+#appShell .message-row {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 0;
+  width: 100%;
+  margin-block: 5px 13px;
+  gap: 7px;
+}
+#appShell .message-row.user-row {
+  align-items: flex-end;
+  align-self: stretch;
+}
+#appShell .message-row.assistant-row {
+  align-items: flex-start;
+  align-self: stretch;
+}
+#appShell .message-row.user-row .message-header,
+#appShell .message-row.user-row .message-bubble {
+  width: fit-content;
+  max-width: min(88%, 680px);
+  align-self: flex-end;
+}
+#appShell .message-row.assistant-row .message-header,
+#appShell .message-row.assistant-row .message-bubble {
+  width: min(100%, 740px);
+  max-width: 100%;
+  align-self: flex-start;
+}
+#appShell .message-row + .message-row {
+  margin-top: 9px;
+}
+#appShell .message-row .message-bubble {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#appShell .message-row.user-row .message-bubble {
+  border-radius: 17px 17px 5px 17px;
+}
+#appShell .message-row.assistant-row .message-bubble {
+  border-radius: 5px 17px 17px 17px;
+}
+#appShell .message-row .message-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Keep a compact Rainbow AI identity visible even when the sidebar is off-canvas. */
+@media (max-width: 1024px) {
+  #appShell .workspace-header {
+    position: relative;
+    min-width: 0;
+  }
+  #appShell .workspace-header::before {
+    content: "Rainbow AI";
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 30px;
+    margin-inline: 7px 10px;
+    padding-left: 30px;
+    color: var(--text-primary);
+    font: 550 13px/1 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    background: url("./icon-dark.png") left center / 24px 24px no-repeat;
+  }
+  html[data-theme="light"] #appShell .workspace-header::before {
+    background-image: url("./icon-light.png");
+  }
+  #appShell .header-left {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+@media (max-height: 620px) and (max-width: 1024px) {
+  #appShell .rw-mobile-tabbar button {
+    gap: 0;
+    font-size: 0;
+    line-height: 0;
+    min-height: 38px;
+  }
+  #appShell .rw-mobile-tabbar button svg {
+    width: 21px;
+    height: 21px;
+  }
+  #appShell .rw-mobile-tabbar {
+    min-height: 48px;
+    padding: 4px;
+    border-radius: 15px;
+  }
+  #appShell .composer-region {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #appShell .workspace-header {
+    min-height: 42px;
+  }
+  #appShell .chat-stream-inner {
+    gap: 14px;
+    padding-block: 10px 14px;
+  }
+}
+
+/* Eleven deliberate viewport bands. Layouts adapt by available width and height. */
+@media (min-width: 1440px) {
+  #appShell .chat-stream-inner { width: min(100%, 820px); }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  #appShell .chat-stream-inner { width: min(100%, 790px); }
+}
+@media (min-width: 1025px) and (max-width: 1279px) {
+  #appShell .chat-stream-inner { width: min(100%, 760px); }
+}
+@media (min-width: 901px) and (max-width: 1024px) {
+  #appShell .chat-stream-inner { width: min(100%, 740px); }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  #appShell .chat-stream-inner { width: 100%; }
+  #appShell .message-row.user-row .message-bubble { max-width: 86%; }
+}
+@media (min-width: 641px) and (max-width: 767px) {
+  #appShell .chat-stream-inner { width: 100%; }
+  #appShell .message-row { margin-bottom: 10px; }
+}
+@media (min-width: 561px) and (max-width: 640px) {
+  #appShell .chat-stream-inner { width: 100%; gap: 17px; }
+  #appShell .message-row.user-row .message-bubble { max-width: 90%; }
+}
+@media (min-width: 481px) and (max-width: 560px) {
+  #appShell .chat-scroll-container { padding-inline: 9px; }
+  #appShell .chat-stream-inner { width: 100%; gap: 16px; }
+  #appShell .message-row.user-row .message-bubble { max-width: 91%; }
+}
+@media (min-width: 431px) and (max-width: 480px) {
+  #appShell .chat-scroll-container { padding-inline: 8px; }
+  #appShell .chat-stream-inner { width: 100%; gap: 15px; }
+  #appShell .message-row.user-row .message-bubble { max-width: 92%; }
+}
+@media (min-width: 391px) and (max-width: 430px) {
+  #appShell .chat-scroll-container { padding-inline: 7px; }
+  #appShell .chat-stream-inner { width: 100%; gap: 14px; }
+  #appShell .message-row.user-row .message-bubble { max-width: 93%; }
+}
+@media (max-width: 390px) {
+  #appShell .chat-scroll-container { padding-inline: 6px; }
+  #appShell .chat-stream-inner { width: 100%; gap: 13px; }
+  #appShell .message-row.user-row .message-bubble { max-width: 94%; }
+}
