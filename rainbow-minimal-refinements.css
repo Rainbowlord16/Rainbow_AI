@@ -513,3 +513,46 @@ button,
     min-width: 38px;
   }
 }
+
+
+/* Sidebar balance: keep conversation history visible above the tool menu. */
+#appShell .sidebar-chat-section {
+  flex: 1 1 auto;
+  min-height: 180px;
+  max-height: none;
+  overflow: hidden;
+}
+#appShell .sidebar-chat-section .sidebar-history {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#appShell .sidebar-modules {
+  flex: 0 1 auto;
+  min-height: 56px;
+  max-height: min(25vh, 230px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#appShell .sidebar-modules .sidebar-nav-btn {
+  flex: 0 0 auto;
+  min-height: 36px;
+}
+#appShell .sidebar-footer {
+  flex: 0 0 auto;
+}
+@media (max-height: 700px) {
+  #appShell .sidebar-chat-section { min-height: 145px; }
+  #appShell .sidebar-modules { max-height: min(22vh, 175px); }
+}
+@media (max-width: 1024px) {
+  #appShell .sidebar-chat-section { min-height: 190px; }
+  #appShell .sidebar-modules { max-height: min(27vh, 250px); }
+}
+@media (max-width: 560px) {
+  #appShell .sidebar-chat-section { min-height: 170px; }
+  #appShell .sidebar-modules { max-height: min(24vh, 205px); }
+}
