@@ -602,3 +602,138 @@ html, body, .app-shell, .app-shell button, .app-shell input,
     backdrop-filter: blur(16px) saturate(116%);
   }
 }
+
+
+/* Starter prompt visual cleanup: no decorative purple rule above the section. */
+.starter-prompts-section,
+.starter-prompts-header {
+  border-top: 0 !important;
+  box-shadow: none;
+}
+.starter-prompts-section::before,
+.starter-prompts-section::after,
+.starter-prompts-header::before,
+.starter-prompts-header::after,
+.starter-prompts-title::before,
+.starter-prompts-title::after {
+  content: none !important;
+  display: none !important;
+}
+.starter-prompts-section {
+  position: relative;
+  padding-top: 0 !important;
+}
+.starter-prompts-header {
+  padding-top: 0;
+}
+
+/* Purpose-built starter icons. Cards stay still; only the relevant glyph moves. */
+#starterPromptsGrid .starter-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 13px;
+  min-height: 112px;
+  text-align: left;
+  transform: none !important;
+  transition:
+    background-color 220ms cubic-bezier(.2,.75,.25,1),
+    border-color 220ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 220ms cubic-bezier(.2,.75,.25,1);
+}
+#starterPromptsGrid .starter-card:hover,
+#starterPromptsGrid .starter-card:active {
+  transform: none !important;
+}
+.starter-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  margin-top: 1px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--bg-surface-1));
+}
+.starter-card-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  overflow: visible;
+}
+.starter-card-copy {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+.starter-card-title { line-height: 1.35; }
+.starter-card-desc { line-height: 1.5; }
+
+/* A small, distinct gesture per icon instead of a generic card bounce. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #starterPromptsGrid .starter-card:hover .starter-card-icon {
+    border-color: var(--border-default);
+    background: var(--bg-surface-2);
+  }
+  #starterPromptsGrid [data-icon-motion="idea"]:hover .starter-icon-motion {
+    animation: starter-idea-glint 850ms ease-in-out;
+  }
+  #starterPromptsGrid [data-icon-motion="code"]:hover .starter-icon-motion {
+    animation: starter-code-cursor 700ms steps(2,end) 2;
+  }
+  #starterPromptsGrid [data-icon-motion="plan"]:hover .starter-icon-motion {
+    animation: starter-plan-flow 650ms ease-out;
+  }
+  #starterPromptsGrid [data-icon-motion="summary"]:hover .starter-icon-motion {
+    animation: starter-summary-reveal 600ms ease-out;
+  }
+  #starterPromptsGrid [data-icon-motion="spark"]:hover .starter-icon-motion {
+    animation: starter-spark-twinkle 700ms ease-in-out;
+  }
+  #starterPromptsGrid [data-icon-motion="research"]:hover .starter-icon-motion {
+    animation: starter-research-scan 650ms ease-in-out;
+  }
+}
+@keyframes starter-idea-glint {
+  0%,100% { opacity: .65; transform: translateY(0); }
+  45% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes starter-code-cursor {
+  0%,100% { opacity: 1; }
+  50% { opacity: .15; }
+}
+@keyframes starter-plan-flow {
+  0% { opacity: .25; stroke-dasharray: 1 18; }
+  100% { opacity: 1; stroke-dasharray: 18 0; }
+}
+@keyframes starter-summary-reveal {
+  0% { opacity: .35; transform: translateX(-2px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes starter-spark-twinkle {
+  0%,100% { opacity: .7; transform: rotate(0); }
+  50% { opacity: 1; transform: rotate(14deg); }
+}
+@keyframes starter-research-scan {
+  0%,100% { opacity: .65; transform: translate(0,0); }
+  50% { opacity: 1; transform: translate(1px,-1px); }
+}
+@media (max-width: 560px) {
+  #starterPromptsGrid .starter-card { gap: 10px; min-height: 0; }
+  .starter-card-icon { flex-basis: 36px; width: 36px; height: 36px; border-radius: 11px; }
+  .starter-card-icon svg { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #starterPromptsGrid .starter-card,
+  #starterPromptsGrid .starter-card-icon,
+  #starterPromptsGrid .starter-icon-motion {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
