@@ -16,6 +16,7 @@ const APP_SHELL = [
   "./rainbow-ecosystem.js",
   "./rainbow-touch-compat.js",
   "./pwa-register.js",
+  "./rainbow-mobile-navigation.js",
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
   "./icon-dark.png",
