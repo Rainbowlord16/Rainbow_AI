@@ -737,3 +737,88 @@ html, body, .app-shell, .app-shell button, .app-shell input,
     transform: none !important;
   }
 }
+
+
+/* Rainbow AI icon language: precise strokes, then a distinct gesture per action.
+   Motion is attached to the glyph, never to the whole button/card. */
+#appShell svg {
+  transform-box: fill-box;
+  transform-origin: center;
+  overflow: visible;
+}
+#appShell button svg,
+#appShell a[role="button"] svg,
+#appShell [role="button"] svg {
+  transition: color 220ms cubic-bezier(.2,.75,.25,1),
+    opacity 220ms cubic-bezier(.2,.75,.25,1),
+    filter 220ms cubic-bezier(.2,.75,.25,1);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  /* Search: lens glides and scans rather than bouncing. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="search" i],[title*="search" i],.sidebar-search-btn):hover svg {
+    animation: rw-icon-search 560ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Settings: a short, controlled gear turn. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="setting" i],[title*="setting" i],[aria-label*="preference" i]):hover svg {
+    animation: rw-icon-gear 620ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Send: arrow travels forward, with a small drawn-in tail. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="send" i],[title*="send" i],[aria-label*="submit" i]):hover svg {
+    animation: rw-icon-send 480ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Microphone: a soft listening pulse. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="microphone" i],[aria-label*="voice" i],[title*="microphone" i],[title*="voice" i]):hover svg {
+    animation: rw-icon-mic 680ms ease-in-out;
+  }
+  /* Attachments: paperclip tightens into place. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="attach" i],[title*="attach" i],[aria-label*="file" i]):hover svg {
+    animation: rw-icon-attach 560ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Copy: stacked sheets separate and settle. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="copy" i],[title*="copy" i]):hover svg {
+    animation: rw-icon-copy 520ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Delete: a tiny lid tilt, not a destructive shake. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="delete" i],[aria-label*="remove" i],[title*="delete" i],[title*="remove" i]):hover svg {
+    animation: rw-icon-delete 500ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Refresh/retry: one clean clockwise turn. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="refresh" i],[aria-label*="retry" i],[title*="refresh" i],[title*="retry" i]):hover svg {
+    animation: rw-icon-refresh 620ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Download/export: a deliberate downward glide. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="download" i],[aria-label*="export" i],[title*="download" i],[title*="export" i]):hover svg {
+    animation: rw-icon-download 520ms cubic-bezier(.2,.75,.25,1);
+  }
+  /* Close controls remain the same recognizable symbol, but draw on neatly. */
+  #appShell :is(button,a,[role="button"]):is([aria-label*="close" i],[title*="close" i],[aria-label*="dismiss" i],[title*="dismiss" i]):hover svg path {
+    stroke-dasharray: 22;
+    animation: rw-icon-close-draw 420ms ease-out;
+  }
+}
+@keyframes rw-icon-search {
+  0%,100% { transform: translate(0,0); }
+  35% { transform: translate(1px,-1px); }
+  70% { transform: translate(-.5px,.5px); }
+}
+@keyframes rw-icon-gear { 0% { transform: rotate(0); } 70% { transform: rotate(38deg); } 100% { transform: rotate(30deg); } }
+@keyframes rw-icon-send { 0%,100% { transform: translate(0,0); } 45% { transform: translate(2px,-2px); } }
+@keyframes rw-icon-mic { 0%,100% { filter: none; } 45% { filter: drop-shadow(0 0 3px color-mix(in srgb,var(--accent-primary) 38%,transparent)); } }
+@keyframes rw-icon-attach { 0%,100% { transform: rotate(0); } 45% { transform: rotate(-9deg); } 75% { transform: rotate(3deg); } }
+@keyframes rw-icon-copy { 0%,100% { transform: translate(0,0); } 40% { transform: translate(1.5px,-1px); } 70% { transform: translate(-.5px,0); } }
+@keyframes rw-icon-delete { 0%,100% { transform: rotate(0); } 38% { transform: rotate(-7deg); } 72% { transform: rotate(2deg); } }
+@keyframes rw-icon-refresh { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes rw-icon-download { 0%,100% { transform: translateY(0); } 45% { transform: translateY(2px); } }
+@keyframes rw-icon-close-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+#appShell :is(button,a,[role="button"]):focus-visible svg {
+  filter: drop-shadow(0 0 2px color-mix(in srgb,var(--accent-primary) 35%,transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell svg,
+  #appShell button svg,
+  #appShell a[role="button"] svg,
+  #appShell [role="button"] svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
