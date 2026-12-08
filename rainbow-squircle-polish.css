@@ -1,0 +1,294 @@
+/* Rainbow AI squircle + soft-glass visual finish.
+   Presentation-only layer. Keep layout geometry and app behavior untouched. */
+
+:root {
+  --rw-shape-xl: 26px;
+  --rw-shape-lg: 21px;
+  --rw-shape-md: 16px;
+  --rw-shape-sm: 12px;
+  --rw-glass-line: color-mix(in srgb, var(--border-default) 72%, transparent);
+  --rw-glass-fill: color-mix(in srgb, var(--bg-surface-1) 88%, transparent);
+  --rw-shadow-soft: 0 10px 34px rgba(0, 0, 0, .10);
+  --rw-shadow-lift: 0 14px 38px rgba(0, 0, 0, .15);
+  --rw-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+/* Consistent surface language */
+#appShell .sidebar,
+#appShell .workspace-header,
+#appShell .composer-box,
+#appShell .modal-dialog,
+#appShell .nova-drawer,
+#appShell .canvas-drawer,
+#appShell .prompt-template-card,
+#appShell .settings-section,
+#appShell .project-card,
+#appShell .feature-card,
+#appShell .starter-card,
+#appShell .rw-mobile-tabbar {
+  border: 1px solid var(--rw-glass-line);
+  background-clip: padding-box;
+}
+
+#appShell .sidebar {
+  background: color-mix(in srgb, var(--bg-sidebar) 94%, var(--bg-surface-2));
+}
+
+#appShell .workspace-header {
+  background: color-mix(in srgb, var(--bg-app) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.18) blur(12px);
+  backdrop-filter: saturate(1.18) blur(12px);
+}
+
+#appShell .composer-region {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--bg-app) 82%, transparent) 30%,
+    var(--bg-app) 100%
+  );
+}
+
+#appShell .composer-box {
+  border-radius: var(--rw-shape-xl);
+  background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+  border-color: color-mix(in srgb, var(--border-default) 86%, var(--accent-primary) 14%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .10), inset 0 1px 0 rgba(255,255,255,.035);
+  transition: border-color 220ms var(--rw-ease), box-shadow 220ms var(--rw-ease), background-color 220ms var(--rw-ease);
+}
+#appShell .composer-box:focus-within {
+  border-color: color-mix(in srgb, var(--accent-primary) 54%, var(--border-default));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 12%, transparent),
+              0 12px 34px rgba(0, 0, 0, .12),
+              inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+#appShell .rw-mobile-tabbar {
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg-surface-1) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.25) blur(16px);
+  backdrop-filter: saturate(1.25) blur(16px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+/* Squircle geometry, with a safe radius fallback for browsers without corner-shape. */
+#appShell .sidebar-nav-btn,
+#appShell .sidebar-explore-btn,
+#appShell .chat-item,
+#appShell .history-item,
+#appShell .filter-pill,
+#appShell .new-chat-btn,
+#appShell .icon-btn,
+#appShell .mode-toggle-btn,
+#appShell .composer-tool-btn,
+#appShell .message-action-btn,
+#appShell .modal-tab-btn,
+#appShell .form-input,
+#appShell .form-select,
+#appShell .form-textarea,
+#appShell .message-edit-textarea,
+#appShell .control-pill-select {
+  border-radius: var(--rw-shape-sm);
+}
+
+#appShell .starter-card,
+#appShell .message-content pre,
+#appShell .markdown-body pre,
+#appShell .modal-dialog,
+#appShell .nova-drawer,
+#appShell .canvas-drawer,
+#appShell .prompt-template-card,
+#appShell .settings-section,
+#appShell .project-card,
+#appShell .feature-card {
+  border-radius: var(--rw-shape-lg);
+}
+
+#appShell .message-bubble {
+  border-radius: var(--rw-shape-lg);
+}
+#appShell .user-row .message-bubble {
+  border-radius: 22px 22px 7px 22px;
+}
+
+/* Native squircle corners where supported */
+@supports (corner-shape: squircle) {
+  #appShell .sidebar-nav-btn,
+  #appShell .sidebar-explore-btn,
+  #appShell .chat-item,
+  #appShell .history-item,
+  #appShell .filter-pill,
+  #appShell .new-chat-btn,
+  #appShell .icon-btn,
+  #appShell .mode-toggle-btn,
+  #appShell .composer-tool-btn,
+  #appShell .message-action-btn,
+  #appShell .modal-tab-btn,
+  #appShell .form-input,
+  #appShell .form-select,
+  #appShell .form-textarea,
+  #appShell .message-edit-textarea,
+  #appShell .control-pill-select {
+    corner-shape: squircle;
+  }
+  #appShell .starter-card,
+  #appShell .composer-box,
+  #appShell .message-content pre,
+  #appShell .markdown-body pre,
+  #appShell .modal-dialog,
+  #appShell .nova-drawer,
+  #appShell .canvas-drawer,
+  #appShell .prompt-template-card,
+  #appShell .settings-section,
+  #appShell .project-card,
+  #appShell .feature-card,
+  #appShell .rw-mobile-tabbar {
+    corner-shape: squircle;
+  }
+}
+
+/* Cards gain depth through light, not heavy gradients */
+#appShell .starter-card,
+#appShell .prompt-template-card,
+#appShell .project-card,
+#appShell .feature-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--bg-surface-1) 96%, white 4%),
+    var(--bg-surface-1) 72%
+  );
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 3px 12px rgba(0,0,0,.035);
+  transition: transform 240ms var(--rw-ease), border-color 220ms var(--rw-ease),
+              background-color 220ms var(--rw-ease), box-shadow 240ms var(--rw-ease);
+}
+#appShell .starter-card:hover,
+#appShell .prompt-template-card:hover,
+#appShell .project-card:hover,
+#appShell .feature-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent-primary) 32%, var(--border-default));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), var(--rw-shadow-soft);
+}
+#appShell .starter-card:active,
+#appShell .prompt-template-card:active,
+#appShell .project-card:active,
+#appShell .feature-card:active {
+  transform: translateY(0) scale(.99);
+}
+
+/* Buttons and navigation feel tactile without jumping around */
+#appShell .sidebar-nav-btn,
+#appShell .sidebar-explore-btn,
+#appShell .chat-item,
+#appShell .history-item,
+#appShell .icon-btn,
+#appShell .mode-toggle-btn,
+#appShell .composer-tool-btn,
+#appShell .message-action-btn,
+#appShell .new-chat-btn,
+#appShell .send-btn,
+#appShell .btn,
+#appShell .secondary-btn {
+  transition: background-color 190ms var(--rw-ease), color 190ms var(--rw-ease),
+              border-color 190ms var(--rw-ease), box-shadow 210ms var(--rw-ease),
+              transform 210ms var(--rw-ease);
+}
+#appShell .sidebar-nav-btn:hover,
+#appShell .sidebar-explore-btn:hover,
+#appShell .chat-item:hover,
+#appShell .history-item:hover,
+#appShell .icon-btn:hover,
+#appShell .mode-toggle-btn:hover,
+#appShell .composer-tool-btn:hover:not(:disabled),
+#appShell .message-action-btn:hover,
+#appShell .btn:hover:not(:disabled),
+#appShell .secondary-btn:hover:not(:disabled) {
+  border-color: var(--border-default);
+}
+#appShell .icon-btn:active,
+#appShell .mode-toggle-btn:active,
+#appShell .composer-tool-btn:active,
+#appShell .message-action-btn:active,
+#appShell .send-btn:active,
+#appShell .btn:active:not(:disabled),
+#appShell .secondary-btn:active:not(:disabled) {
+  transform: scale(.96);
+}
+#appShell .send-btn {
+  border-radius: 14px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+#appShell .send-btn:hover:not(:disabled) {
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent-primary) 25%, transparent);
+}
+
+/* Cleaner typography and reading surfaces */
+#appShell .welcome-heading,
+#appShell .message-content h1,
+#appShell .message-content h2,
+#appShell .message-content h3,
+#appShell .modal-title {
+  text-wrap: balance;
+}
+#appShell .message-content blockquote {
+  border-left: 3px solid color-mix(in srgb, var(--accent-primary) 55%, var(--border-default));
+  border-radius: 0 var(--rw-shape-sm) var(--rw-shape-sm) 0;
+  background: color-mix(in srgb, var(--bg-surface-2) 62%, transparent);
+  padding: 11px 15px;
+}
+#appShell .message-content :not(pre) > code,
+#appShell .markdown-body :not(pre) > code {
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: .12em .38em;
+  background: var(--bg-surface-2);
+}
+#appShell .message-content hr,
+#appShell .markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.5em 0;
+}
+
+/* Modals and drawers: soft glass, legible and not over-transparent */
+#appShell .modal-dialog,
+#appShell .nova-drawer,
+#appShell .canvas-drawer {
+  background: color-mix(in srgb, var(--bg-surface-1) 96%, transparent);
+  border-color: var(--border-default);
+  box-shadow: var(--rw-shadow-lift), inset 0 1px 0 rgba(255,255,255,.04);
+}
+#appShell .modal-header,
+#appShell .modal-footer,
+#appShell .modal-tabs,
+#appShell .nova-head {
+  background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+}
+
+/* Focus is visible, soft, and consistent */
+#appShell :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 82%, white);
+  outline-offset: 2px;
+}
+
+/* Keep motion fluid, but never force it on users who request less motion. */
+@media (prefers-reduced-motion: reduce) {
+  #appShell *,
+  #appShell *::before,
+  #appShell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  #appShell .starter-card:hover,
+  #appShell .prompt-template-card:hover,
+  #appShell .project-card:hover,
+  #appShell .feature-card:hover {
+    transform: none;
+  }
+}
