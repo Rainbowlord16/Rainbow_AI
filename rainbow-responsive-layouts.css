@@ -1027,3 +1027,21 @@
   #appShell .composer-textarea { min-height: 27px !important; max-height: 54px !important; }
   #appShell .rainbow-power-tools { max-height: 24px; }
 }
+
+
+/* MOBILE UPDATE ACCESSIBILITY · 8 Dec 2026
+   The updater is a first-class destination in the bottom navigation,
+   rather than being buried inside the off-canvas sidebar. */
+@media (max-width: 767px) {
+  .rw-mobile-tabbar {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .rw-mobile-tabbar button[data-section="update"] {
+    color: var(--accent-primary);
+    font-weight: 750;
+  }
+  .rw-mobile-tabbar button[data-section="update"] svg {
+    color: var(--accent-primary);
+    stroke-width: 2.2;
+  }
+}
