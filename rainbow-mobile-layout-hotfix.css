@@ -1,7 +1,6 @@
-/* Mobile layout hotfix: mount the navigation dock inside the application shell
-   so it participates in the same stacking and responsive layout context. */
+/* Mobile layout hotfix: keep the fixed navigation dock outside the clipped app shell. */
 @media (max-width: 1024px) {
-  #appShell > .rw-mobile-tabbar {
+  body > .rw-mobile-tabbar {
     position: fixed !important;
     z-index: 9999 !important;
     display: grid !important;
@@ -24,7 +23,7 @@
     backdrop-filter: blur(20px) saturate(1.2) !important;
     box-sizing: border-box !important;
   }
-  #appShell > .rw-mobile-tabbar > button {
+  body > .rw-mobile-tabbar > button {
     display: flex !important;
     flex: 1 1 0 !important;
     flex-direction: column !important;
@@ -45,7 +44,7 @@
     writing-mode: horizontal-tb !important;
     box-sizing: border-box !important;
   }
-  #appShell > .rw-mobile-tabbar > button svg {
+  body > .rw-mobile-tabbar > button svg {
     display: block !important;
     flex: 0 0 18px !important;
     width: 18px !important;
@@ -56,11 +55,11 @@
     stroke-linecap: round !important;
     stroke-linejoin: round !important;
   }
-  #appShell > .rw-mobile-tabbar > button[aria-selected="true"] {
+  body > .rw-mobile-tabbar > button[aria-selected="true"] {
     color: var(--text-primary, #fff) !important;
     background: var(--bg-surface-2, rgba(255,255,255,.09)) !important;
   }
-  #appShell > .rw-mobile-tabbar > button[data-section="update"] {
+  body > .rw-mobile-tabbar > button[data-section="update"] {
     color: var(--accent-primary, #9b8cff) !important;
     font-weight: 750 !important;
   }
@@ -69,19 +68,19 @@
   }
 }
 @media (max-width: 359px) {
-  #appShell > .rw-mobile-tabbar {
+  body > .rw-mobile-tabbar {
     left: 5px !important;
     right: 5px !important;
     min-height: 56px !important;
     padding: 4px !important;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
-  #appShell > .rw-mobile-tabbar > button {
+  body > .rw-mobile-tabbar > button {
     min-height: 44px !important;
     font-size: 8px !important;
     letter-spacing: -.15px !important;
   }
-  #appShell > .rw-mobile-tabbar > button svg {
+  body > .rw-mobile-tabbar > button svg {
     width: 16px !important;
     height: 16px !important;
     flex-basis: 16px !important;
