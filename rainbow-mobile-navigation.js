@@ -48,8 +48,9 @@
     });
   }
   function sync() {
-    if (mobileQuery.matches) mount();
-    else document.querySelector(".rw-mobile-tabbar")?.remove();
+    // Keep the static navigation node mounted at every width. The stylesheet hides it on desktop;
+    // removing it here caused a race when viewport width changed or the page restored from cache.
+    mount();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync, { once: true });
   else sync();
