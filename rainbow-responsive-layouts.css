@@ -704,3 +704,243 @@
     gap: 3px;
   }
 }
+
+
+/* ============================================================
+   MOBILE CHAT COMFORT PASS
+   Compact the composer, give the conversation a true scroll
+   viewport, and prevent long content from widening the page.
+   ============================================================ */
+
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #appShell,
+  #appShell .workspace-main,
+  #appShell .workspace-body,
+  #appShell .chat-column,
+  #appShell .chat-scroll-container,
+  #appShell .chat-stream-inner {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #appShell .workspace-main,
+  #appShell .workspace-body,
+  #appShell .chat-column {
+    overflow-x: clip;
+  }
+
+  #appShell .workspace-body,
+  #appShell .chat-column {
+    min-height: 0;
+  }
+
+  /* The message list, not the whole document, owns vertical scrolling. */
+  #appShell .chat-scroll-container {
+    flex: 1 1 0%;
+    min-height: 0;
+    width: 100%;
+    padding-inline: 9px;
+    padding-block: 10px 14px;
+    overflow-x: clip;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
+    scrollbar-gutter: auto;
+  }
+
+  #appShell .chat-stream-inner {
+    width: 100%;
+    gap: 11px;
+    padding-inline: 0;
+  }
+
+  #appShell .message-row,
+  #appShell .message-bubble,
+  #appShell .message-content,
+  #appShell .markdown-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #appShell .message-content {
+    line-height: 1.64;
+  }
+
+  /* Compact dock clearance and remove excess padding around the composer. */
+  #appShell .composer-region {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 8px calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: visible;
+  }
+
+  #appShell .composer-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #appShell .composer-box {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 9px 6px;
+    border-radius: 17px;
+  }
+
+  #appShell .composer-textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    max-height: min(19dvh, 104px);
+    padding: 5px 2px;
+    line-height: 1.45;
+    font-size: 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    resize: none;
+    overscroll-behavior: contain;
+  }
+
+  #appShell .composer-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  #appShell .composer-tools-left {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  #appShell .composer-tools-right {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  #appShell .composer-tools-left .composer-tool-btn {
+    display: inline-flex;
+    flex: 0 1 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    min-width: 32px;
+    min-height: 34px;
+    padding: 5px;
+    gap: 0;
+  }
+
+  #appShell .composer-tools-left .composer-tool-btn span {
+    display: none;
+  }
+
+  #appShell .composer-tools-right .send-btn,
+  #appShell .composer-tools-right .stop-btn {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+
+  #appShell #charCounter {
+    display: none;
+  }
+
+  /* Long code, URLs and tables scroll inside their own content region only. */
+  #appShell .message-content pre,
+  #appShell .markdown-body pre,
+  #appShell .message-content table,
+  #appShell .markdown-body table {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #appShell .message-content pre,
+  #appShell .markdown-body pre {
+    overflow-x: auto;
+  }
+
+  #appShell .message-content table,
+  #appShell .markdown-body table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #appShell .message-content img,
+  #appShell .message-content video,
+  #appShell .message-content iframe,
+  #appShell .markdown-body img,
+  #appShell .markdown-body video,
+  #appShell .markdown-body iframe {
+    max-width: 100%;
+  }
+
+  #appShell .context-strip,
+  #appShell .context-strip-items {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Very narrow phones: preserve a compact single-line tool rail. */
+@media (max-width: 359px) {
+  #appShell .composer-region {
+    padding-inline: 5px;
+  }
+
+  #appShell .composer-box {
+    padding-inline: 7px;
+  }
+
+  #appShell .composer-tools-left .composer-tool-btn {
+    flex-basis: 32px;
+    width: 32px;
+    min-width: 30px;
+  }
+
+  #appShell .composer-tools-right .send-btn,
+  #appShell .composer-tools-right .stop-btn {
+    min-width: 34px;
+    padding-inline: 7px;
+  }
+}
+
+/* Landscape phones have little height, so keep the composer especially lean. */
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 520px) {
+  #appShell .composer-region {
+    padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #appShell .composer-textarea {
+    min-height: 30px;
+    max-height: 64px;
+  }
+
+  #appShell .composer-box {
+    padding-block: 4px;
+  }
+}
