@@ -1045,3 +1045,51 @@
     stroke-width: 2.2;
   }
 }
+
+
+/* TABLET NAV DOCK · Keep the same one-tap destinations on touch tablets. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .rw-mobile-tabbar {
+    position: fixed;
+    z-index: 180;
+    left: 50%;
+    right: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    width: min(560px, calc(100vw - 32px));
+    min-height: 66px;
+    padding: 6px;
+    border: 1px solid var(--border-default);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+    box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.06);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  }
+  .rw-mobile-tabbar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 50px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .rw-mobile-tabbar button[aria-selected="true"] {
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+  }
+  .rw-mobile-tabbar button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rw-mobile-tabbar button[data-section="update"] { color: var(--accent-primary); font-weight: 750; }
+  #appShell .composer-region { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+}
