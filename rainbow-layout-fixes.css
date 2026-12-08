@@ -198,3 +198,62 @@ body > nav.rw-mobile-tabbar { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   body > nav.rw-mobile-tabbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
+
+/* Collapsed desktop rail: retain a proper profile avatar, never a vertical text label. */
+#appShell.sidebar-collapsed #openProfileBtn {
+  display: flex !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  margin-inline: auto !important;
+  padding: 5px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: row !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  writing-mode: horizontal-tb !important;
+}
+#appShell.sidebar-collapsed #openProfileBtn .profile-avatar {
+  display: grid !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  writing-mode: horizontal-tb !important;
+}
+#appShell.sidebar-collapsed #openProfileBtn .sidebar-nav-btn-left {
+  display: none !important;
+}
+#appShell.sidebar-collapsed #openProfileBtn .profile-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+#appShell.sidebar-collapsed #openProfileBtn:focus-visible {
+  outline: 2px solid var(--accent-primary, #8b5cf6) !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 1024px) {
+  #appShell.sidebar-collapsed #openProfileBtn {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 44px !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    padding: 8px 10px !important;
+  }
+  #appShell.sidebar-collapsed #openProfileBtn .sidebar-nav-btn-left {
+    display: flex !important;
+  }
+}
