@@ -545,3 +545,119 @@
   }
   #appShell .header-center select { max-width: 96px; font-size: 9px; }
 }
+
+
+/* ============================================================
+   SOURCE AUDIT FIXES · December 2026
+   Keep the responsive header's grid items inside their named
+   tracks, and make rich message content safe at narrow widths.
+   ============================================================ */
+
+/* The compact brand pseudo-element is useful beside the flex header
+   on tablets, but becomes an unplaced grid item in the two-row phone
+   header. The conversation title row already provides the identity. */
+@media (max-width: 480px) {
+  #appShell .workspace-header::before {
+    content: none;
+    display: none;
+  }
+
+  #appShell .header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #appShell .header-chat-title-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  #appShell .header-chat-title {
+    min-width: 0;
+    max-width: 100%;
+    font-size: clamp(12px, 3.5vw, 14px);
+    line-height: 1.25;
+  }
+
+  #appShell #renameActiveChatBtn {
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    min-height: 32px;
+  }
+
+  #appShell .header-right {
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #appShell .header-center .control-pill-select {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+}
+
+/* Short-height phones need less decorative vertical space, not smaller
+   reading text or hidden primary controls. */
+@media (max-width: 767px) and (max-height: 620px) {
+  #appShell .chat-stream-inner {
+    padding-block: 7px 12px;
+    gap: 12px;
+  }
+
+  #appShell .welcome-screen {
+    padding-block: 10px;
+    gap: 10px;
+  }
+
+  #appShell .welcome-prism-badge {
+    width: 48px;
+    height: 48px;
+  }
+
+  #appShell .composer-textarea {
+    max-height: min(18dvh, 88px);
+  }
+}
+
+/* Markdown tables and embedded media must stay within the reading
+   column. Wide tables become locally scrollable instead of widening
+   the entire conversation surface. */
+#appShell .message-content table,
+#appShell .markdown-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#appShell .message-content img,
+#appShell .message-content video,
+#appShell .message-content iframe,
+#appShell .markdown-body img,
+#appShell .markdown-body video,
+#appShell .markdown-body iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+#appShell .message-content,
+#appShell .markdown-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#appShell .message-content pre,
+#appShell .markdown-body pre {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
