@@ -41,12 +41,13 @@
       const button = event.target.closest("button[data-section]");
       if (button) activate(button.dataset.section, button);
     });
-    document.body.appendChild(nav);
+    (document.getElementById("appShell") || document.body).appendChild(nav);
   }
   function sync() {
     if (mobileQuery.matches) mount();
     else document.querySelector(".rw-mobile-tabbar")?.remove();
   }
-  document.addEventListener("DOMContentLoaded", sync, { once: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync, { once: true });
+  else sync();
   mobileQuery.addEventListener?.("change", sync);
 })();
