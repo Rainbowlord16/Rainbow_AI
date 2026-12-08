@@ -292,3 +292,177 @@
     transform: none;
   }
 }
+
+
+/* Second-pass component finish: menus, tool surfaces, tabs and feedback. */
+#appShell .profile-menu,
+#appShell .km-card,
+#appShell .ra-card,
+#appShell .ra-agent,
+#appShell .ra-run-item,
+#appShell .rh-card,
+#appShell .rw2-card,
+#appShell .studio-card,
+#appShell .modal-panel {
+  border-radius: var(--rw-shape-lg);
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 5px 18px rgba(0,0,0,.045);
+}
+
+#appShell .profile-menu {
+  padding: 9px;
+  background: color-mix(in srgb, var(--bg-surface-1) 96%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow: 0 18px 46px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.04);
+}
+#appShell .profile-menu button {
+  min-height: 40px;
+  border-radius: var(--rw-shape-sm);
+  transition: background-color 170ms var(--rw-ease), color 170ms var(--rw-ease), transform 170ms var(--rw-ease);
+}
+#appShell .profile-menu button:active {
+  transform: scale(.985);
+}
+
+#appShell .km-field input,
+#appShell .km-field textarea,
+#appShell .km-field select,
+#appShell .rh-field input,
+#appShell .rh-field textarea,
+#appShell .rh-field select,
+#appShell .rw2-field input,
+#appShell .rw2-field textarea,
+#appShell .rw2-field select,
+#appShell .sidebar-search-input,
+#appShell .staged-file-pill {
+  border-radius: var(--rw-shape-sm);
+}
+#appShell .km-field input:focus,
+#appShell .km-field textarea:focus,
+#appShell .km-field select:focus,
+#appShell .rh-field input:focus,
+#appShell .rh-field textarea:focus,
+#appShell .rh-field select:focus,
+#appShell .rw2-field input:focus,
+#appShell .rw2-field textarea:focus,
+#appShell .rw2-field select:focus,
+#appShell .sidebar-search-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent-primary) 64%, var(--border-default));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+#appShell .km-tab,
+#appShell .ra-tab,
+#appShell .rh-tab,
+#appShell .rw2-tabs button,
+#appShell .km-tabs button,
+#appShell .rw2-tabs [role="tab"],
+#appShell .km-tabs [role="tab"] {
+  border-radius: var(--rw-shape-sm);
+  transition: background-color 180ms var(--rw-ease), color 180ms var(--rw-ease), border-color 180ms var(--rw-ease);
+}
+#appShell .km-tab.active,
+#appShell .ra-tab.active,
+#appShell .rh-tab.active,
+#appShell .rw2-tabs .active,
+#appShell .km-tabs .active,
+#appShell [role="tab"][aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-surface-2));
+  border-color: color-mix(in srgb, var(--accent-primary) 28%, var(--border-default));
+}
+
+#appShell .toast {
+  border: 1px solid var(--border-default);
+  border-radius: var(--rw-shape-md);
+  background: color-mix(in srgb, var(--bg-surface-1) 96%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow: 0 12px 34px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.035);
+}
+#appShell .scroll-bottom-btn {
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+#appShell .kbd-badge,
+#appShell .nav-badge,
+#appShell .welcome-prism-badge {
+  border-radius: 999px;
+}
+#appShell .staged-file-pill {
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--bg-surface-2) 90%, transparent);
+  transition: border-color 180ms var(--rw-ease), background-color 180ms var(--rw-ease);
+}
+#appShell .staged-file-pill:hover {
+  border-color: var(--border-default);
+}
+
+/* Quiet, consistent scrollbars and text selection. */
+#appShell * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-muted) 30%, transparent) transparent;
+}
+#appShell *::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+#appShell *::-webkit-scrollbar-track {
+  background: transparent;
+}
+#appShell *::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  background-clip: padding-box;
+}
+#appShell *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 48%, transparent);
+  background-clip: padding-box;
+}
+#appShell ::selection {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-primary) 28%, transparent);
+}
+
+/* Prevent accidental blue flashes and preserve deliberate keyboard focus. */
+#appShell button,
+#appShell a,
+#appShell [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+#appShell :is(button, a, input, select, textarea, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+@supports (corner-shape: squircle) {
+  #appShell .profile-menu,
+  #appShell .km-card,
+  #appShell .ra-card,
+  #appShell .ra-agent,
+  #appShell .ra-run-item,
+  #appShell .rh-card,
+  #appShell .rw2-card,
+  #appShell .studio-card,
+  #appShell .modal-panel,
+  #appShell .toast,
+  #appShell .scroll-bottom-btn,
+  #appShell .staged-file-pill {
+    corner-shape: squircle;
+  }
+}
+
+@media (max-width: 600px) {
+  #appShell .toast-region {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+  #appShell .toast {
+    max-width: 100%;
+  }
+}
