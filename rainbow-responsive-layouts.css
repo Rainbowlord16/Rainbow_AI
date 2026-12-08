@@ -456,7 +456,7 @@
 
 /* Final mobile header audit: reserve a full title row and a dedicated control row.
    This prevents the model picker and chat actions from being clipped at 320px. */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   #appShell .workspace-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -556,7 +556,7 @@
 /* The compact brand pseudo-element is useful beside the flex header
    on tablets, but becomes an unplaced grid item in the two-row phone
    header. The conversation title row already provides the identity. */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   #appShell .workspace-header::before {
     content: none;
     display: none;
@@ -660,4 +660,47 @@
   max-width: 100%;
   overscroll-behavior-inline: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+
+/* Mid-size phones and foldables: keep the same deliberate two-row
+   header until there is enough width for every action to remain visible. */
+@media (min-width: 481px) and (max-width: 600px) {
+  #appShell .workspace-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  #appShell #openNovaBtn {
+    width: 34px;
+    min-width: 34px;
+    flex: 0 0 34px;
+  }
+
+  #appShell #openNovaBtn span {
+    display: none;
+  }
+
+  #appShell .header-right .icon-btn,
+  #appShell .header-right .mode-toggle-btn {
+    flex-basis: 34px;
+    width: 34px;
+    min-width: 34px;
+  }
+}
+
+/* Wider compact tablets: retain the one-row header but reclaim the
+   brand pseudo-element's width so model and action controls do not clip. */
+@media (min-width: 601px) and (max-width: 767px) {
+  #appShell .workspace-header::before {
+    content: none;
+    display: none;
+  }
+
+  #appShell .header-center select {
+    max-width: 132px;
+  }
+
+  #appShell .header-right {
+    gap: 3px;
+  }
 }
