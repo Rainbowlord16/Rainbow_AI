@@ -30,18 +30,22 @@
     }
   }
   function mount() {
-    if (document.querySelector(".rw-mobile-tabbar")) return;
-    const nav = document.createElement("nav");
-    nav.className = "rw-mobile-tabbar";
-    nav.setAttribute("aria-label", "Main navigation");
-    nav.innerHTML = [
-      ["chat", "Chat"], ["history", "History"], ["tools", "Tools"], ["settings", "Settings"], ["update", "Update"]
-    ].map(([key, label]) => '<button type="button" data-section="' + key + '" aria-selected="' + (key === "chat") + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + '</svg><span>' + label + '</span></button>').join("");
+    let nav = document.querySelector(".rw-mobile-tabbar");
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.className = "rw-mobile-tabbar";
+      nav.setAttribute("aria-label", "Main navigation");
+      nav.innerHTML = [
+        ["chat", "Chat"], ["history", "History"], ["tools", "Tools"], ["settings", "Settings"], ["update", "Update"]
+      ].map(([key, label]) => '<button type="button" data-section="' + key + '" aria-selected="' + (key === "chat") + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + '</svg><span>' + label + '</span></button>').join("");
+      document.body.appendChild(nav);
+    }
+    if (nav.dataset.rwBound === "true") return;
+    nav.dataset.rwBound = "true";
     nav.addEventListener("click", event => {
       const button = event.target.closest("button[data-section]");
       if (button) activate(button.dataset.section, button);
     });
-    document.body.appendChild(nav);
   }
   function sync() {
     if (mobileQuery.matches) mount();
