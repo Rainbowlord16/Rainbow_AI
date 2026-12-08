@@ -32,7 +32,7 @@
     nav.className = "rw-mobile-tabbar";
     nav.setAttribute("aria-label", "Main navigation");
     nav.innerHTML = [
-      ["chat", "Chat"], ["history", "History"], ["tools", "Tools"], ["settings", "Settings"]
+      ["chat", "Chat"], ["history", "History"], ["tools", "Tools"], ["settings", "Settings"], ["update", "Update"]
     ].map(([key, label]) => '<button type="button" data-section="' + key + '" aria-selected="' + (key === "chat") + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + '</svg><span>' + label + '</span></button>').join("");
     nav.addEventListener("click", event => {
       const button = event.target.closest("button[data-section]");
