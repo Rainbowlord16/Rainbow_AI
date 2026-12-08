@@ -41,7 +41,7 @@
       const button = event.target.closest("button[data-section]");
       if (button) activate(button.dataset.section, button);
     });
-    (document.getElementById("appShell") || document.body).appendChild(nav);
+    document.body.appendChild(nav);
   }
   function sync() {
     if (mobileQuery.matches) mount();
