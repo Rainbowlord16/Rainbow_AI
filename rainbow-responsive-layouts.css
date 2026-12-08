@@ -1155,24 +1155,37 @@
   }
   #appShell:not(.sidebar-collapsed) .sidebar-footer-actions .sidebar-nav-btn-left {
     display: inline-flex !important;
-    flex: 1 1 auto;
+    flex: 0 0 auto !important;
     flex-direction: row !important;
-    align-items: center;
-    min-width: 0 !important;
-    width: auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    min-width: max-content !important;
+    width: max-content !important;
+    max-width: none !important;
     white-space: nowrap !important;
     writing-mode: horizontal-tb !important;
     text-orientation: mixed !important;
-    overflow: visible;
+    overflow: visible !important;
+  }
+  #appShell:not(.sidebar-collapsed) #openSettingsBtn {
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
   }
   #appShell:not(.sidebar-collapsed) #openSettingsBtn .hide-on-collapse {
-    display: inline !important;
-    width: auto !important;
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
     opacity: 1 !important;
     pointer-events: auto !important;
     white-space: nowrap !important;
     overflow-wrap: normal !important;
     word-break: keep-all !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    line-height: 1.2 !important;
   }
   #appShell:not(.sidebar-collapsed) .sidebar-footer-actions > #openShortcutsBtn {
     width: 42px !important;
