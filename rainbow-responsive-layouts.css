@@ -1093,3 +1093,42 @@
   .rw-mobile-tabbar button[data-section="update"] { color: var(--accent-primary); font-weight: 750; }
   #appShell .composer-region { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* DESKTOP SETTINGS TAB ORIENTATION · Keep the settings navigation in a
+   readable horizontal row even when broad responsive button rules are active. */
+@media (min-width: 1025px) {
+  #settingsModal .modal-tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #settingsModal .modal-tab-btn {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    text-align: center;
+    padding: 8px 13px !important;
+  }
+  #settingsModal .modal-tab-btn > * {
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+  }
+}
+
