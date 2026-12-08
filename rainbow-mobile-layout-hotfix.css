@@ -1,0 +1,92 @@
+/* Mobile layout hotfix: the navigation dock is appended directly to body,
+   so all dock rules must target it at document level, not under #appShell. */
+@media (max-width: 1024px) {
+  body > .rw-mobile-tabbar {
+    position: fixed !important;
+    z-index: 9999 !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-width: 560px !important;
+    min-height: 60px !important;
+    margin-inline: auto !important;
+    padding: 5px !important;
+    border: 1px solid var(--border-default, rgba(255,255,255,.16)) !important;
+    border-radius: 19px !important;
+    background: color-mix(in srgb, var(--bg-surface-1, #111522) 94%, transparent) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.07) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+    backdrop-filter: blur(20px) saturate(1.2) !important;
+    box-sizing: border-box !important;
+  }
+  body > .rw-mobile-tabbar > button {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    padding: 3px 0 !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    background: transparent !important;
+    color: var(--text-secondary, #aab0c0) !important;
+    font: inherit !important;
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+    box-sizing: border-box !important;
+  }
+  body > .rw-mobile-tabbar > button svg {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  body > .rw-mobile-tabbar > button[aria-selected="true"] {
+    color: var(--text-primary, #fff) !important;
+    background: var(--bg-surface-2, rgba(255,255,255,.09)) !important;
+  }
+  body > .rw-mobile-tabbar > button[data-section="update"] {
+    color: var(--accent-primary, #9b8cff) !important;
+    font-weight: 750 !important;
+  }
+  #appShell .composer-region {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+@media (max-width: 359px) {
+  body > .rw-mobile-tabbar {
+    left: 5px !important;
+    right: 5px !important;
+    min-height: 56px !important;
+    padding: 4px !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  body > .rw-mobile-tabbar > button {
+    min-height: 44px !important;
+    font-size: 8px !important;
+    letter-spacing: -.15px !important;
+  }
+  body > .rw-mobile-tabbar > button svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
+  }
+  #appShell .composer-region {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
