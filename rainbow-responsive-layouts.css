@@ -1132,3 +1132,54 @@
   }
 }
 
+/* DESKTOP SIDEBAR FOOTER · Give Profile, Settings and Shortcuts real columns.
+   Prevent the Settings label from collapsing into one-letter vertical lines. */
+@media (min-width: 769px) {
+  #appShell:not(.sidebar-collapsed) .sidebar-footer-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px !important;
+    align-items: center;
+    gap: 6px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  #appShell:not(.sidebar-collapsed) .sidebar-footer-actions > #openProfileBtn,
+  #appShell:not(.sidebar-collapsed) .sidebar-footer-actions > #openSettingsBtn {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+    justify-content: flex-start;
+    white-space: nowrap !important;
+  }
+  #appShell:not(.sidebar-collapsed) .sidebar-footer-actions .sidebar-nav-btn-left {
+    display: inline-flex !important;
+    flex: 1 1 auto;
+    flex-direction: row !important;
+    align-items: center;
+    min-width: 0 !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    overflow: visible;
+  }
+  #appShell:not(.sidebar-collapsed) #openSettingsBtn .hide-on-collapse {
+    display: inline !important;
+    width: auto !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+  #appShell:not(.sidebar-collapsed) .sidebar-footer-actions > #openShortcutsBtn {
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    flex: 0 0 42px !important;
+    justify-self: end;
+  }
+}
+
