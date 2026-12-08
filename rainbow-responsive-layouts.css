@@ -1199,7 +1199,7 @@
 /* PHONE BOTTOM DOCK · Turn the unused lower strip into useful navigation.
    Keep the composer clear of the fixed dock and preserve the safe-area inset. */
 @media (max-width: 767px) {
-  #appShell .rw-mobile-tabbar {
+  .rw-mobile-tabbar {
     position: fixed !important;
     z-index: 220 !important;
     left: 8px !important;
@@ -1222,7 +1222,7 @@
     -webkit-backdrop-filter: blur(18px) saturate(1.18);
     backdrop-filter: blur(18px) saturate(1.18);
   }
-  #appShell .rw-mobile-tabbar button {
+  .rw-mobile-tabbar button {
     display: flex !important;
     flex: 1 1 0 !important;
     flex-direction: column !important;
@@ -1244,17 +1244,17 @@
     word-break: keep-all !important;
     text-align: center;
   }
-  #appShell .rw-mobile-tabbar button svg {
+  .rw-mobile-tabbar button svg {
     display: block;
     flex: 0 0 17px;
     width: 17px;
     height: 17px;
   }
-  #appShell .rw-mobile-tabbar button[aria-selected="true"] {
+  .rw-mobile-tabbar button[aria-selected="true"] {
     color: var(--text-primary);
     background: var(--bg-surface-2, rgba(255,255,255,.08));
   }
-  #appShell .rw-mobile-tabbar button[data-section="update"] {
+  .rw-mobile-tabbar button[data-section="update"] {
     color: var(--accent-primary);
     font-weight: 750;
   }
