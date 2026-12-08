@@ -466,3 +466,402 @@
     max-width: 100%;
   }
 }
+
+
+
+/* ==========================================================================
+   RAINBOW AI / COMPOSITION PASS
+   A stronger product shell: calmer navigation, a purposeful welcome canvas,
+   clearer hierarchy and responsive surfaces. Presentation only.
+   ========================================================================== */
+
+:root {
+  --rw-depth-1: 0 2px 8px rgba(0,0,0,.045);
+  --rw-depth-2: 0 12px 34px rgba(0,0,0,.09);
+  --rw-depth-3: 0 24px 64px rgba(0,0,0,.15);
+  --rw-panel-line: color-mix(in srgb, var(--border-default) 78%, transparent);
+  --rw-surface-raised: color-mix(in srgb, var(--bg-surface-1) 94%, white 6%);
+}
+[data-theme="light"] {
+  --rw-depth-1: 0 2px 8px rgba(15,23,42,.035);
+  --rw-depth-2: 0 12px 34px rgba(15,23,42,.075);
+  --rw-depth-3: 0 24px 64px rgba(15,23,42,.11);
+  --rw-surface-raised: #fff;
+}
+
+/* A little atmospheric depth, without putting a foggy layer over the UI. */
+#appShell .workspace-main {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 0%, color-mix(in srgb, var(--accent-primary) 7%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 12% 100%, color-mix(in srgb, var(--accent-secondary) 5%, transparent), transparent 38rem),
+    var(--bg-app);
+}
+#appShell .workspace-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 18%, transparent) .65px, transparent .65px);
+  background-size: 19px 19px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+}
+#appShell .sidebar {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-sidebar) 94%, var(--accent-primary) 6%), var(--bg-sidebar) 34%);
+  border-right-color: var(--rw-panel-line);
+  box-shadow: 5px 0 28px rgba(0,0,0,.035);
+}
+#appShell .sidebar-header {
+  min-height: 68px;
+  border-bottom-color: var(--rw-panel-line);
+  padding-inline: 18px;
+}
+#appShell .brand-icon {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--accent-primary) 16%, transparent);
+}
+#appShell .sidebar-nav-btn,
+#appShell .sidebar-explore-btn {
+  min-height: 42px;
+  margin-inline: 7px;
+  padding-inline: 12px;
+  border: 1px solid transparent;
+}
+#appShell .sidebar-nav-btn.active,
+#appShell .sidebar-explore-btn.active {
+  background: color-mix(in srgb, var(--accent-primary) 11%, var(--bg-surface-1));
+  border-color: color-mix(in srgb, var(--accent-primary) 19%, var(--border-subtle));
+  box-shadow: inset 2px 0 0 var(--accent-primary), 0 2px 8px rgba(0,0,0,.035);
+}
+#appShell .new-chat-btn {
+  min-height: 44px;
+  border-radius: 14px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--accent-primary) 10%, transparent);
+}
+
+/* The top bar becomes a quiet, well-spaced command surface. */
+#appShell .workspace-header {
+  min-height: 66px;
+  height: auto;
+  padding: 9px clamp(14px, 2.2vw, 30px);
+  border-bottom-color: var(--rw-panel-line);
+  background: color-mix(in srgb, var(--bg-app) 84%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.28);
+  backdrop-filter: blur(22px) saturate(1.28);
+  box-shadow: 0 5px 22px rgba(0,0,0,.025);
+}
+#appShell .header-left { gap: 11px; }
+#appShell .header-chat-title {
+  font-size: .94rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+#appShell .header-center { gap: 8px; }
+#appShell .control-pill-select {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--rw-panel-line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--bg-surface-1) 78%, transparent);
+}
+#appShell .header-right { gap: 6px; }
+#appShell .header-right .icon-btn,
+#appShell .header-right .mode-toggle-btn,
+#appShell #openNovaBtn {
+  min-height: 38px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+#appShell .header-right .icon-btn:hover,
+#appShell .header-right .mode-toggle-btn:hover,
+#appShell #openNovaBtn:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--rw-panel-line);
+}
+
+/* Give the welcome state the feeling of a designed landing surface. */
+#appShell .chat-scroll-container {
+  padding-top: clamp(24px, 4.5vh, 58px);
+  padding-bottom: 34px;
+}
+#appShell #chatStreamInner {
+  max-width: 960px;
+}
+#appShell .welcome-screen {
+  width: min(100%, 900px);
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-areas:
+    "mark intro"
+    "tools tools"
+    "prompts prompts";
+  align-items: center;
+  justify-items: stretch;
+  column-gap: 20px;
+  row-gap: clamp(19px, 2.5vw, 28px);
+  padding: clamp(22px, 3.2vw, 38px);
+  text-align: left;
+  border: 1px solid var(--rw-panel-line);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--accent-primary) 9%, transparent), transparent 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--bg-surface-1) 98%, white 2%), color-mix(in srgb, var(--bg-surface-1) 91%, var(--bg-surface-2)));
+  box-shadow: var(--rw-depth-2), inset 0 1px 0 rgba(255,255,255,.045);
+}
+#appShell .welcome-prism-badge {
+  grid-area: mark;
+  width: 68px;
+  height: 68px;
+  border-radius: 21px;
+  background: color-mix(in srgb, var(--bg-surface-1) 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border-default));
+  box-shadow: 0 9px 28px color-mix(in srgb, var(--accent-primary) 15%, transparent), inset 0 1px 0 rgba(255,255,255,.12);
+}
+#appShell .welcome-screen > div:nth-child(2) {
+  grid-area: intro;
+  min-width: 0;
+}
+#appShell .welcome-screen > div:nth-child(2)::before {
+  content: "YOUR AI WORKSPACE";
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-primary);
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .16em;
+}
+#appShell .welcome-heading {
+  max-width: 720px;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -.065em;
+  font-weight: 650;
+  background: linear-gradient(105deg, var(--text-primary) 4%, color-mix(in srgb, var(--text-primary) 70%, var(--accent-primary)) 72%, var(--accent-primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#appShell .welcome-subtext {
+  max-width: 620px;
+  margin-top: 12px;
+  font-size: clamp(.9rem, 1.2vw, 1.02rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+#appShell .welcome-capabilities {
+  grid-area: tools;
+  justify-content: flex-start;
+  gap: 9px;
+  padding-top: 1px;
+}
+#appShell .capability-chip {
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-surface-2) 76%, transparent);
+  border-color: var(--rw-panel-line);
+  font-size: .77rem;
+  font-weight: 550;
+}
+#appShell .capability-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent-primary) 36%, var(--border-default));
+  background: color-mix(in srgb, var(--accent-primary) 9%, var(--bg-surface-2));
+}
+#appShell .starter-prompts-section {
+  grid-area: prompts;
+  gap: 13px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rw-panel-line);
+}
+#appShell .starter-prompts-header {
+  padding-inline: 1px;
+}
+#appShell .starter-prompts-title {
+  color: var(--text-primary);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .105em;
+}
+#appShell #shuffleStartersBtn {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+#appShell .starter-grid {
+  gap: 11px;
+}
+#appShell .starter-grid .starter-card {
+  min-height: 126px;
+  padding: 17px 18px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-surface-1) 88%, var(--bg-surface-2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), var(--rw-depth-1);
+}
+#appShell .starter-grid .starter-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent-primary) 34%, var(--border-default));
+  background: color-mix(in srgb, var(--accent-primary) 5%, var(--bg-surface-1));
+  box-shadow: var(--rw-depth-2);
+}
+#appShell .starter-card-title {
+  font-size: .94rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+#appShell .starter-card-description {
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Conversation view: readable line length and a stable visual rhythm. */
+#appShell #messagesList {
+  max-width: 850px;
+  margin-inline: auto;
+}
+#appShell .message-row {
+  max-width: 100%;
+}
+#appShell .assistant-row .message-bubble {
+  max-width: 100%;
+}
+#appShell .message-content {
+  font-size: 1rem;
+  line-height: 1.78;
+}
+#appShell .message-content h1,
+#appShell .message-content h2,
+#appShell .message-content h3 {
+  letter-spacing: -.035em;
+}
+#appShell .message-content pre,
+#appShell .markdown-body pre {
+  box-shadow: var(--rw-depth-1);
+  border-color: var(--rw-panel-line);
+}
+#appShell .message-content table,
+#appShell .markdown-body table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--rw-panel-line);
+  border-radius: 15px;
+}
+#appShell .message-content th,
+#appShell .markdown-body th {
+  background: var(--bg-surface-2);
+  font-weight: 650;
+}
+#appShell .message-content td,
+#appShell .message-content th,
+#appShell .markdown-body td,
+#appShell .markdown-body th {
+  padding: 10px 13px;
+  border-color: var(--border-subtle);
+}
+
+/* The input is the main action: make it look precise and inviting. */
+#appShell .composer-region {
+  padding-top: 12px;
+  padding-bottom: max(17px, env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg-app) 84%, transparent) 18%, var(--bg-app) 58%);
+}
+#appShell .composer-container {
+  max-width: 900px;
+}
+#appShell .composer-box {
+  padding: 12px 15px 10px;
+  border-radius: 23px;
+  border-color: color-mix(in srgb, var(--border-default) 92%, var(--accent-primary));
+  background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+  box-shadow: 0 10px 32px rgba(0,0,0,.09), inset 0 1px 0 rgba(255,255,255,.055);
+}
+#appShell .composer-textarea {
+  min-height: 42px;
+  padding: 8px 5px;
+  font-size: .98rem;
+  line-height: 1.6;
+}
+#appShell .composer-toolbar {
+  padding-top: 8px;
+}
+#appShell .composer-tool-btn {
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: 11px;
+}
+#appShell .send-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 14px;
+}
+
+/* Smaller screens keep the same design language, not a squeezed desktop. */
+@media (min-width: 1024px) {
+  #appShell .welcome-screen { margin-block: auto; }
+}
+@media (max-width: 767px) {
+  #appShell .workspace-header {
+    background: color-mix(in srgb, var(--bg-app) 91%, transparent);
+    box-shadow: 0 3px 16px rgba(0,0,0,.025);
+  }
+  #appShell .chat-scroll-container {
+    padding-top: 18px;
+    padding-bottom: 22px;
+  }
+  #appShell .welcome-screen {
+    grid-template-columns: 1fr;
+    grid-template-areas: "mark" "intro" "tools" "prompts";
+    justify-items: center;
+    row-gap: 17px;
+    width: min(100%, 560px);
+    padding: 21px 16px;
+    border-radius: 23px;
+    text-align: center;
+  }
+  #appShell .welcome-screen > div:nth-child(2) { text-align: center; }
+  #appShell .welcome-screen > div:nth-child(2)::before { margin-bottom: 7px; }
+  #appShell .welcome-heading { font-size: clamp(1.8rem, 7vw, 2.45rem); }
+  #appShell .welcome-subtext { margin-inline: auto; }
+  #appShell .welcome-capabilities { justify-content: center; }
+  #appShell .starter-prompts-section { padding-top: 16px; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #appShell .starter-grid .starter-card { min-height: 112px; padding: 13px; }
+  #appShell .composer-region { padding-top: 7px; }
+  #appShell .composer-box { border-radius: 19px; padding: 9px 11px; }
+}
+@media (max-width: 420px) {
+  #appShell .welcome-screen { padding: 18px 13px; row-gap: 14px; }
+  #appShell .welcome-prism-badge { width: 58px; height: 58px; border-radius: 18px; }
+  #appShell .starter-grid { grid-template-columns: 1fr; }
+  #appShell .starter-grid .starter-card { min-height: 86px; }
+  #appShell .starter-prompts-title { font-size: .69rem; }
+  #appShell .capability-chip { min-height: 34px; padding-inline: 10px; }
+}
+@media (max-width: 359px) {
+  #appShell .welcome-heading { font-size: 1.7rem; }
+  #appShell .welcome-subtext { font-size: .86rem; }
+  #appShell .welcome-screen { padding: 15px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell .starter-grid .starter-card,
+  #appShell .capability-chip,
+  #appShell .composer-box {
+    transition: none !important;
+  }
+}
+@supports (corner-shape: squircle) {
+  #appShell .welcome-screen,
+  #appShell .welcome-prism-badge,
+  #appShell .capability-chip,
+  #appShell .starter-grid .starter-card,
+  #appShell .composer-box,
+  #appShell .control-pill-select {
+    corner-shape: squircle;
+  }
+}
