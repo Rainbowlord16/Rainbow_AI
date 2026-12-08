@@ -714,7 +714,7 @@
   font-weight: 650;
   letter-spacing: -.02em;
 }
-#appShell .starter-card-description {
+#appShell .starter-card-desc {
   color: var(--text-secondary);
   line-height: 1.55;
 }
