@@ -887,3 +887,112 @@ html[data-theme="light"] #appShell .sidebar-header .brand-icon > img.brand-logo-
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* Collapsed brand control: the brand button becomes the single centered SVG toggle.
+   Keep the theme-specific logo in expanded mode; never show a second header icon. */
+#appShell .sidebar-header #brandHomeBtn,
+#appShell .sidebar-header #sidebarCollapseBtn {
+  box-sizing: border-box !important;
+}
+#appShell .sidebar-header #brandHomeBtn .brand-collapse-glyph {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+#appShell .sidebar-header #sidebarCollapseBtn {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#appShell .sidebar-header #sidebarCollapseBtn > svg {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  shape-rendering: geometricPrecision !important;
+}
+#appShell.sidebar-collapsed .sidebar-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 0 6px !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn {
+  display: grid !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  place-items: center !important;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,.12)) !important;
+  border-radius: 13px !important;
+  background: var(--bg-surface-2, rgba(255,255,255,.045)) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), inset 0 1px rgba(255,255,255,.045) !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon {
+  display: grid !important;
+  position: relative !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  place-items: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon > img,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-text-wrap {
+  display: none !important;
+  visibility: hidden !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-collapse-glyph {
+  display: block !important;
+  position: static !important;
+  inset: auto !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: var(--text-primary, currentColor) !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  shape-rendering: geometricPrecision !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-original-mark,
+#appShell.sidebar-collapsed .sidebar-header #sidebarCollapseBtn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:hover {
+  border-color: var(--border-default, rgba(255,255,255,.2)) !important;
+  background: var(--bg-surface-hover, rgba(255,255,255,.075)) !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:focus-visible {
+  outline: 2px solid var(--accent-primary, #8b5cf6) !important;
+  outline-offset: 2px !important;
+}
