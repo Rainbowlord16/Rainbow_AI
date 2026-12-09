@@ -9801,5 +9801,43 @@ body { overflow: hidden; }
 })();
 </script>
   <link rel="stylesheet" href="./rainbow-layout-fixes.css" />
+<style id="rw-sidebar-brand-morph-final">
+    /* The two raster logo variants are the default state only. On hover/focus
+       they must fully yield the same icon slot to the toggle SVG. */
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-dark,
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-light {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: scale(1) !important;
+      transition: opacity .16s ease, transform .18s ease, visibility .16s ease !important;
+    }
+    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > img.brand-logo-dark,
+    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > img.brand-logo-light,
+    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > img.brand-logo-dark,
+    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > img.brand-logo-light {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transform: scale(.78) !important;
+    }
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > svg.brand-collapse-glyph {
+      display: block !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transform: scale(.78) !important;
+      transition: opacity .16s ease, transform .18s ease, visibility .16s ease !important;
+    }
+    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > svg.brand-collapse-glyph,
+    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > svg.brand-collapse-glyph {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: scale(1) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img,
+      #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > svg.brand-collapse-glyph {
+        transition: none !important;
+      }
+    }
+  </style>
 </body>
 </html>
