@@ -257,3 +257,490 @@ body > nav.rw-mobile-tabbar { display: none !important; }
     display: flex !important;
   }
 }
+
+/* Rainbow AI sidebar system pass: one spacing grid, one icon contract, no SVG animation collisions. */
+:root {
+  --sidebar-expanded: 288px;
+  --sidebar-rail: 76px;
+}
+#appShell .sidebar {
+  flex: 0 0 var(--sidebar-expanded) !important;
+  width: var(--sidebar-expanded) !important;
+  min-width: var(--sidebar-expanded) !important;
+  max-width: var(--sidebar-expanded) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border-right: 1px solid var(--border-default, rgba(255,255,255,.1)) !important;
+}
+#appShell.sidebar-collapsed .sidebar {
+  flex-basis: var(--sidebar-rail) !important;
+  width: var(--sidebar-rail) !important;
+  min-width: var(--sidebar-rail) !important;
+  max-width: var(--sidebar-rail) !important;
+}
+
+/* Header: the logo remains a logo; the dedicated button owns collapse/expand. */
+#appShell .sidebar-header {
+  position: relative !important;
+  flex: 0 0 60px !important;
+  height: 60px !important;
+  min-height: 60px !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,.08)) !important;
+}
+#appShell .sidebar-header .brand-logo-btn {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: 5px 4px !important;
+  transform: none !important;
+}
+#appShell .sidebar-header .brand-icon {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+#appShell .sidebar-header .brand-icon img {
+  display: block !important;
+  width: 26px !important;
+  height: 26px !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#appShell .sidebar-header .brand-icon .brand-collapse-glyph,
+#appShell .sidebar-header .brand-icon .brand-original-mark {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+}
+#appShell .sidebar-header .brand-text-wrap {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+#appShell .sidebar-header .brand-title,
+#appShell .sidebar-header .brand-subtitle {
+  display: block !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#appShell .sidebar-header #sidebarCollapseBtn {
+  display: grid !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  position: static !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  place-items: center !important;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,.1)) !important;
+  border-radius: 11px !important;
+  background: var(--bg-surface-2, rgba(255,255,255,.045)) !important;
+}
+#appShell .sidebar-header #sidebarCollapseBtn:hover {
+  background: var(--bg-surface-hover, rgba(255,255,255,.08)) !important;
+  border-color: var(--border-default, rgba(255,255,255,.18)) !important;
+}
+#appShell.sidebar-collapsed .sidebar-header {
+  padding: 0 5px !important;
+  gap: 3px !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-btn {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  padding: 0 !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-icon {
+  width: 30px !important;
+  height: 30px !important;
+  flex-basis: 30px !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-text-wrap {
+  display: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #sidebarCollapseBtn {
+  flex-basis: 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Primary actions and navigation share the same rhythm and hit-area geometry. */
+#appShell .sidebar-top-actions {
+  flex: 0 0 auto !important;
+  padding: 10px 10px 8px !important;
+  gap: 6px !important;
+}
+#appShell .new-chat-btn,
+#appShell .sidebar-explore-btn {
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  font-size: .84rem !important;
+}
+#appShell .new-chat-btn-left,
+#appShell .sidebar-nav-btn-left {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  gap: 11px !important;
+}
+#appShell .sidebar-search-wrap {
+  min-height: 40px !important;
+}
+#appShell .sidebar-search-input {
+  min-height: 40px !important;
+  border-radius: 11px !important;
+  padding-left: 36px !important;
+}
+#appShell .sidebar-modules {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  max-height: min(40vh, 390px) !important;
+  padding: 8px 9px 10px !important;
+  gap: 3px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--border-default, #475569) transparent !important;
+}
+#appShell .sidebar-modules .sidebar-nav-btn {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 11px !important;
+  gap: 10px !important;
+  border-radius: 11px !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  font-size: .835rem !important;
+  line-height: 1.2 !important;
+}
+#appShell .sidebar-nav-btn-left > span:not(.nav-badge),
+#appShell .sidebar-nav-btn-left .hide-on-collapse {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#appShell .sidebar-chat-section {
+  flex: 1 1 0 !important;
+  min-height: 112px !important;
+  overflow: hidden !important;
+}
+#appShell .sidebar-chat-section .sidebar-history {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 5px 9px 10px !important;
+  gap: 4px !important;
+  scrollbar-width: thin !important;
+}
+#appShell .sidebar-filter-bar {
+  padding: 7px 10px 5px !important;
+  gap: 5px !important;
+}
+#appShell .sidebar-footer {
+  flex: 0 0 auto !important;
+  padding: 9px 10px max(9px, env(safe-area-inset-bottom, 0px)) !important;
+  gap: 7px !important;
+  border-top: 1px solid var(--border-subtle, rgba(255,255,255,.08)) !important;
+}
+#appShell .sidebar-footer-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) 40px !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#appShell .sidebar-footer-actions > .sidebar-nav-btn,
+#appShell .sidebar-footer-actions > .icon-btn {
+  min-width: 0 !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 0 9px !important;
+  border-radius: 11px !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+#appShell .sidebar-footer-actions #openProfileBtn .profile-avatar {
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+}
+#appShell .sidebar-footer-actions #openSettingsBtn {
+  flex: 1 1 auto !important;
+}
+#appShell .sidebar-footer-actions #openShortcutsBtn {
+  width: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+}
+#appShell .gateway-status-bar {
+  min-height: 34px !important;
+  padding: 5px 9px !important;
+  border-radius: 10px !important;
+}
+
+/* Collapsed rail: true icon rail, centered hit targets, no wrapped labels. */
+#appShell.sidebar-collapsed .sidebar-top-actions {
+  align-items: center !important;
+  padding: 9px 7px 7px !important;
+}
+#appShell.sidebar-collapsed .new-chat-btn,
+#appShell.sidebar-collapsed .sidebar-explore-btn {
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  max-width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  margin-inline: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: row !important;
+  border-radius: 13px !important;
+  font-size: 0 !important;
+}
+#appShell.sidebar-collapsed .new-chat-btn-left,
+#appShell.sidebar-collapsed .sidebar-nav-btn-left {
+  flex: 0 0 auto !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+#appShell.sidebar-collapsed .sidebar-explore-btn > span,
+#appShell.sidebar-collapsed .new-chat-btn .kbd-badge,
+#appShell.sidebar-collapsed .sidebar-nav-btn .nav-badge {
+  display: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-search-wrap,
+#appShell.sidebar-collapsed .sidebar-chat-section,
+#appShell.sidebar-collapsed .gateway-status-bar,
+#appShell.sidebar-collapsed .rainbow-update-download {
+  display: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-modules {
+  flex: 1 1 auto !important;
+  max-height: none !important;
+  padding: 7px 8px !important;
+  overflow-y: auto !important;
+}
+#appShell.sidebar-collapsed .sidebar-modules .sidebar-nav-btn {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  border-radius: 12px !important;
+}
+#appShell.sidebar-collapsed .sidebar-modules .sidebar-nav-btn-left {
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+}
+#appShell.sidebar-collapsed .sidebar-footer {
+  padding: 8px 7px max(8px, env(safe-area-inset-bottom, 0px)) !important;
+}
+#appShell.sidebar-collapsed .sidebar-footer-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+#appShell.sidebar-collapsed .sidebar-footer-actions > .sidebar-nav-btn,
+#appShell.sidebar-collapsed .sidebar-footer-actions > .icon-btn {
+  flex: 0 0 44px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+#appShell.sidebar-collapsed .sidebar-footer-actions #openProfileBtn .profile-avatar {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+}
+
+/* One SVG contract inside the sidebar. Semantic hover animations are intentionally
+   disabled here so nested icon parts never compete with parent transforms. */
+#appShell .sidebar :where(svg) {
+  display: block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  overflow: hidden !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  vector-effect: non-scaling-stroke;
+}
+#appShell .sidebar :where(svg *) {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+#appShell .sidebar .brand-icon :where(svg) {
+  flex-basis: 22px !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+}
+#appShell .sidebar .sidebar-search-icon {
+  position: absolute !important;
+  left: 11px !important;
+  width: 15px !important;
+  min-width: 15px !important;
+  height: 15px !important;
+  min-height: 15px !important;
+}
+#appShell .sidebar .chat-item-icon,
+#appShell .sidebar .history-action-btn svg,
+#appShell .sidebar .chat-action-btn svg {
+  flex: 0 0 15px !important;
+  width: 15px !important;
+  min-width: 15px !important;
+  height: 15px !important;
+  min-height: 15px !important;
+}
+
+/* Mobile drawer always uses the expanded information layout, even if desktop was collapsed. */
+@media (max-width: 768px) {
+  #appShell .sidebar,
+  #appShell.sidebar-collapsed .sidebar {
+    flex: 0 0 auto !important;
+    width: min(86vw, 340px) !important;
+    min-width: 0 !important;
+    max-width: min(86vw, 340px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  #appShell .sidebar-header,
+  #appShell.sidebar-collapsed .sidebar-header {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  #appShell .sidebar-header .brand-logo-btn,
+  #appShell.sidebar-collapsed .sidebar-header .brand-logo-btn {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    justify-content: flex-start !important;
+  }
+  #appShell .sidebar-header .brand-text-wrap,
+  #appShell.sidebar-collapsed .sidebar-header .brand-text-wrap {
+    display: flex !important;
+  }
+  #appShell .sidebar-top-actions,
+  #appShell.sidebar-collapsed .sidebar-top-actions {
+    align-items: stretch !important;
+    padding: 10px 10px 8px !important;
+  }
+  #appShell.sidebar-collapsed .new-chat-btn,
+  #appShell.sidebar-collapsed .sidebar-explore-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    flex: 0 0 42px !important;
+    justify-content: flex-start !important;
+    flex-direction: row !important;
+    font-size: .84rem !important;
+    padding: 0 12px !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-explore-btn > span {
+    display: inline !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-chat-section {
+    display: flex !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-modules {
+    flex: 0 1 auto !important;
+    max-height: min(34vh, 300px) !important;
+    padding: 8px 9px 10px !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-modules .sidebar-nav-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 11px !important;
+    justify-content: space-between !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-footer {
+    padding: 9px 10px max(9px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-footer-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) 40px !important;
+    flex-direction: row !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-footer-actions > .sidebar-nav-btn,
+  #appShell.sidebar-collapsed .sidebar-footer-actions > .icon-btn {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    padding: 0 9px !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-footer-actions #openProfileBtn .sidebar-nav-btn-left,
+  #appShell.sidebar-collapsed .sidebar-nav-btn .hide-on-collapse {
+    display: flex !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  #appShell .sidebar { flex-basis: 276px !important; width: 276px !important; min-width: 276px !important; max-width: 276px !important; }
+  #appShell.sidebar-collapsed .sidebar { flex-basis: var(--sidebar-rail) !important; width: var(--sidebar-rail) !important; min-width: var(--sidebar-rail) !important; max-width: var(--sidebar-rail) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell .sidebar,
+  #appShell .sidebar * { scroll-behavior: auto !important; }
+}
