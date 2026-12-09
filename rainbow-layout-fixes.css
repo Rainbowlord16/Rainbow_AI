@@ -996,3 +996,11 @@ html[data-theme="light"] #appShell .sidebar-header .brand-icon > img.brand-logo-
   outline: 2px solid var(--accent-primary, #8b5cf6) !important;
   outline-offset: 2px !important;
 }
+
+/* The brand button itself owns the collapse interaction in both states.
+   The legacy adjacent button must never create a second, offset SVG control. */
+#appShell .sidebar-header #sidebarCollapseBtn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
