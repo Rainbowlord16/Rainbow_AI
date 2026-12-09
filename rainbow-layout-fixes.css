@@ -744,3 +744,34 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   #appShell .sidebar,
   #appShell .sidebar * { scroll-behavior: auto !important; }
 }
+
+/* Mobile drawer labels stay expanded even when the desktop rail state was saved. */
+@media (max-width: 768px) {
+  #appShell.sidebar-collapsed .sidebar .sidebar-search-wrap.hide-on-collapse { display: flex !important; }
+  #appShell.sidebar-collapsed .sidebar .sidebar-filter-bar.hide-on-collapse { display: flex !important; }
+  #appShell.sidebar-collapsed .sidebar .sidebar-section-label.hide-on-collapse { display: block !important; }
+  #appShell.sidebar-collapsed .sidebar .sidebar-history.hide-on-collapse { display: flex !important; }
+  #appShell.sidebar-collapsed .sidebar .active-project-banner.hide-on-collapse { display: flex !important; }
+  #appShell.sidebar-collapsed .sidebar .gateway-status-bar.hide-on-collapse { display: flex !important; }
+  #appShell.sidebar-collapsed .sidebar .sidebar-nav-btn .hide-on-collapse,
+  #appShell.sidebar-collapsed .sidebar .new-chat-btn .hide-on-collapse {
+    display: inline !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+  #appShell.sidebar-collapsed .sidebar .sidebar-nav-btn-left {
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  #appShell.sidebar-collapsed .sidebar .nav-badge,
+  #appShell.sidebar-collapsed .sidebar .kbd-badge {
+    display: inline-flex !important;
+  }
+  #appShell.sidebar-collapsed .sidebar .sidebar-footer-actions #openProfileBtn .sidebar-nav-btn-left {
+    display: flex !important;
+  }
+}
