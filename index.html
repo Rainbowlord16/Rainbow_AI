@@ -9801,6 +9801,54 @@ body { overflow: hidden; }
 })();
 </script>
   <link rel="stylesheet" href="./rainbow-layout-fixes.css" />
+
+  <style id="rw-sidebar-toggle-contract-v2">
+    #appShell:not(.sidebar-collapsed) .sidebar-header { justify-content:flex-start !important; }
+    #appShell:not(.sidebar-collapsed) #brandHomeBtn { flex:1 1 auto !important; min-width:0 !important; }
+    #appShell:not(.sidebar-collapsed) #brandHomeBtn .brand-icon > img { opacity:1 !important; visibility:visible !important; transform:none !important; }
+    #appShell:not(.sidebar-collapsed) #brandHomeBtn .brand-collapse-glyph { display:none !important; opacity:0 !important; visibility:hidden !important; }
+    #appShell:not(.sidebar-collapsed) #sidebarCollapseBtn { display:grid !important; visibility:visible !important; pointer-events:auto !important; flex:0 0 36px !important; width:36px !important; min-width:36px !important; height:36px !important; min-height:36px !important; opacity:1 !important; place-items:center !important; margin-inline-start:auto !important; }
+    #appShell:not(.sidebar-collapsed) #sidebarCollapseBtn > svg { display:block !important; width:19px !important; height:19px !important; transform:none !important; animation:none !important; }
+    #appShell.sidebar-collapsed .sidebar-header { justify-content:center !important; padding-inline:0 !important; }
+    #appShell.sidebar-collapsed #brandHomeBtn { flex:0 0 44px !important; width:44px !important; min-width:44px !important; max-width:44px !important; height:44px !important; min-height:44px !important; padding:0 !important; justify-content:center !important; background:transparent !important; }
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon { position:relative !important; width:28px !important; height:28px !important; min-width:28px !important; min-height:28px !important; flex:0 0 28px !important; overflow:visible !important; background:transparent !important; border:0 !important; box-shadow:none !important; }
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-dark,
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-light { position:absolute !important; inset:0 !important; width:28px !important; height:28px !important; margin:auto !important; object-fit:contain !important; transition:opacity .16s ease,transform .18s ease !important; }
+    #appShell.sidebar-collapsed #brandHomeBtn .brand-collapse-glyph { display:block !important; position:absolute !important; inset:0 !important; width:21px !important; height:21px !important; margin:auto !important; opacity:0 !important; visibility:hidden !important; transform:scale(.86) !important; transform-origin:center !important; transition:opacity .16s ease,transform .18s ease,visibility .16s ease !important; pointer-events:none !important; animation:none !important; }
+    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > img,
+    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > img { opacity:0 !important; transform:scale(.86) !important; }
+    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-collapse-glyph,
+    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-collapse-glyph { opacity:1 !important; visibility:visible !important; transform:scale(1) !important; }
+    #appShell.sidebar-collapsed #sidebarCollapseBtn { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+    #brandHomeBtn .brand-collapse-glyph, #sidebarCollapseBtn > svg { rotate:none !important; animation:none !important; }
+    @media(prefers-reduced-motion:reduce) { #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img, #appShell.sidebar-collapsed #brandHomeBtn .brand-collapse-glyph { transition:none !important; } }
+  </style>
+  <style id="rw-svg-animation-keyframe-completion">
+    @keyframes rw-icon-close{0%,100%{transform:scale(1)}45%{transform:scale(.86)}}
+    @keyframes rw-icon-refresh{0%{transform:rotate(0)}100%{transform:rotate(90deg)}}
+    @keyframes rw-icon-download{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}}
+    @keyframes rw-icon-trash{0%,100%{transform:translateY(0)}35%{transform:translateY(-2px) rotate(-4deg)}70%{transform:translateY(1px)}}
+    @keyframes rw-icon-copy{0%,100%{transform:translateX(0)}45%{transform:translateX(2px)}}
+    @keyframes rw-icon-edit{0%,100%{transform:rotate(0)}45%{transform:rotate(-8deg)}}
+    @keyframes rw-icon-lock{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-unlock{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-play{0%,100%{transform:scale(1)}45%{transform:scale(1.13)}}
+    @keyframes rw-icon-stop{0%,100%{transform:scale(1)}45%{transform:scale(.88)}}
+    @keyframes rw-icon-pause{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.82)}}
+    @keyframes rw-icon-eye{0%,100%{transform:scale(1)}45%{transform:scale(1.12)}}
+    @keyframes rw-icon-calendar{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-clock{0%,100%{transform:rotate(0)}45%{transform:rotate(12deg)}}
+    @keyframes rw-icon-globe{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+    @keyframes rw-icon-link{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-image{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+    @keyframes rw-icon-code{0%,100%{transform:translateX(0)}45%{transform:translateX(2px)}}
+    @keyframes rw-icon-chart{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.1)}}
+    @keyframes rw-icon-pin{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+    @keyframes rw-icon-home{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-menu{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.88)}}
+    @keyframes rw-icon-filter{0%,100%{transform:translateY(0)}45%{transform:translateY(2px)}}
+    @keyframes rw-icon-message{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+  </style>
 <style id="rw-sidebar-brand-morph-final">
     /* The two raster logo variants are the default state only. On hover/focus
        they must fully yield the same icon slot to the toggle SVG. */
