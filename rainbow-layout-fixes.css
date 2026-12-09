@@ -1303,3 +1303,32 @@ html[data-theme="light"] #appShell.sidebar-collapsed .sidebar-header #brandHomeB
     transition: none !important;
   }
 }
+
+
+/* Compact rail: keep a single theme-correct logo layer and morph it into
+   the toggle glyph. Remove the legacy standalone rainbow mark entirely. */
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-original-mark {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+html:not([data-theme="light"]) #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-dark {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html:not([data-theme="light"]) #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-light {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+html[data-theme="light"] #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-dark {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+html[data-theme="light"] #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-light {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
