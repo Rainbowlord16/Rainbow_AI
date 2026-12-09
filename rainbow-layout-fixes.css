@@ -1004,3 +1004,197 @@ html[data-theme="light"] #appShell .sidebar-header .brand-icon > img.brand-logo-
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+
+/* FINAL HEADER + SPACING PASS (v19)
+   Keep the actual Rainbow mark visible in the compact rail. The logo and the
+   width toggle are separate controls with their own non-overlapping slots. */
+#appShell.sidebar-collapsed .sidebar-header {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 0 5px !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn {
+  box-sizing: border-box !important;
+  display: flex !important;
+  visibility: visible !important;
+  position: relative !important;
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: auto !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon {
+  box-sizing: border-box !important;
+  position: relative !important;
+  display: grid !important;
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon > img.brand-logo-dark,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon > img.brand-logo-light {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  margin: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html:not([data-theme="light"]) #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-dark { display: block !important; }
+html:not([data-theme="light"]) #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-light { display: none !important; }
+html[data-theme="light"] #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-dark { display: none !important; }
+html[data-theme="light"] #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-light { display: block !important; }
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-text-wrap,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-collapse-glyph,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-original-mark {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #sidebarCollapseBtn {
+  box-sizing: border-box !important;
+  display: grid !important;
+  visibility: visible !important;
+  position: relative !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  place-items: center !important;
+  border: 1px solid var(--border-subtle, rgba(255,255,255,.12)) !important;
+  border-radius: 9px !important;
+  background: var(--bg-surface-2, rgba(255,255,255,.045)) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #sidebarCollapseBtn > svg {
+  display: block !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  min-height: 17px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  shape-rendering: geometricPrecision !important;
+  vector-effect: non-scaling-stroke !important;
+  transform: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:hover {
+  background: var(--bg-surface-hover, rgba(255,255,255,.07)) !important;
+}
+#appShell.sidebar-collapsed .sidebar-header #sidebarCollapseBtn:hover {
+  background: var(--bg-surface-hover, rgba(255,255,255,.09)) !important;
+}
+
+/* Use the available height deliberately: navigation stays compact while chat
+   history receives the flexible middle of the sidebar. */
+#appShell .sidebar-top-actions { padding: 9px 10px 7px !important; gap: 6px !important; }
+#appShell .sidebar-modules {
+  max-height: min(34vh, 330px) !important;
+  padding-block: 6px 8px !important;
+}
+#appShell .sidebar-chat-section {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+}
+#appShell .sidebar-chat-section .sidebar-history {
+  padding: 4px 9px 8px !important;
+  gap: 3px !important;
+}
+#appShell .sidebar-footer {
+  padding-top: 7px !important;
+  gap: 6px !important;
+}
+#appShell .sidebar-header,
+#appShell .sidebar-top-actions,
+#appShell .sidebar-modules,
+#appShell .sidebar-chat-section,
+#appShell .sidebar-footer {
+  min-width: 0 !important;
+}
+
+/* Balanced content gutters: responsive without leaving oversized dead margins. */
+#appShell .chat-scroll-container {
+  padding-inline: clamp(12px, 2.1vw, 30px) !important;
+  scroll-padding-inline: clamp(12px, 2.1vw, 30px) !important;
+}
+#appShell .chat-stream-inner {
+  width: min(100%, 980px) !important;
+  max-width: 980px !important;
+  margin-inline: auto !important;
+}
+#appShell .composer-container {
+  width: min(100%, 980px) !important;
+  max-width: 980px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(8px, 1.4vw, 18px) !important;
+}
+#appShell .composer-region {
+  padding-top: clamp(6px, 1vh, 12px) !important;
+}
+@media (max-width: 1024px) {
+  #appShell .chat-scroll-container {
+    padding-inline: 10px !important;
+  }
+  #appShell .chat-stream-inner,
+  #appShell .composer-container {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  #appShell .composer-container {
+    padding-inline: 8px !important;
+  }
+}
+@media (max-width: 600px) {
+  #appShell .chat-scroll-container {
+    padding-inline: 7px !important;
+  }
+  #appShell .composer-container {
+    padding-inline: 5px !important;
+  }
+  #appShell .sidebar-header {
+    min-height: 56px !important;
+    height: 56px !important;
+    flex-basis: 56px !important;
+  }
+}
+@media (min-width: 1440px) {
+  #appShell .chat-stream-inner,
+  #appShell .composer-container {
+    width: min(100%, 1040px) !important;
+    max-width: 1040px !important;
+  }
+}
