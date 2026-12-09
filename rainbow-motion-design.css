@@ -1,0 +1,173 @@
+/* Rainbow AI motion studio
+   Premium, restrained motion: tactile controls, dimensional surfaces and expressive SVGs.
+   Presentation-only. Sidebar toggle frames remain fixed; reduced-motion is respected. */
+:root {
+  --rw-motion-ease: cubic-bezier(.2,.8,.2,1);
+  --rw-motion-spring: cubic-bezier(.18,.86,.28,1.18);
+  --rw-motion-halo: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+
+/* A soft, theme-aware depth response on interactive surfaces. */
+#appShell :is(.starter-card,.feature-card,.project-card,.prompt-template-card,.settings-section,.nova-card,.tool-card) {
+  position: relative;
+  isolation: isolate;
+  transition: transform .24s var(--rw-motion-ease), border-color .24s ease,
+              box-shadow .28s var(--rw-motion-ease), background-color .24s ease;
+}
+#appShell :is(.starter-card,.feature-card,.project-card,.prompt-template-card,.tool-card):hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent-primary) 34%, var(--border-default)) !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.10), 0 0 0 1px color-mix(in srgb, var(--accent-primary) 8%, transparent);
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn,.chat-item,.history-item,.filter-pill,.icon-btn,.composer-tool-btn,.message-action-btn,.mode-toggle-btn) {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+              box-shadow .22s ease, transform .22s var(--rw-motion-ease) !important;
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn,.icon-btn,.composer-tool-btn,.message-action-btn,.mode-toggle-btn):hover {
+  box-shadow: 0 3px 12px rgba(0,0,0,.075);
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn,.icon-btn,.composer-tool-btn,.message-action-btn):active {
+  transform: scale(.95);
+}
+#appShell .new-chat-btn {
+  transition: transform .22s var(--rw-motion-spring), box-shadow .22s ease,
+              border-color .2s ease, background .2s ease !important;
+}
+#appShell .new-chat-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 20px var(--rw-motion-halo);
+}
+#appShell .new-chat-btn:active { transform: scale(.975); }
+
+/* Focus and composer feedback should feel intentional, not neon. */
+#appShell :is(button,a,[role="button"],input,textarea,select):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-primary) 72%, white 8%);
+  outline-offset: 3px;
+}
+#appShell .composer-box {
+  transition: border-color .24s ease, box-shadow .28s var(--rw-motion-ease),
+              background-color .24s ease, transform .24s var(--rw-motion-ease) !important;
+}
+#appShell .composer-box:focus-within {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 11%, transparent),
+              0 14px 34px rgba(0,0,0,.11),
+              inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+
+/* Message arrival: a short, quiet entrance. No perpetual movement. */
+#appShell .message-row {
+  animation: rw-message-arrive .34s var(--rw-motion-ease) both;
+}
+@keyframes rw-message-arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SVGs get distinct micro-gestures. The outer sidebar-toggle SVG is explicitly excluded. */
+#appShell svg[data-rw-motion-ready="1"]:not(.brand-collapse-glyph):not(#sidebarCollapseBtn svg) {
+  transform-box: fill-box;
+}
+#appShell svg[data-rw-motion="sidebar"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="sidebar"] [data-rw-part],
+#appShell svg[data-rw-motion="sidebar"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-sidebar-panel .52s var(--rw-motion-ease) both !important;
+}
+#appShell svg[data-rw-motion="shield"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="shield"] [data-rw-part],
+#appShell svg[data-rw-motion="shield"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-shield-glint .66s ease both !important;
+}
+#appShell svg[data-rw-motion="sparkle"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="sparkle"] [data-rw-part],
+#appShell svg[data-rw-motion="sparkle"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-spark-pop .62s var(--rw-motion-spring) both !important;
+}
+#appShell svg[data-rw-motion="folder"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="folder"] [data-rw-part],
+#appShell svg[data-rw-motion="folder"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-folder-open .5s var(--rw-motion-ease) both !important;
+}
+#appShell svg[data-rw-motion="brain"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="brain"] [data-rw-part],
+#appShell svg[data-rw-motion="brain"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-brain-pulse .7s ease both !important;
+}
+#appShell svg[data-rw-motion="history"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="history"] [data-rw-part],
+#appShell svg[data-rw-motion="history"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-history-orbit .72s ease both !important;
+}
+#appShell svg[data-rw-motion="refresh"]:hover,
+#appShell button:hover svg[data-rw-motion="refresh"],
+#appShell svg[data-rw-motion="refresh"][data-rw-active="1"] {
+  animation: rw-svg-refresh-tick .55s var(--rw-motion-ease) both !important;
+}
+#appShell svg[data-rw-motion="download"]:hover,
+#appShell button:hover svg[data-rw-motion="download"],
+#appShell svg[data-rw-motion="download"][data-rw-active="1"] {
+  animation: rw-svg-download-drop .48s var(--rw-motion-ease) both !important;
+}
+#appShell svg[data-rw-motion="send"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="send"] [data-rw-part],
+#appShell svg[data-rw-motion="send"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-send-flight .54s var(--rw-motion-ease) both !important;
+}
+#appShell svg[data-rw-motion="search"]:hover [data-rw-part],
+#appShell button:hover svg[data-rw-motion="search"] [data-rw-part],
+#appShell svg[data-rw-motion="search"][data-rw-active="1"] [data-rw-part] {
+  animation: rw-svg-search-scan .6s ease both !important;
+}
+#appShell svg[data-rw-motion="message"]:hover,
+#appShell button:hover svg[data-rw-motion="message"],
+#appShell svg[data-rw-motion="message"][data-rw-active="1"] {
+  animation: rw-svg-message-pop .44s var(--rw-motion-spring) both !important;
+}
+@keyframes rw-svg-sidebar-panel { 0%,100%{transform:translateX(0)} 45%{transform:translateX(1.7px)} }
+@keyframes rw-svg-shield-glint { 0%,100%{filter:none} 45%{filter:drop-shadow(0 0 4px var(--rw-motion-halo))} }
+@keyframes rw-svg-spark-pop { 0%{transform:scale(.82);opacity:.65} 65%{transform:scale(1.14);opacity:1} 100%{transform:scale(1)} }
+@keyframes rw-svg-folder-open { 0%,100%{transform:translateY(0)} 45%{transform:translateY(-2px)} }
+@keyframes rw-svg-brain-pulse { 0%,100%{opacity:1} 45%{opacity:.72;filter:drop-shadow(0 0 3px var(--rw-motion-halo))} }
+@keyframes rw-svg-history-orbit { 0%{transform:rotate(0)} 55%{transform:rotate(-12deg)} 100%{transform:rotate(0)} }
+@keyframes rw-svg-refresh-tick { 0%{transform:rotate(0)} 70%{transform:rotate(34deg)} 100%{transform:rotate(0)} }
+@keyframes rw-svg-download-drop { 0%,100%{transform:translateY(0)} 45%{transform:translateY(2px)} }
+@keyframes rw-svg-send-flight { 0%{transform:translate(0,0)} 55%{transform:translate(2px,-2px)} 100%{transform:translate(0,0)} }
+@keyframes rw-svg-search-scan { 0%,100%{opacity:1} 50%{opacity:.62} }
+@keyframes rw-svg-message-pop { 0%{transform:scale(1)} 55%{transform:scale(1.13)} 100%{transform:scale(1)} }
+
+/* Small polish for markdown links and code blocks. */
+#appShell .message-content a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+#appShell .message-content a:hover { color: var(--accent-primary); }
+#appShell .message-content pre {
+  transition: border-color .2s ease, box-shadow .22s ease;
+}
+#appShell .message-content pre:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 28%, var(--border-default));
+  box-shadow: 0 8px 24px rgba(0,0,0,.075);
+}
+
+/* Never animate the sidebar toggle itself. The glyph crossfade remains the only motion there. */
+#brandHomeBtn .brand-collapse-glyph,
+#sidebarCollapseBtn > svg {
+  rotate: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell *, #appShell *::before, #appShell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (hover: none) {
+  #appShell :is(.starter-card,.feature-card,.project-card,.prompt-template-card,.tool-card):hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
