@@ -775,3 +775,46 @@ body > nav.rw-mobile-tabbar { display: none !important; }
     display: flex !important;
   }
 }
+
+/* Final brand asset arbitration: exactly one theme-appropriate raster logo,
+   and exactly one SVG (the dedicated sidebar width toggle). */
+#appShell .sidebar-header .brand-icon > img.brand-logo-dark,
+#appShell .sidebar-header .brand-icon > img.brand-logo-light {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  margin: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html:not([data-theme="light"]) #appShell .sidebar-header .brand-icon > img.brand-logo-dark {
+  display: block !important;
+}
+html:not([data-theme="light"]) #appShell .sidebar-header .brand-icon > img.brand-logo-light {
+  display: none !important;
+}
+html[data-theme="light"] #appShell .sidebar-header .brand-icon > img.brand-logo-dark {
+  display: none !important;
+}
+html[data-theme="light"] #appShell .sidebar-header .brand-icon > img.brand-logo-light {
+  display: block !important;
+}
+#appShell .sidebar-header .brand-icon > svg,
+#appShell .sidebar-header .brand-icon .brand-collapse-glyph,
+#appShell .sidebar-header .brand-icon .brand-original-mark {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  animation: none !important;
+  transform: none !important;
+}
+#appShell .sidebar-header #sidebarCollapseBtn > svg {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
