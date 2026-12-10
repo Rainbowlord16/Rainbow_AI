@@ -601,8 +601,9 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   min-width: 34px !important;
 }
 
-/* One SVG contract inside the sidebar. Semantic hover animations are intentionally
-   disabled here so nested icon parts never compete with parent transforms. */
+/* One SVG geometry contract inside the sidebar. Keep sizing predictable,
+   but never lock the SVG root's transform: motion keyframes animate that root.
+   Child paths stay static so they cannot fight the parent icon choreography. */
 #appShell .sidebar :where(svg) {
   display: block !important;
   flex: 0 0 18px !important;
@@ -612,10 +613,9 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   height: 18px !important;
   min-height: 18px !important;
   max-height: 18px !important;
-  overflow: hidden !important;
-  transform: none !important;
-  animation: none !important;
-  transition: none !important;
+  overflow: visible !important;
+  transform-box: fill-box;
+  transform-origin: center;
   vector-effect: non-scaling-stroke;
 }
 #appShell .sidebar :where(svg *) {
