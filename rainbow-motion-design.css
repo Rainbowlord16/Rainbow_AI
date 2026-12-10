@@ -209,3 +209,49 @@
     filter: none !important;
   }
 }
+
+/* v3: restore icon motion after the legacy sidebar SVG reset.
+   Animate the SVG as one unit so child-path reset rules cannot cancel it. */
+#appShell .sidebar :is(button,a,[role="button"]):not(#brandHomeBtn):not(#sidebarCollapseBtn) svg,
+#appShell :is(button,a,[role="button"]):not(#brandHomeBtn):not(#sidebarCollapseBtn) svg {
+  transform-box: fill-box !important;
+  transform-origin: center !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), filter .22s ease !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #appShell .sidebar :is(button,a,[role="button"]):not(#brandHomeBtn):not(#sidebarCollapseBtn):not(:disabled):hover svg,
+  #appShell :is(button,a,[role="button"]):not(#brandHomeBtn):not(#sidebarCollapseBtn):not(:disabled):hover svg {
+    animation: rw-control-icon-pop .38s cubic-bezier(.2,.8,.2,1) both !important;
+    filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--accent-primary) 24%, transparent)) !important;
+  }
+}
+#appShell .sidebar :is(button,a,[role="button"]):not(#brandHomeBtn):not(#sidebarCollapseBtn):active svg,
+#appShell :is(button,a,[role="button"]):not(#brandHomeBtn):not(#sidebarCollapseBtn):active svg {
+  animation: rw-control-icon-press .16s ease-out both !important;
+  filter: none !important;
+}
+@keyframes rw-control-icon-pop {
+  0% { transform: translateY(0) scale(1); }
+  55% { transform: translateY(-1.5px) scale(1.12); }
+  100% { transform: translateY(0) scale(1.06); }
+}
+@keyframes rw-control-icon-press {
+  0% { transform: scale(1); }
+  100% { transform: scale(.9); }
+}
+/* Sidebar toggle controls are deliberately excluded from every motion rule. */
+#appShell .sidebar-header #brandHomeBtn .brand-collapse-glyph,
+#appShell .sidebar-header #sidebarCollapseBtn > svg {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell .sidebar :is(button,a,[role="button"]) svg,
+  #appShell :is(button,a,[role="button"]) svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
