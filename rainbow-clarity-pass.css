@@ -1,0 +1,158 @@
+/* Rainbow AI clarity pass v1
+   Crisp edges, readable hierarchy, honest control states and calm motion.
+   This layer intentionally avoids changing app behavior or layout geometry. */
+:root {
+  --rw-crisp-border: color-mix(in srgb, var(--border-default) 88%, var(--text-muted) 12%);
+  --rw-crisp-shadow: 0 1px 2px rgba(0,0,0,.045), 0 8px 22px rgba(0,0,0,.055);
+  --rw-crisp-ease: cubic-bezier(.22,.72,.18,1);
+  --rw-crisp-fast: 160ms;
+}
+
+/* Text clarity: preserve the chosen font, improve rendering and hierarchy. */
+html, body, button, input, textarea, select {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+#appShell {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#appShell :is(h1,h2,h3,h4,.welcome-heading,.section-title,.modal-title) {
+  letter-spacing: -.028em;
+  text-wrap: pretty;
+}
+#appShell :is(p,.message-content,.settings-description,.sidebar-nav-btn,.chat-item) {
+  text-wrap: pretty;
+}
+#appShell :is(.message-content, .chat-scroll-container) {
+  overflow-wrap: anywhere;
+}
+
+/* SVG geometry stays crisp and predictable. Do not globally scale or rotate icons. */
+#appShell svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+  flex-shrink: 0;
+}
+#appShell :is(button,a,[role="button"]) > svg,
+#appShell :is(button,a,[role="button"]) svg {
+  vector-effect: non-scaling-stroke;
+}
+#appShell img {
+  image-rendering: auto;
+}
+
+/* Surfaces use a clearer edge and a quieter shadow instead of stacking glows. */
+#appShell :is(.settings-section,.tool-card,.feature-card,.project-card,.prompt-template-card,.nova-card) {
+  border-color: var(--rw-crisp-border);
+  box-shadow: var(--rw-crisp-shadow);
+  backface-visibility: hidden;
+}
+#appShell :is(.settings-section,.tool-card,.feature-card,.project-card,.prompt-template-card,.nova-card):hover {
+  box-shadow: 0 10px 26px rgba(0,0,0,.085);
+}
+#appShell :is(.sidebar,.main-content,.chat-header,.composer-box,.modal-content,.settings-panel) {
+  border-color: var(--rw-crisp-border);
+}
+
+/* Clear interactive affordance. Hover is subtle; press feedback is immediate. */
+#appShell :is(button,a,[role="button"],input,textarea,select) {
+  transition:
+    color var(--rw-crisp-fast) ease,
+    background-color var(--rw-crisp-fast) ease,
+    border-color var(--rw-crisp-fast) ease,
+    box-shadow 190ms var(--rw-crisp-ease),
+    transform 190ms var(--rw-crisp-ease);
+}
+#appShell :is(button,a,[role="button"]):focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-primary) 15%, transparent) !important;
+}
+#appShell :is(button,a,[role="button"]):disabled,
+#appShell :is(button,a,[role="button"])[aria-disabled="true"] {
+  cursor: not-allowed !important;
+  opacity: .48 !important;
+  filter: saturate(.55);
+  transform: none !important;
+  box-shadow: none !important;
+}
+#appShell :is(button,a,[role="button"])[aria-busy="true"] {
+  cursor: progress !important;
+  pointer-events: none;
+}
+#appShell :is(input,textarea,select):focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Composer: defined edge at rest, controlled focus halo while typing. */
+#appShell .composer-box {
+  border: 1px solid var(--rw-crisp-border);
+  box-shadow: 0 2px 10px rgba(0,0,0,.035);
+}
+#appShell .composer-box:focus-within {
+  border-color: color-mix(in srgb, var(--accent-primary) 68%, var(--border-default));
+}
+
+/* Messages and code should read cleanly, not appear as floating decorations. */
+#appShell .message-content {
+  line-height: 1.72;
+  letter-spacing: .002em;
+}
+#appShell .message-content :is(h1,h2,h3) {
+  line-height: 1.28;
+  margin-block: 1.15em .5em;
+}
+#appShell .message-content :is(ul,ol) {
+  padding-inline-start: 1.45em;
+}
+#appShell .message-content pre {
+  border: 1px solid var(--rw-crisp-border);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
+#appShell .message-content :not(pre) > code {
+  border: 1px solid var(--rw-crisp-border);
+  border-radius: 6px;
+  padding: .08em .34em;
+}
+
+/* Honest loading and empty feedback: preserve their meaning, improve visibility. */
+#appShell [aria-live="polite"],
+#appShell [aria-live="assertive"] {
+  overflow-wrap: anywhere;
+}
+#appShell :is(.empty-state,.empty-chat,.no-results) {
+  text-wrap: balance;
+}
+#appShell :is(.status-badge,.status-indicator,[role="status"]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Avoid hover-only animation on touch and respect both OS and app motion settings. */
+@media (hover: hover) and (pointer: fine) {
+  #appShell :is(.sidebar-nav-btn,.sidebar-explore-btn,.icon-btn,.composer-tool-btn,.message-action-btn):hover {
+    transform: translateY(-1px);
+  }
+}
+@media (hover: none) {
+  #appShell :is(button,a,[role="button"]):active {
+    transform: scale(.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell *, #appShell *::before, #appShell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+[data-reduced-motion="true"] #appShell *,
+[data-reduced-motion="true"] #appShell *::before,
+[data-reduced-motion="true"] #appShell *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
