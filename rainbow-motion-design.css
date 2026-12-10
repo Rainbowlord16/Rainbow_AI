@@ -171,3 +171,41 @@
     box-shadow: none;
   }
 }
+
+
+/* v2: bind motion to real DOM structure, not optional data attributes.
+   The app's inline SVGs live inside buttons, links and nav controls. */
+#appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn) > svg,
+#appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn) svg {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), filter .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn):not(#brandHomeBtn):not(#sidebarCollapseBtn):hover > svg,
+  #appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn):not(#brandHomeBtn):not(#sidebarCollapseBtn):hover svg {
+    transform: translateY(-1px) scale(1.075);
+    filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--accent-primary) 22%, transparent));
+  }
+}
+#appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn):not(#brandHomeBtn):not(#sidebarCollapseBtn):active svg {
+  transform: scale(.91);
+  filter: none;
+}
+#appShell .brand-collapse-glyph,
+#appShell #sidebarCollapseBtn > svg {
+  transform: none !important;
+  filter: none !important;
+  transition: opacity .18s ease !important;
+  animation: none !important;
+}
+#appShell .message-row {
+  animation: rw-message-arrive .34s cubic-bezier(.2,.8,.2,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  #appShell :is(button,a,[role="button"]) svg {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
