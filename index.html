@@ -8414,6 +8414,30 @@ document.getElementById("rainbowAgentsSidebarBtn")?.addEventListener("click",()=
 const classify=svg=>{
  const host=svg.closest("button,[role='button'],a,label")||svg.parentElement;
  const words=[svg.id,svg.getAttribute("aria-label"),svg.getAttribute("class"),svg.getAttribute("data-icon"),svg.getAttribute("data-rw-icon"),svg.getAttribute("title"),host?.getAttribute("aria-label"),host?.getAttribute("title"),host?.getAttribute("data-tooltip"),host?.textContent].filter(Boolean).join(" ").toLowerCase();
+ const label=(host?.getAttribute("aria-label")||host?.getAttribute("title")||host?.getAttribute("data-tooltip")||svg.getAttribute("aria-label")||svg.getAttribute("title")||host?.textContent||"").trim().toLowerCase();
+ // Formatting controls are checked before broad "text/edit" matches.
+ if(/^aa$|\b(font|formatting|text format|typography)\b/.test(label+" "+words))return "format";
+ if(/\b(bold|font weight|strong)\b/.test(words))return "bold";
+ if(/\b(italic|italics)\b/.test(words))return "italic";
+ if(/\b(underline|underlined)\b/.test(words))return "underline";
+ if(/\b(strikethrough|strike through|strikeout)\b/.test(words))return "strike";
+ if(/\b(bulleted list|bullet list|unordered list)\b/.test(words))return "bullet-list";
+ if(/\b(numbered list|ordered list)\b/.test(words))return "numbered-list";
+ if(/\b(table|insert table)\b/.test(words))return "table";
+ if(/\b(block quote|blockquote|quote)\b/.test(words))return "quote";
+ if(/\b(align left|align center|align right|text alignment|alignment)\b/.test(words))return "align";
+ if(/\b(indent|outdent)\b/.test(words))return "indent";
+ if(/\b(clear formatting|remove formatting)\b/.test(words))return "clear-format";
+ if(/\b(heading|header style)\b/.test(words))return "heading";
+ if(/\b(palette|color picker|text color|highlight color)\b/.test(words))return "palette";
+ if(/\b(workspace|workbench)\b/.test(words))return "workspace";
+ if(/\b(projects|project space)\b/.test(words))return "project";
+ if(/\b(prompt studio|prompt library|prompt)\b/.test(words))return "prompt";
+ if(/\b(agents|agent)\b/.test(words))return "agent";
+ if(/\b(canvas|whiteboard)\b/.test(words))return "canvas";
+ if(/\b(workflow|flowforge|automation flow)\b/.test(words))return "workflow";
+ if(/\b(database|data store|storage)\b/.test(words))return "database";
+ if(/\b(terminal|console)\b/.test(words))return "terminal";
  if(/book|library|reading|knowledge|documentation|manual/.test(words))return "book";
  if(/history|recent|restore|timeline/.test(words))return "history";
  if(/folder|directory|collection|files/.test(words))return "folder";
@@ -8464,14 +8488,19 @@ const classify=svg=>{
 const decorateOne=svg=>{
  if(svg.dataset.rwMotionReady==="1")return;
  const role=classify(svg);svg.dataset.rwMotion=role;svg.dataset.rwMotionReady="1";
- const motionNames={book:"rw-icon-book-open",history:"rw-icon-history-orbit",folder:"rw-icon-folder-flap",sparkle:"rw-icon-sparkle-burst",brain:"rw-icon-brain-think",sidebar:"rw-icon-sidebar-slide",shield:"rw-icon-shield-pulse",brand:"rw-brand-current",bell:"rw-bell-ring",gears:"rw-system-boot",shortcut:"rw-keyboard-sequence",attach:"rw-attach-snap",polish:"rw-polish-glimmer",fork:"rw-branch-grow",text:"rw-type-write",search:"rw-lens-scan",send:"rw-send-launch",voice:"rw-voice-pulse",add:"rw-add-assemble",check:"rw-check-confirm",alert:"rw-icon-alert-pop",close:"rw-icon-close",refresh:"rw-icon-refresh",download:"rw-icon-download",trash:"rw-icon-trash",copy:"rw-icon-copy",edit:"rw-icon-edit",lock:"rw-icon-lock",unlock:"rw-icon-unlock",play:"rw-icon-play",stop:"rw-icon-stop",pause:"rw-icon-pause",eye:"rw-icon-eye",calendar:"rw-icon-calendar",clock:"rw-icon-clock",globe:"rw-icon-globe",link:"rw-icon-link",image:"rw-icon-image",code:"rw-icon-code",chart:"rw-icon-chart",pin:"rw-icon-pin",home:"rw-icon-home",menu:"rw-icon-menu",filter:"rw-icon-filter",message:"rw-icon-message",generic:"rw-icon-ink-reveal"};
+ const motionNames={format:"rw-format-open",bold:"rw-bold-weight",italic:"rw-italic-tilt",underline:"rw-underline-draw",strike:"rw-strike-sweep","bullet-list":"rw-list-bullets","numbered-list":"rw-list-numbered",table:"rw-table-build",quote:"rw-quote-lift",align:"rw-align-lines",indent:"rw-indent-shift","clear-format":"rw-clear-format",heading:"rw-heading-step",palette:"rw-palette-turn",workspace:"rw-workspace-open",project:"rw-project-stack",prompt:"rw-prompt-compose",agent:"rw-agent-orbit",canvas:"rw-canvas-draw",workflow:"rw-workflow-flow",database:"rw-database-pulse",terminal:"rw-terminal-type",book:"rw-icon-book-open",history:"rw-icon-history-orbit",folder:"rw-icon-folder-flap",sparkle:"rw-icon-sparkle-burst",brain:"rw-icon-brain-think",sidebar:"rw-icon-sidebar-slide",shield:"rw-icon-shield-pulse",brand:"rw-brand-current",bell:"rw-bell-ring",gears:"rw-system-boot",shortcut:"rw-keyboard-sequence",attach:"rw-attach-snap",polish:"rw-polish-glimmer",fork:"rw-branch-grow",text:"rw-type-write",search:"rw-lens-scan",send:"rw-send-launch",voice:"rw-voice-pulse",add:"rw-add-assemble",check:"rw-check-confirm",alert:"rw-icon-alert-pop",close:"rw-icon-close",refresh:"rw-icon-refresh",download:"rw-icon-download",trash:"rw-icon-trash",copy:"rw-icon-copy",edit:"rw-icon-edit",lock:"rw-icon-lock",unlock:"rw-icon-unlock",play:"rw-icon-play",stop:"rw-icon-stop",pause:"rw-icon-pause",eye:"rw-icon-eye",calendar:"rw-icon-calendar",clock:"rw-icon-clock",globe:"rw-icon-globe",link:"rw-icon-link",image:"rw-icon-image",code:"rw-icon-code",chart:"rw-icon-chart",pin:"rw-icon-pin",home:"rw-icon-home",menu:"rw-icon-menu",filter:"rw-icon-filter",message:"rw-icon-message",generic:"rw-icon-ink-reveal"};
  svg.dataset.rwAnimation=motionNames[role]||"rw-icon-ink-reveal";
  svg.style.setProperty("--rw-motion-name",motionNames[role]||"rw-icon-ink-reveal");
- const children=[...svg.querySelectorAll("path,line,polyline,polygon,rect,circle,ellipse,g")];
+ const children=[...svg.querySelectorAll("path,line,polyline,polygon,rect,circle,ellipse,g,text,tspan")];
  children.forEach((node,index)=>{
   const tag=node.tagName.toLowerCase();
   let part="stroke";
-  if(role==="book")part=index===0?"cover":"pages";
+  if(role==="bullet-list"||role==="numbered-list")part=tag==="circle"?"bullet":"line";
+  else if(role==="table")part=tag==="rect"?"cell":"stroke";
+  else if(role==="format"||role==="bold"||role==="italic"||role==="underline"||role==="strike"||role==="heading")part=tag==="text"||tag==="tspan"?"letter":"stroke";
+  else if(role==="quote")part=tag==="path"?"quote":"stroke";
+  else if(role==="align"||role==="indent")part="line";
+  else if(role==="book")part=index===0?"cover":"pages";
   else if(role==="history")part=index===0?"orbit":"stroke";
   else if(role==="folder")part=index===0?"flap":"stroke";
   else if(role==="sparkle")part="spark";
@@ -8485,8 +8514,14 @@ const decorateOne=svg=>{
   else if(role==="voice"&&(tag==="path"||tag==="polyline"))part="wave";
   node.dataset.rwPart=part;node.style.setProperty("--rw-key-index",String(index%6));
  });
- svg.addEventListener("pointerenter",()=>{svg.dataset.rwActive="1";clearTimeout(svg._rwMotionTimer);svg._rwMotionTimer=setTimeout(()=>delete svg.dataset.rwActive,1300);},{passive:true});
- svg.addEventListener("focus",()=>{svg.dataset.rwActive="1";clearTimeout(svg._rwMotionTimer);svg._rwMotionTimer=setTimeout(()=>delete svg.dataset.rwActive,1300);},{passive:true});
+ const activate=()=>{svg.dataset.rwActive="1";clearTimeout(svg._rwMotionTimer);svg._rwMotionTimer=setTimeout(()=>delete svg.dataset.rwActive,1500);};
+ if(!svg.dataset.rwMotionBound){
+  svg.dataset.rwMotionBound="1";
+  svg.addEventListener("pointerenter",activate,{passive:true});
+  svg.addEventListener("focus",activate,{passive:true});
+  // Bind the interaction to the whole control, not just the tiny SVG hit area.
+  if(host&&host!==svg){host.addEventListener("pointerenter",activate,{passive:true});host.addEventListener("focusin",activate,{passive:true});}
+ }
 };
 const decorate=root=>{
  const list=[];if(root?.matches?.("svg"))list.push(root);root?.querySelectorAll?.("svg").forEach(svg=>list.push(svg));list.forEach(decorateOne);
