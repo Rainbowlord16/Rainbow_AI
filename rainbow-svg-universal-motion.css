@@ -126,3 +126,19 @@ svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]):not([data-rw-motio
     will-change: auto;
   }
 }
+
+
+/* Sidebar navigation: trigger the icon's own linework from the whole nav row.
+   The logo and collapse/morph controls are deliberately outside this selector. */
+#appShell .sidebar-nav-btn:is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] [data-rw-part] {
+  animation-name: rw-part-reveal;
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-fill-mode: both;
+}
+#appShell .sidebar-nav-btn:is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] [data-rw-part]:nth-child(2n) {
+  animation-delay: 28ms;
+}
+#appShell .sidebar-nav-btn:is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] [data-rw-part]:nth-child(3n) {
+  animation-delay: 56ms;
+}
