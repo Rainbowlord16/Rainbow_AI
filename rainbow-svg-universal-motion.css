@@ -1,51 +1,126 @@
-/* Rainbow AI: every decorated inline SVG receives its own semantic motion.
-   This is intentionally document-wide: mobile navigation and portal overlays sit outside #appShell. */
+/* Rainbow AI Motion Studio: authored SVG micro-interactions.
+   Motion is drawn into icon parts, not applied as a blanket bounce to the SVG. */
 svg[data-rw-motion-ready="1"] {
   transform-box: fill-box;
   transform-origin: center;
   backface-visibility: hidden;
-  will-change: transform, opacity, filter;
 }
 
-/* Keep the per-icon choreography assigned by RainbowSvgMotion instead of replacing
-   every icon with one generic bounce. The generic fallback covers unclassified SVGs. */
-svg[data-rw-motion-ready="1"]:hover,
-svg[data-rw-motion-ready="1"][data-rw-active="1"],
-:is(button,a,[role="button"],label):hover svg[data-rw-motion-ready="1"],
-:is(button,a,[role="button"],label):focus-visible svg[data-rw-motion-ready="1"],
-:is(button,a,[role="button"],label):active svg[data-rw-motion-ready="1"] {
-  animation-name: var(--rw-motion-name, rw-svg-universal-arrive) !important;
-  animation-duration: 680ms !important;
-  animation-timing-function: cubic-bezier(.2,.75,.25,1) !important;
-  animation-fill-mode: both !important;
+/* Interaction trigger. Each semantic role below choreographs its own linework. */
+svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] {
+  --rw-motion-triggered: 1;
+}
+svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] [data-rw-part] {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--rw-key-index, 0) * 24ms);
 }
 
-/* The sidebar brand/toggle is a deliberate morph control, not a bouncing icon. */
+/* Book: cover opens, page strokes reveal in sequence. */
+svg[data-rw-motion="book"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="book"] [data-rw-part] { animation-name: rw-part-book; }
+svg[data-rw-motion="book"] [data-rw-part="cover"] { transform-origin: left center; }
+@keyframes rw-part-book { 0%{opacity:.45;transform:translateX(-1px) scaleY(.88)} 65%{opacity:1;transform:translateX(1px) scaleY(1.04)} 100%{opacity:1;transform:none} }
+
+/* History: orbiting hand and tick marks sweep around the dial. */
+svg[data-rw-motion="history"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="history"] [data-rw-part] { animation-name: rw-part-history; }
+@keyframes rw-part-history { 0%{transform:rotate(-18deg);opacity:.55} 70%{transform:rotate(5deg);opacity:1} 100%{transform:rotate(0)} }
+
+/* Folder: the flap lifts independently from the body. */
+svg[data-rw-motion="folder"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="folder"] [data-rw-part] { animation-name: rw-part-folder; }
+svg[data-rw-motion="folder"] [data-rw-part="flap"] { transform-origin: left bottom; }
+@keyframes rw-part-folder { 0%{transform:translateY(2px) skewY(0);opacity:.65} 58%{transform:translateY(-2px) skewY(-5deg);opacity:1} 100%{transform:none;opacity:1} }
+
+/* Sparkle and polish: separate rays twinkle with a stagger, no whole-icon hop. */
+svg:is([data-rw-motion="sparkle"],[data-rw-motion="polish"]):is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg:is([data-rw-motion="sparkle"],[data-rw-motion="polish"]) [data-rw-part] { animation-name: rw-part-glint; }
+@keyframes rw-part-glint { 0%{opacity:.35;transform:scale(.55);filter:blur(.5px)} 58%{opacity:1;transform:scale(1.24);filter:drop-shadow(0 0 2px currentColor)} 100%{opacity:1;transform:scale(1);filter:none} }
+
+/* Brain: nodes pulse in a ripple. Shield: a highlight travels across the outline. */
+svg[data-rw-motion="brain"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="brain"] [data-rw-part] { animation-name: rw-part-node; }
+@keyframes rw-part-node { 0%,100%{opacity:.72;filter:none} 55%{opacity:1;filter:drop-shadow(0 0 2px currentColor)} }
+svg[data-rw-motion="shield"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="shield"] [data-rw-part] { animation-name: rw-part-shield; }
+@keyframes rw-part-shield { 0%{opacity:.5;stroke-dasharray:2 20;stroke-dashoffset:18} 100%{opacity:1;stroke-dasharray:40 0;stroke-dashoffset:0} }
+
+/* Bell clapper, gear teeth, keyboard keys, and voice waveform each get their own movement. */
+svg[data-rw-motion="bell"]:is(:hover,[data-rw-active="1"]) [data-rw-part="clapper"],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="bell"] [data-rw-part="clapper"] { animation: rw-part-clapper 520ms ease both; transform-origin: top center; }
+@keyframes rw-part-clapper { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-18deg)} 55%{transform:rotate(14deg)} 78%{transform:rotate(-7deg)} }
+svg[data-rw-motion="gears"]:is(:hover,[data-rw-active="1"]) [data-rw-part="gear"],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="gears"] [data-rw-part="gear"] { animation: rw-part-gear 700ms cubic-bezier(.2,.8,.2,1) both; transform-origin:center; }
+@keyframes rw-part-gear { to{transform:rotate(32deg)} }
+svg[data-rw-motion="shortcut"]:is(:hover,[data-rw-active="1"]) [data-rw-part="key"],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="shortcut"] [data-rw-part="key"] { animation-name: rw-part-key; }
+@keyframes rw-part-key { 0%,100%{transform:translateY(0);filter:none} 45%{transform:translateY(2px);filter:brightness(1.2)} }
+svg[data-rw-motion="voice"]:is(:hover,[data-rw-active="1"]) [data-rw-part="wave"],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="voice"] [data-rw-part="wave"] { animation-name: rw-part-wave; }
+@keyframes rw-part-wave { 0%,100%{transform:scaleY(.65);opacity:.65} 50%{transform:scaleY(1.18);opacity:1} }
+
+/* Search lens scans; send arrow glides; plus assembles; check draws its tick. */
+svg[data-rw-motion="search"]:is(:hover,[data-rw-active="1"]) [data-rw-part="lens"],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="search"] [data-rw-part="lens"] { animation-name: rw-part-lens; transform-origin:center; }
+@keyframes rw-part-lens { 0%,100%{transform:translateX(0)} 45%{transform:translateX(2px) scale(1.06)} }
+svg[data-rw-motion="send"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="send"] [data-rw-part] { animation-name: rw-part-launch; }
+@keyframes rw-part-launch { 0%{transform:translate(0,0);opacity:.65} 65%{transform:translate(2px,-2px);opacity:1} 100%{transform:none;opacity:1} }
+svg[data-rw-motion="add"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="add"] [data-rw-part] { animation-name: rw-part-assemble; }
+@keyframes rw-part-assemble { 0%{transform:scale(.35);opacity:0} 70%{transform:scale(1.12);opacity:1} 100%{transform:scale(1);opacity:1} }
+svg[data-rw-motion="check"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="check"] [data-rw-part] { animation-name: rw-part-draw; }
+@keyframes rw-part-draw { 0%{opacity:.25;stroke-dasharray:1 30;stroke-dashoffset:18} 100%{opacity:1;stroke-dasharray:40 0;stroke-dashoffset:0} }
+
+/* Other familiar controls: deliberate, compact gestures rather than a shared bounce. */
+svg[data-rw-motion="refresh"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="refresh"] { animation: rw-icon-refresh 520ms cubic-bezier(.2,.8,.2,1) both; transform-origin:center; }
+@keyframes rw-icon-refresh { 0%{transform:rotate(0)} 75%{transform:rotate(42deg)} 100%{transform:rotate(0)} }
+svg[data-rw-motion="download"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="download"] { animation: rw-icon-download 460ms ease both; }
+@keyframes rw-icon-download { 0%,100%{transform:translateY(0)} 45%{transform:translateY(2px)} }
+svg[data-rw-motion="message"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="message"] { animation: rw-icon-message 420ms cubic-bezier(.18,.86,.28,1.18) both; }
+@keyframes rw-icon-message { 0%{transform:scale(.96)} 65%{transform:scale(1.07)} 100%{transform:scale(1)} }
+svg[data-rw-motion="close"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="close"] { animation: rw-icon-close 360ms ease both; }
+@keyframes rw-icon-close { 50%{transform:rotate(90deg) scale(.88)} }
+svg[data-rw-motion="play"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="play"] [data-rw-part] { animation: rw-part-play 420ms ease both; }
+@keyframes rw-part-play { 0%{transform:translateX(-2px);opacity:.6} 100%{transform:translateX(1px);opacity:1} }
+svg[data-rw-motion="trash"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="trash"] [data-rw-part] { animation: rw-part-trash 460ms ease both; transform-origin:top center; }
+@keyframes rw-part-trash { 0%,100%{transform:rotate(0)} 45%{transform:rotate(-7deg)} 75%{transform:rotate(3deg)} }
+svg[data-rw-motion="copy"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg[data-rw-motion="copy"] [data-rw-part] { animation: rw-part-copy 400ms ease both; }
+@keyframes rw-part-copy { 0%{transform:translate(0,0);opacity:.5} 60%{transform:translate(1px,-1px);opacity:1} 100%{transform:none;opacity:1} }
+
+/* Safe fallback for every remaining semantic role. It reveals the icon's strokes
+   in a short stagger instead of translating/scaling the entire SVG. */
+svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]):not([data-rw-motion="book"]):not([data-rw-motion="history"]):not([data-rw-motion="folder"]):not([data-rw-motion="sparkle"]):not([data-rw-motion="polish"]):not([data-rw-motion="brain"]):not([data-rw-motion="shield"]):not([data-rw-motion="bell"]):not([data-rw-motion="gears"]):not([data-rw-motion="shortcut"]):not([data-rw-motion="voice"]):not([data-rw-motion="search"]):not([data-rw-motion="send"]):not([data-rw-motion="add"]):not([data-rw-motion="check"]):not([data-rw-motion="refresh"]):not([data-rw-motion="download"]):not([data-rw-motion="message"]):not([data-rw-motion="close"]):not([data-rw-motion="play"]):not([data-rw-motion="trash"]):not([data-rw-motion="copy"]) [data-rw-part] {
+  animation: rw-part-reveal 460ms ease both;
+}
+@keyframes rw-part-reveal { 0%{opacity:.45;stroke-dasharray:1 24;stroke-dashoffset:12} 100%{opacity:1;stroke-dasharray:40 0;stroke-dashoffset:0} }
+
+/* The sidebar's logo-to-toggle crossfade is its own interaction and stays untouched. */
 #brandHomeBtn .brand-collapse-glyph,
 #sidebarCollapseBtn > svg {
   animation: none !important;
   transform: none !important;
   filter: none !important;
-  will-change: auto;
 }
-
-@keyframes rw-svg-universal-arrive {
-  0% { transform: translateY(0) scale(.94); opacity: .78; }
-  42% { transform: translateY(-1.5px) scale(1.09); opacity: 1; }
-  72% { transform: translateY(.5px) scale(.985); }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
 @media (hover:none) {
-  svg[data-rw-motion-ready="1"]:active,
-  :is(button,a,[role="button"],label):active svg[data-rw-motion-ready="1"] {
-    animation-name: var(--rw-motion-name, rw-svg-universal-arrive) !important;
-    animation-duration: 520ms !important;
+  svg[data-rw-motion-ready="1"]:active [data-rw-part] {
+    animation-duration: 420ms;
   }
 }
-
 @media (prefers-reduced-motion:reduce), [data-reduced-motion="true"] {
-  svg[data-rw-motion-ready="1"] {
+  svg[data-rw-motion-ready="1"], svg[data-rw-motion-ready="1"] * {
     animation: none !important;
     transition: none !important;
     will-change: auto;
