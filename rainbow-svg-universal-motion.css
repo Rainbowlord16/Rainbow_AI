@@ -1,39 +1,53 @@
-/* Rainbow AI: universal motion coverage for every decorated inline SVG.
-   Animate each SVG root as one unit; inner paths remain still to avoid competing transforms. */
-#appShell svg[data-rw-motion-ready="1"] {
+/* Rainbow AI: every decorated inline SVG receives its own semantic motion.
+   This is intentionally document-wide: mobile navigation and portal overlays sit outside #appShell. */
+svg[data-rw-motion-ready="1"] {
   transform-box: fill-box;
   transform-origin: center;
   backface-visibility: hidden;
+  will-change: transform, opacity, filter;
 }
-#appShell svg[data-rw-motion-ready="1"]:hover,
-#appShell svg[data-rw-motion-ready="1"][data-rw-active="1"],
-#appShell :is(button,a,[role="button"],label):hover svg[data-rw-motion-ready="1"],
-#appShell :is(button,a,[role="button"],label):focus-visible svg[data-rw-motion-ready="1"],
-#appShell :is(button,a,[role="button"],label):active svg[data-rw-motion-ready="1"] {
-  animation: rw-svg-universal-arrive 520ms cubic-bezier(.2,.78,.24,1) both !important;
-  filter: drop-shadow(0 1px 2px color-mix(in srgb,var(--accent-primary) 20%,transparent));
+
+/* Keep the per-icon choreography assigned by RainbowSvgMotion instead of replacing
+   every icon with one generic bounce. The generic fallback covers unclassified SVGs. */
+svg[data-rw-motion-ready="1"]:hover,
+svg[data-rw-motion-ready="1"][data-rw-active="1"],
+:is(button,a,[role="button"],label):hover svg[data-rw-motion-ready="1"],
+:is(button,a,[role="button"],label):focus-visible svg[data-rw-motion-ready="1"],
+:is(button,a,[role="button"],label):active svg[data-rw-motion-ready="1"] {
+  animation-name: var(--rw-motion-name, rw-svg-universal-arrive) !important;
+  animation-duration: 680ms !important;
+  animation-timing-function: cubic-bezier(.2,.75,.25,1) !important;
+  animation-fill-mode: both !important;
 }
-/* The sidebar brand/toggle keeps its deliberate stationary morph contract. */
-#appShell #brandHomeBtn .brand-collapse-glyph,
-#appShell #sidebarCollapseBtn > svg {
+
+/* The sidebar brand/toggle is a deliberate morph control, not a bouncing icon. */
+#brandHomeBtn .brand-collapse-glyph,
+#sidebarCollapseBtn > svg {
   animation: none !important;
   transform: none !important;
   filter: none !important;
+  will-change: auto;
 }
+
 @keyframes rw-svg-universal-arrive {
-  0% { transform: translateY(0) scale(.94) rotate(0); }
-  38% { transform: translateY(-2px) scale(1.11) rotate(-3deg); }
-  68% { transform: translateY(1px) scale(.98) rotate(1.5deg); }
-  100% { transform: translateY(0) scale(1) rotate(0); }
+  0% { transform: translateY(0) scale(.94); opacity: .78; }
+  42% { transform: translateY(-1.5px) scale(1.09); opacity: 1; }
+  72% { transform: translateY(.5px) scale(.985); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
 }
+
 @media (hover:none) {
-  #appShell :is(button,a,[role="button"],label):active svg[data-rw-motion-ready="1"] {
-    animation: rw-svg-universal-arrive 420ms cubic-bezier(.2,.78,.24,1) both !important;
+  svg[data-rw-motion-ready="1"]:active,
+  :is(button,a,[role="button"],label):active svg[data-rw-motion-ready="1"] {
+    animation-name: var(--rw-motion-name, rw-svg-universal-arrive) !important;
+    animation-duration: 520ms !important;
   }
 }
+
 @media (prefers-reduced-motion:reduce), [data-reduced-motion="true"] {
-  #appShell svg[data-rw-motion-ready="1"] {
+  svg[data-rw-motion-ready="1"] {
     animation: none !important;
     transition: none !important;
+    will-change: auto;
   }
 }
