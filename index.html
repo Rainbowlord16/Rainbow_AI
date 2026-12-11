@@ -8416,7 +8416,7 @@ const classify=svg=>{
  const words=[svg.id,svg.getAttribute("aria-label"),svg.getAttribute("class"),svg.getAttribute("data-icon"),svg.getAttribute("data-rw-icon"),svg.getAttribute("title"),host?.getAttribute("aria-label"),host?.getAttribute("title"),host?.getAttribute("data-tooltip"),host?.textContent].filter(Boolean).join(" ").toLowerCase();
  const label=(host?.getAttribute("aria-label")||host?.getAttribute("title")||host?.getAttribute("data-tooltip")||svg.getAttribute("aria-label")||svg.getAttribute("title")||host?.textContent||"").trim().toLowerCase();
  // Formatting controls are checked before broad "text/edit" matches.
- if(/^aa$|\b(font|formatting|text format|typography)\b/.test(label+" "+words))return "format";
+ if(/^aa$/.test(label)||/\b(font|formatting|text format|typography)\b/.test(words))return "format";
  if(/\b(bold|font weight|strong)\b/.test(words))return "bold";
  if(/\b(italic|italics)\b/.test(words))return "italic";
  if(/\b(underline|underlined)\b/.test(words))return "underline";
@@ -9920,7 +9920,7 @@ body { overflow: hidden; }
   <link rel="stylesheet" href="./rainbow-layout-fixes.css" />
   <link rel="stylesheet" href="./rainbow-motion-design.css" />
   <link rel="stylesheet" href="./rainbow-clarity-pass.css" />
-  <link rel="stylesheet" href="./rainbow-svg-universal-motion.css?v=6" />
+  <link rel="stylesheet" href="./rainbow-svg-universal-motion.css?v=7" />
 
   <style id="rw-sidebar-toggle-contract-v2">
     #appShell:not(.sidebar-collapsed) .sidebar-header { justify-content:flex-start !important; }
