@@ -142,3 +142,94 @@ svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]):not([data-rw-motio
 #appShell .sidebar-nav-btn:is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] [data-rw-part]:nth-child(3n) {
   animation-delay: 56ms;
 }
+
+
+/* Semantic motion pass 2: make the gesture match the icon's job.
+   These higher-specificity rules also replace the old generic sidebar-row
+   reveal, so sidebar icons receive the same authored choreography. */
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="gears"] [data-rw-part="gear"],
+svg[data-rw-motion="gears"][data-rw-active="1"] [data-rw-part="gear"] {
+  animation: rw-gear-turn 760ms cubic-bezier(.2,.72,.24,1) both !important;
+  transform-box: fill-box; transform-origin: center;
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="gears"] [data-rw-part="clapper"],
+svg[data-rw-motion="gears"][data-rw-active="1"] [data-rw-part="hub"] {
+  animation: rw-gear-hub 420ms ease both !important;
+}
+@keyframes rw-gear-turn { from{transform:rotate(-24deg)} to{transform:rotate(336deg)} }
+@keyframes rw-gear-hub { 0%,100%{transform:scale(1)} 50%{transform:scale(.82)} }
+
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="shortcut"] [data-rw-part="key"],
+svg[data-rw-motion="shortcut"][data-rw-active="1"] [data-rw-part="key"] {
+  animation: rw-key-tap 440ms cubic-bezier(.2,.8,.2,1) both !important;
+  transform-box: fill-box; transform-origin: center;
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="shortcut"] [data-rw-part="stroke"],
+svg[data-rw-motion="shortcut"][data-rw-active="1"] [data-rw-part="stroke"] {
+  animation: rw-key-type 620ms ease both !important;
+}
+@keyframes rw-key-tap { 0%,100%{transform:translateY(0)} 32%{transform:translateY(2px) scale(.94)} 58%{transform:translateY(-.5px)} }
+@keyframes rw-key-type { 0%{opacity:.45} 18%{opacity:1} 36%{opacity:.55} 54%{opacity:1} 72%{opacity:.65} 100%{opacity:1} }
+
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="search"] [data-rw-part="lens"],
+svg[data-rw-motion="search"][data-rw-active="1"] [data-rw-part="lens"] {
+  animation: rw-search-detective 780ms cubic-bezier(.2,.8,.2,1) both !important;
+  transform-box: fill-box; transform-origin: center;
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="search"] [data-rw-part="stroke"],
+svg[data-rw-motion="search"][data-rw-active="1"] [data-rw-part="stroke"] {
+  animation: rw-search-handle 780ms ease both !important;
+  transform-box: fill-box; transform-origin: 15% 85%;
+}
+@keyframes rw-search-detective { 0%,100%{transform:translate(0,0) scale(1)} 24%{transform:translate(1.5px,-1px) scale(1.06)} 52%{transform:translate(-1px,1px) scale(.98)} 78%{transform:translate(1px,0) scale(1.03)} }
+@keyframes rw-search-handle { 0%,100%{transform:rotate(0)} 35%{transform:rotate(-9deg)} 68%{transform:rotate(7deg)} }
+
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="folder"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="book"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="history"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="sparkle"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="brain"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="shield"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="bell"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="voice"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="send"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="add"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="check"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="trash"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="copy"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="play"] [data-rw-part] {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-fill-mode: both;
+}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="attach"] [data-rw-part] { animation: rw-attach-snap 500ms ease both !important; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="fork"] [data-rw-part] { animation: rw-branch-grow 560ms ease both !important; transform-origin: left center; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="text"] [data-rw-part] { animation: rw-type-write 620ms steps(3,end) both !important; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="edit"] [data-rw-part] { animation: rw-pencil-write 520ms ease both !important; transform-origin: 20% 80%; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="lock"] [data-rw-part] { animation: rw-lock-click 480ms ease both !important; transform-origin: center; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="unlock"] [data-rw-part] { animation: rw-unlock-click 500ms ease both !important; transform-origin: center; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="calendar"] [data-rw-part] { animation: rw-calendar-flip 560ms ease both !important; transform-origin: center; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="clock"] [data-rw-part] { animation: rw-clock-tick 620ms ease both !important; transform-origin: center; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="code"] [data-rw-part] { animation: rw-code-type 540ms steps(2,end) both !important; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="chart"] [data-rw-part] { animation: rw-chart-rise 580ms cubic-bezier(.2,.8,.2,1) both !important; transform-origin: bottom center; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="pin"] [data-rw-part] { animation: rw-pin-drop 520ms cubic-bezier(.18,.86,.28,1.18) both !important; transform-origin: center top; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="image"] [data-rw-part] { animation: rw-image-develop 640ms ease both !important; }
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="globe"] [data-rw-part] { animation: rw-globe-spin 720ms ease both !important; transform-origin: center; }
+@keyframes rw-attach-snap { 0%{transform:rotate(-18deg) translateY(2px)} 65%{transform:rotate(5deg)} 100%{transform:none} }
+@keyframes rw-branch-grow { 0%{opacity:.35;transform:scaleX(.5)} 100%{opacity:1;transform:scaleX(1)} }
+@keyframes rw-type-write { 0%{opacity:.25;transform:translateX(-2px)} 100%{opacity:1;transform:none} }
+@keyframes rw-pencil-write { 0%{transform:rotate(18deg)} 55%{transform:rotate(-8deg)} 100%{transform:rotate(0)} }
+@keyframes rw-lock-click { 0%,100%{transform:translateY(0)} 45%{transform:translateY(1.5px)} }
+@keyframes rw-unlock-click { 0%{transform:rotate(0)} 55%{transform:rotate(-13deg)} 100%{transform:rotate(0)} }
+@keyframes rw-calendar-flip { 0%,100%{transform:rotateX(0)} 45%{transform:rotateX(24deg)} }
+@keyframes rw-clock-tick { 0%,100%{transform:rotate(0)} 30%{transform:rotate(-8deg)} 60%{transform:rotate(8deg)} }
+@keyframes rw-code-type { 0%{opacity:.35;transform:translateY(1px)} 100%{opacity:1;transform:none} }
+@keyframes rw-chart-rise { 0%{transform:scaleY(.45);opacity:.4} 100%{transform:scaleY(1);opacity:1} }
+@keyframes rw-pin-drop { 0%{transform:translateY(-3px) scale(.9)} 65%{transform:translateY(1px) scale(1.06)} 100%{transform:none} }
+@keyframes rw-image-develop { 0%{opacity:.25;filter:blur(1.5px)} 100%{opacity:1;filter:none} }
+@keyframes rw-globe-spin { to{transform:rotate(360deg)} }
+
+@media (prefers-reduced-motion:reduce), [data-reduced-motion="true"] {
+  #appShell .sidebar-nav-btn svg[data-rw-motion-ready="1"] *,
+  #appShell .sidebar-explore-btn svg[data-rw-motion-ready="1"] * { animation:none !important; }
+}
