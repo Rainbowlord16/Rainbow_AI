@@ -233,3 +233,71 @@ svg[data-rw-motion="search"][data-rw-active="1"] [data-rw-part="stroke"] {
   #appShell .sidebar-nav-btn svg[data-rw-motion-ready="1"] *,
   #appShell .sidebar-explore-btn svg[data-rw-motion-ready="1"] * { animation:none !important; }
 }
+
+
+/* SEMANTIC ACTION MOTION: formatting, editor tools, and workspace navigation.
+   Every gesture is short, legible, and anchored to the symbol's meaning. */
+svg[data-rw-motion="format"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+svg[data-rw-motion="bold"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="format"] [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="bold"] [data-rw-part] {
+ animation:rw-format-bold 520ms cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center;
+}
+@keyframes rw-format-bold {0%,100%{transform:scaleX(1);filter:none}45%{transform:scaleX(1.16);filter:drop-shadow(0 0 1px currentColor)}}
+svg[data-rw-motion="italic"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="italic"] [data-rw-part] {
+ animation:rw-format-italic 480ms ease both;transform-box:fill-box;transform-origin:center;
+}
+@keyframes rw-format-italic {0%,100%{transform:skewX(0)}55%{transform:skewX(-13deg)}}
+svg[data-rw-motion="underline"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="underline"] [data-rw-part] {
+ animation:rw-format-underline 560ms ease both;
+}
+@keyframes rw-format-underline {0%{stroke-dasharray:1 32;stroke-dashoffset:22;opacity:.45}100%{stroke-dasharray:40 0;stroke-dashoffset:0;opacity:1}}
+svg[data-rw-motion="strike"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="strike"] [data-rw-part] {
+ animation:rw-format-strike 500ms ease both;
+}
+@keyframes rw-format-strike {0%{transform:scaleX(.25);opacity:.35}100%{transform:scaleX(1);opacity:1}}
+svg[data-rw-motion="bullet-list"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+svg[data-rw-motion="numbered-list"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg:is([data-rw-motion="bullet-list"],[data-rw-motion="numbered-list"]) [data-rw-part] {
+ animation:rw-list-build 540ms cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--rw-key-index,0)*45ms);
+}
+@keyframes rw-list-build {0%{opacity:.2;transform:translateX(-3px) scaleX(.65)}100%{opacity:1;transform:none}}
+svg[data-rw-motion="table"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="table"] [data-rw-part] {
+ animation:rw-table-cell 520ms cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--rw-key-index,0)*35ms);transform-box:fill-box;transform-origin:center;
+}
+@keyframes rw-table-cell {0%{opacity:.25;transform:scale(.72)}100%{opacity:1;transform:scale(1)}}
+svg[data-rw-motion="quote"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="quote"] [data-rw-part] {animation:rw-quote-lift 500ms ease both}
+@keyframes rw-quote-lift {0%{transform:translateY(2px);opacity:.45}100%{transform:translateY(0);opacity:1}}
+svg:is([data-rw-motion="align"],[data-rw-motion="indent"]):is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg:is([data-rw-motion="align"],[data-rw-motion="indent"]) [data-rw-part] {animation:rw-lines-align 500ms ease both;transform-box:fill-box;transform-origin:left center}
+@keyframes rw-lines-align {0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+svg[data-rw-motion="clear-format"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="clear-format"] [data-rw-part] {animation:rw-clear-sweep 520ms ease both}
+@keyframes rw-clear-sweep {0%{opacity:1;transform:translateX(0)}55%{opacity:.55;transform:translateX(3px)}100%{opacity:1;transform:none}}
+svg[data-rw-motion="heading"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="heading"] [data-rw-part] {animation:rw-heading-step 500ms ease both;transform-box:fill-box;transform-origin:bottom center}
+@keyframes rw-heading-step {0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) scale(1.04)}}
+svg[data-rw-motion="palette"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="palette"] {animation:rw-palette-turn 620ms ease both;transform-origin:center}
+@keyframes rw-palette-turn {0%,100%{transform:rotate(0)}55%{transform:rotate(-12deg)}}
+svg[data-rw-motion="workspace"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="workspace"] [data-rw-part] {animation:rw-workspace-open 560ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rw-workspace-open {0%{opacity:.5;transform:translateY(2px) scale(.96)}100%{opacity:1;transform:none}}
+svg:is([data-rw-motion="project"],[data-rw-motion="prompt"],[data-rw-motion="agent"],[data-rw-motion="canvas"],[data-rw-motion="workflow"],[data-rw-motion="database"],[data-rw-motion="terminal"]):is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg:is([data-rw-motion="project"],[data-rw-motion="prompt"],[data-rw-motion="agent"],[data-rw-motion="canvas"],[data-rw-motion="workflow"],[data-rw-motion="database"],[data-rw-motion="terminal"]) [data-rw-part] {
+ animation:rw-workspace-tool 560ms cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--rw-key-index,0)*32ms);transform-box:fill-box;transform-origin:center;
+}
+@keyframes rw-workspace-tool {0%{opacity:.35;transform:translateY(2px) scale(.86)}70%{opacity:1;transform:translateY(-1px) scale(1.04)}100%{opacity:1;transform:none}}
+/* Any non-sidebar button, menu item, or workspace tile can trigger its icon.
+   Brand artwork and the sidebar logo/toggle morph remain excluded. */
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"]:not([data-rw-motion="brand"]):not(#sidebarCollapseBtn > svg):not(.brand-collapse-glyph) [data-rw-part] {
+ animation-duration:560ms;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both;
+}
+@media (prefers-reduced-motion:reduce),[data-reduced-motion="true"] {
+ svg[data-rw-motion-ready="1"] [data-rw-part] {animation:none!important}
+}
