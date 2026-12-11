@@ -601,9 +601,9 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   min-width: 34px !important;
 }
 
-/* One SVG geometry contract inside the sidebar. Keep sizing predictable,
-   but never lock the SVG root's transform: motion keyframes animate that root.
-   Child paths stay static so they cannot fight the parent icon choreography. */
+/* Keep sidebar SVG dimensions consistent without freezing their geometry.
+   The old descendant animation/transform reset disabled every path-level
+   micro-interaction, even when the universal motion system triggered. */
 #appShell .sidebar :where(svg) {
   display: block !important;
   flex: 0 0 18px !important;
@@ -617,11 +617,6 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   transform-box: fill-box;
   transform-origin: center;
   vector-effect: non-scaling-stroke;
-}
-#appShell .sidebar :where(svg *) {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
 }
 #appShell .sidebar .brand-icon :where(svg) {
   flex-basis: 22px !important;
