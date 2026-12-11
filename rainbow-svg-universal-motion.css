@@ -237,9 +237,7 @@ svg[data-rw-motion="search"][data-rw-active="1"] [data-rw-part="stroke"] {
 
 /* SEMANTIC ACTION MOTION: formatting, editor tools, and workspace navigation.
    Every gesture is short, legible, and anchored to the symbol's meaning. */
-svg[data-rw-motion="format"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
 svg[data-rw-motion="bold"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
-:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="format"] [data-rw-part],
 :is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="bold"] [data-rw-part] {
  animation:rw-format-bold 520ms cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center;
 }
@@ -301,3 +299,27 @@ svg:is([data-rw-motion="project"],[data-rw-motion="prompt"],[data-rw-motion="age
 @media (prefers-reduced-motion:reduce),[data-reduced-motion="true"] {
  svg[data-rw-motion-ready="1"] [data-rw-part] {animation:none!important}
 }
+
+/* Aa is a two-character formatting control: let its letterforms take turns. */
+svg[data-rw-motion="format"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
+:is(button,a,[role="button"],label):is(:hover,:focus-visible) svg[data-rw-motion="format"] [data-rw-part] {
+ animation:rw-format-letters 540ms cubic-bezier(.2,.8,.2,1) both;
+ animation-delay:calc(var(--rw-key-index,0)*55ms);transform-box:fill-box;transform-origin:center bottom;
+}
+@keyframes rw-format-letters {0%{opacity:.45;transform:translateY(2px) scale(.88)}70%{opacity:1;transform:translateY(-1px) scale(1.06)}100%{opacity:1;transform:none}}
+/* Sidebar rows have a legacy reveal rule with deliberately high specificity.
+   These targeted overrides preserve the bespoke gesture for new toolbar roles. */
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="format"] [data-rw-part] {animation:rw-format-letters 540ms cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(var(--rw-key-index,0)*55ms)!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="bold"] [data-rw-part] {animation:rw-format-bold 520ms cubic-bezier(.2,.8,.2,1) both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="italic"] [data-rw-part] {animation:rw-format-italic 480ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="underline"] [data-rw-part] {animation:rw-format-underline 560ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="strike"] [data-rw-part] {animation:rw-format-strike 500ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="bullet-list"] [data-rw-part],
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="numbered-list"] [data-rw-part] {animation:rw-list-build 540ms cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(var(--rw-key-index,0)*45ms)!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="table"] [data-rw-part] {animation:rw-table-cell 520ms cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(var(--rw-key-index,0)*35ms)!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="quote"] [data-rw-part] {animation:rw-quote-lift 500ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg:is([data-rw-motion="align"],[data-rw-motion="indent"]) [data-rw-part] {animation:rw-lines-align 500ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="clear-format"] [data-rw-part] {animation:rw-clear-sweep 520ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="heading"] [data-rw-part] {animation:rw-heading-step 500ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="palette"] {animation:rw-palette-turn 620ms ease both!important}
+#appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg:is([data-rw-motion="workspace"],[data-rw-motion="project"],[data-rw-motion="prompt"],[data-rw-motion="agent"],[data-rw-motion="canvas"],[data-rw-motion="workflow"],[data-rw-motion="database"],[data-rw-motion="terminal"]) [data-rw-part] {animation:rw-workspace-tool 560ms cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(var(--rw-key-index,0)*32ms)!important}
