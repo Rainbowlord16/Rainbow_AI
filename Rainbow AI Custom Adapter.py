@@ -90,17 +90,17 @@ def answer_identity_question(user_input: str):
     tail = user_input[-1800:].lower()
 
     asks_creator = bool(re.search(
-        r"\b(who (?:created|made|built|developed) you|who is your creator|who created rainbow(?: ai)?)\\b",
+        r"\b(who (?:created|made|built|developed) you|who is your creator|who created rainbow(?: ai)?)\b",
         tail
     ))
     asks_identity = bool(re.search(
-        r"\b(who are you|what is your name|what's your name|what is your name)\\b",
+        r"\b(who are you|what is your name|what's your name|what is your name)\b",
         tail
     ))
     asks_model = bool(re.search(
         r"\b(who (?:developed|created|made) (?:your )?(?:underlying )?model|"
         r"who is the developer of (?:your )?(?:underlying )?model|"
-        r"what model (?:are you|powers you))\\b",
+        r"what model (?:are you|powers you))\b",
         tail
     ))
 
