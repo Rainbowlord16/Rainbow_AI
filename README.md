@@ -28,7 +28,7 @@ The main workspace includes:
 - Prompt Studio, Projects, Rainbow Canvas, Study Mode, Nova voice companion, and other workspace modules.
 - Knowledge Graph and Memory Vault for locally stored notes and relationships.
 - Rainbow Hub tools such as File Hub, FlowForge, Code Arena, Rainbow Simulator, StoryWorld, API Playground, Focus Mode, and Personal Dashboard.
-- TruthLens and Multi-AI Debate interfaces, which still require their corresponding backend services for full analysis/orchestration.
+- TruthLens interface for evidence review, with backend availability clearly indicated.
 
 ### Model backend
 
@@ -63,7 +63,7 @@ The adapter listens on port `8000` by default. Configure the frontend gateway UR
 - FlowForge currently saves and hands off workflow plans; it does not execute arbitrary external actions.
 - Code Arena runs the local preview in a sandboxed iframe.
 - Rainbow Simulator is an educational queue/capacity model, not a production load-testing service.
-- TruthLens analysis and Multi-AI Debate orchestration require backend routes that are not included in the current adapter.
+- TruthLens analysis requires its corresponding backend route, which is not included in the current adapter.
 
 ## Security notes
 
@@ -95,4 +95,4 @@ The shared ecosystem script adds page-aware AI actions:
 - **AI handoff:** actions prepare a contextual prompt in the main workspace composer; the user reviews and sends it. A working model backend is still required for generated answers.
 - **Workspace navigation:** the Explore button expands the collapsed sidebar and exposes chat search/history and module navigation.
 
-AI-generated tutorials and answers are produced only when the main Rainbow model gateway is online. The existing local lessons and calculator continue to work independently.
+Rainbow-generated tutorials and answers are produced only when the Rainbow model gateway is online. The existing local lessons and calculator continue to work independently.
