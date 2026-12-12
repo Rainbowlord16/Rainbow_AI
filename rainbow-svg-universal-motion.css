@@ -527,3 +527,23 @@ svg[data-rw-motion="alert"][data-rw-active="1"] [data-rw-part] { animation:rw-al
 @keyframes rw-part-terminal{0%{opacity:.2;transform:translateX(-2px)}100%{opacity:1;transform:none}}
 @keyframes rw-part-generic-action{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) scale(1.06)}}
 @media(prefers-reduced-motion:reduce),[data-reduced-motion="true"]{svg[data-rw-motion-ready="1"] [data-rw-part]{animation:none!important}}
+
+
+/* FINAL FALLBACK: unknown icons must never use the legacy ink/stroke redraw. */
+svg[data-rw-animation="rw-icon-generic-settle"] [data-rw-part] {
+  animation-name: rw-part-generic-settle !important;
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes rw-part-generic-settle {
+  0%,100% { transform: translateY(0) scale(1); opacity: 1; }
+  45% { transform: translateY(-1px) scale(1.045); opacity: 1; }
+  75% { transform: translateY(0) scale(.99); opacity: 1; }
+}
+/* Keep all semantic fallback geometry visible; no path-by-path reveal. */
+svg[data-rw-motion="generic"] [data-rw-part] {
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+}
