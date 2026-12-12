@@ -8257,8 +8257,9 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         $("#openProfileBtn")?.addEventListener("click", event => {
           event.preventDefault();
           event.stopPropagation();
-          $("#profileMenu")?.classList.toggle("hidden");
+          $("#profileMenu")?.classList.add("hidden");
           syncProfile();
+          openModal("profileModal");
         });
 
         // Edit Account edits the user's name, greeting, and avatar.
