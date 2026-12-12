@@ -1,0 +1,458 @@
+/* Rainbow AI device-native experience layer.
+   One shared workspace, three intentional compositions: phone, tablet, desktop.
+   Loaded last to replace conflicting historical responsive overrides without
+   changing chat, tools, storage, gateway, or model behavior. */
+
+:root {
+  --rw-device-gutter: clamp(12px, 2vw, 28px);
+  --rw-device-dock-clearance: calc(78px + env(safe-area-inset-bottom, 0px));
+  --rw-device-content-max: 980px;
+}
+
+/* Shared resilience across every workspace module and overlay. */
+html, body, #appShell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#appShell,
+#appShell :where(.workspace-main, .workspace-body, .chat-column,
+  .chat-scroll-container, .chat-stream-inner, .composer-region,
+  .composer-container, .composer-box, .sidebar, .sidebar-chat-section,
+  .sidebar-history, .sidebar-modules, .modal-dialog, .modal-content,
+  .settings-panel, .nova-drawer, .canvas-drawer, .project-card,
+  .feature-card, .tool-panel, .module-panel) {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#appShell :where(img, video, canvas, iframe, svg) { max-width: 100%; }
+#appShell :where(.message-content, .markdown-body, .message-bubble,
+  .chat-item-title, .starter-card, .project-card, .feature-card) {
+  overflow-wrap: anywhere;
+}
+#appShell :where(.modal-backdrop, .modal-dialog, .modal-content,
+  .settings-panel, .nova-drawer, .canvas-drawer) {
+  overscroll-behavior: contain;
+}
+#appShell :where(button, a, [role="button"], input, select, textarea) {
+  touch-action: manipulation;
+}
+
+/* PHONE · <= 767px
+   Single-column, thumb-reachable, keyboard-aware. The conversation owns
+   scrolling; the composer and bottom navigation stay in their own lanes. */
+@media (max-width: 767px) {
+  :root { --rw-device-gutter: 12px; }
+  html, body {
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  #appShell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-top: max(2px, env(safe-area-inset-top, 0px));
+  }
+  #appShell .workspace-main {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .workspace-header {
+    flex: 0 0 auto;
+    min-height: 52px;
+    padding-inline: max(10px, env(safe-area-inset-left, 0px));
+    gap: 6px;
+  }
+  #appShell .mobile-menu-trigger { display: inline-flex !important; }
+  #appShell .header-left, #appShell .header-center, #appShell .header-right {
+    min-width: 0;
+    gap: 5px;
+  }
+  #appShell .header-chat-title {
+    max-width: min(42vw, 210px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  #appShell .workspace-body,
+  #appShell .chat-column {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .chat-scroll-container {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 12px 12px 18px;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: auto;
+  }
+  #appShell .chat-stream-inner {
+    width: 100%;
+    max-width: 100%;
+    gap: 14px;
+  }
+  #appShell .message-row { max-width: 100%; }
+  #appShell .user-row .message-bubble {
+    max-width: 94%;
+    padding: 10px 12px;
+  }
+  #appShell .composer-region {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 5px 10px var(--rw-device-dock-clearance) !important;
+    background: linear-gradient(to bottom, transparent, var(--bg-app) 36%);
+  }
+  #appShell .composer-container, #appShell .composer-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #appShell .composer-box {
+    min-height: 50px;
+    padding: 7px 10px;
+    gap: 5px;
+    border-radius: 18px;
+  }
+  #appShell .composer-textarea {
+    min-height: 36px;
+    max-height: min(20dvh, 116px);
+    padding-block: 5px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  #appShell .composer-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  #appShell .composer-tools-left {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: 4px;
+  }
+  #appShell .composer-tools-right { flex: 0 0 auto; gap: 5px; }
+  #appShell .composer-tool-btn,
+  #appShell .send-btn,
+  #appShell .stop-btn,
+  #appShell .icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  #appShell .starter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #appShell .starter-card {
+    min-height: 0;
+    padding: 12px 14px;
+  }
+  #appShell .welcome-screen {
+    width: 100%;
+    padding: 16px 8px 22px !important;
+    gap: 12px !important;
+  }
+  #appShell .welcome-hero { gap: 10px !important; }
+  #appShell .welcome-prism-badge { width: 58px; height: 58px; }
+  #appShell .welcome-heading {
+    max-width: 20ch;
+    font-size: clamp(1.45rem, 6vw, 1.9rem);
+    line-height: 1.16;
+  }
+  #appShell .welcome-subtext {
+    max-width: 34ch !important;
+    font-size: .9rem !important;
+    line-height: 1.55 !important;
+  }
+  #appShell .sidebar {
+    position: fixed;
+    z-index: 240;
+    inset: max(2px, env(safe-area-inset-top, 0px)) auto 0 0;
+    width: min(88vw, 340px) !important;
+    min-width: 0 !important;
+    max-width: 340px !important;
+    height: auto;
+    transform: translateX(-105%);
+    transition: transform 220ms cubic-bezier(.2,.75,.25,1);
+    box-shadow: 18px 0 48px rgba(0,0,0,.28);
+  }
+  #appShell.mobile-sidebar-open .sidebar,
+  #appShell .sidebar.open { transform: translateX(0); }
+  body > nav.rw-mobile-tabbar {
+    position: fixed !important;
+    z-index: 260 !important;
+    left: max(8px, env(safe-area-inset-left, 0px)) !important;
+    right: max(8px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    width: auto !important;
+    max-width: 560px;
+    min-height: 60px;
+    margin-inline: auto;
+    padding: 5px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+  body > nav.rw-mobile-tabbar > button {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 1px !important;
+    font-size: 10px !important;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  body > nav.rw-mobile-tabbar > button > svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+  #appShell .modal-backdrop {
+    align-items: flex-end;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom, 0px));
+  }
+  #appShell .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px));
+    border-radius: 22px 22px 16px 16px;
+    overflow: auto;
+  }
+  #appShell .modal-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+}
+
+/* Small phones and short landscape screens: retain usable controls and text. */
+@media (max-width: 380px) {
+  #appShell .workspace-header { min-height: 48px; }
+  #appShell .header-chat-title { max-width: 34vw; font-size: 13px; }
+  #appShell .composer-region { padding-inline: 7px; }
+  #appShell .composer-box { padding-inline: 7px; }
+  body > nav.rw-mobile-tabbar { min-height: 56px; padding: 4px; }
+  body > nav.rw-mobile-tabbar > button { font-size: 9px !important; }
+}
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 520px) {
+  #appShell .workspace-header { min-height: 42px; }
+  #appShell .welcome-screen { padding-block: 8px !important; }
+  #appShell .welcome-prism-badge { width: 42px; height: 42px; }
+  #appShell .composer-textarea { min-height: 30px; max-height: 64px; }
+  #appShell .composer-region { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important; }
+  body > nav.rw-mobile-tabbar { min-height: 46px; }
+}
+
+/* TABLET · 768–1024px
+   Keep the canvas spacious, give touch users a floating tool dock, and
+   move navigation into a temporary drawer instead of squeezing the chat. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  #appShell {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .workspace-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .workspace-header {
+    min-height: 62px;
+    padding-inline: clamp(16px, 2.4vw, 26px);
+    gap: 10px;
+  }
+  #appShell .mobile-menu-trigger { display: inline-flex !important; }
+  #appShell .workspace-body,
+  #appShell .chat-column {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .chat-scroll-container {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px clamp(18px, 3vw, 32px) 26px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #appShell .chat-stream-inner {
+    width: min(100%, 820px);
+    margin-inline: auto;
+    gap: 18px;
+  }
+  #appShell .composer-region {
+    padding: 8px 22px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #appShell .composer-container { width: min(100%, 820px); margin-inline: auto; }
+  #appShell .composer-box { min-height: 58px; padding: 10px 13px; }
+  #appShell .composer-textarea { min-height: 38px; max-height: 132px; font-size: 16px; }
+  #appShell .composer-tool-btn,
+  #appShell .send-btn,
+  #appShell .stop-btn,
+  #appShell .icon-btn { min-width: 42px; min-height: 42px; }
+  #appShell .sidebar {
+    position: fixed;
+    z-index: 240;
+    inset: 2px auto 0 0;
+    width: min(340px, 42vw) !important;
+    min-width: 0 !important;
+    max-width: 340px !important;
+    height: auto;
+    transform: translateX(-105%);
+    transition: transform 220ms cubic-bezier(.2,.75,.25,1);
+    box-shadow: 18px 0 48px rgba(0,0,0,.26);
+  }
+  #appShell.mobile-sidebar-open .sidebar,
+  #appShell .sidebar.open { transform: translateX(0); }
+  body > nav.rw-mobile-tabbar {
+    position: fixed !important;
+    z-index: 260 !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%) !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    width: min(560px, calc(100vw - 36px)) !important;
+    min-height: 68px;
+    padding: 6px;
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--bg-surface-1) 94%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+  body > nav.rw-mobile-tabbar > button {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 52px;
+    font-size: 11px !important;
+  }
+  body > nav.rw-mobile-tabbar > button > svg { width: 20px; height: 20px; }
+  #appShell .modal-backdrop { padding: 20px; }
+  #appShell .modal-dialog {
+    width: min(760px, calc(100vw - 40px));
+    max-width: 100%;
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+  }
+  #appShell .modal-tabs { overflow-x: auto; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* TABLET PORTRAIT · more vertical breathing room, not a narrow desktop. */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  #appShell .welcome-screen { width: min(100%, 680px); padding-block: 26px !important; }
+  #appShell .welcome-heading { font-size: clamp(1.8rem, 4vw, 2.35rem); }
+  #appShell .starter-grid { gap: 12px; }
+}
+
+/* DESKTOP · >= 1025px
+   Persistent navigation, precise pointer affordances, wider reading columns,
+   and a composer that uses available width without stretching text. */
+@media (min-width: 1025px) {
+  #appShell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .sidebar {
+    position: relative;
+    inset: auto;
+    transform: none;
+    flex: 0 0 var(--sidebar-expanded, 288px);
+  }
+  #appShell .workspace-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #appShell .workspace-header {
+    min-height: 64px;
+    padding-inline: clamp(22px, 2.2vw, 36px);
+  }
+  #appShell .chat-scroll-container {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px clamp(24px, 4vw, 56px) 30px;
+  }
+  #appShell .chat-stream-inner {
+    width: min(100%, var(--rw-device-content-max));
+    margin-inline: auto;
+    gap: 20px;
+  }
+  #appShell .composer-region {
+    padding: 10px clamp(28px, 4vw, 64px) 18px;
+  }
+  #appShell .composer-container {
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+  #appShell .composer-box { min-height: 60px; padding: 11px 15px; }
+  #appShell .composer-textarea { min-height: 38px; max-height: 180px; }
+  #appShell .starter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body > nav.rw-mobile-tabbar { display: none !important; }
+  #appShell .modal-backdrop { padding: 28px; }
+  #appShell .modal-dialog {
+    max-width: min(920px, calc(100vw - 56px));
+    max-height: calc(100dvh - 56px);
+    overflow: auto;
+  }
+}
+
+/* Wide desktop: use a little more canvas width, not longer text lines. */
+@media (min-width: 1440px) {
+  :root { --rw-device-content-max: 1040px; }
+  #appShell .workspace-header { min-height: 68px; }
+  #appShell .chat-scroll-container { padding-inline: clamp(36px, 5vw, 76px); }
+}
+
+/* Pointer and motion preferences are independent of screen size. */
+@media (hover: hover) and (pointer: fine) {
+  #appShell :where(button, a, [role="button"]) { cursor: pointer; }
+  #appShell .starter-card:hover,
+  #appShell .project-card:hover,
+  #appShell .feature-card:hover { transform: translateY(-2px); }
+}
+@media (hover: none), (pointer: coarse) {
+  #appShell :where(button, a, [role="button"]) { -webkit-tap-highlight-color: transparent; }
+  #appShell :where(button, [role="button"]) { -webkit-user-select: none; user-select: none; }
+}
+@media (prefers-reduced-motion: reduce), [data-reduced-motion="true"] {
+  #appShell *, #appShell *::before, #appShell *::after,
+  body > nav.rw-mobile-tabbar, body > nav.rw-mobile-tabbar * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
