@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v42";
+const CACHE_NAME = "rainbow-ai-shell-v43";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const APP_SHELL = [
   "./rainbow-svg-universal-motion.css",
   "./rainbow-minimal-refinements.css",
   "./rainbow-final-polish.css",
+  "./rainbow-device-experience.css",
   "./rainbow-responsive-layouts.css",
   "./rainbow-mobile-layout-hotfix.css",
   "./rainbow-squircle-polish.css",
