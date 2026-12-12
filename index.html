@@ -6840,28 +6840,61 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
           }
         }
 
-        async function generateConversationTitle(id,firstUserMessage,assistantReply) {
-          const chat=state.conversations.find(c=>c.id===id);
-          if(!chat||chat.titleAttempted||(chat.title!=="New Conversation"&&chat.title!=="New Chat"))return;
-          const generationVersion=Number(chat.titleGenerationVersion)||0;
-          chat.titleAttempted=true;save();
-          const controller=new AbortController();
-          const timeout=setTimeout(()=>controller.abort(),22000);
-          try{
-            const titlePrompt="[CHAT TITLE TASK] Create a concise, descriptive chat title based on this first exchange. Return ONLY the title, without quotes, explanation or Markdown. Maximum 6 words and 52 characters. Avoid generic titles.\\n\\nUser message:\\n"+String(firstUserMessage).slice(0,1800)+"\\n\\nAssistant response:\\n"+String(assistantReply).slice(0,2400);
-            const raw=await requestGatewayWithFallback(titlePrompt,controller.signal);
-            const title=String(raw||"").split("\\n").join(" ").replace(/^["']+|["']+$/g,"").replace(/^title\\s*:\\s*/i,"").trim().split(/\\s+/).join(" ").slice(0,52);
-            if(!title)throw new Error("The model returned an empty title.");
-            const latest=state.conversations.find(c=>c.id===id);if(!latest||Number(latest.titleGenerationVersion||0)!==generationVersion)return;
-            if(latest.titleUserEdited||(latest.title!=="New Conversation"&&latest.title!=="New Chat"))return;
-            latest.title=title;latest.titleGenerated=true;save();renderHistory();
-            if(state.activeId===id&&el.title)el.title.textContent=title;
-          }catch(error){
-            const latest=state.conversations.find(c=>c.id===id);if(!latest||Number(latest.titleGenerationVersion||0)!==generationVersion)return;
-            if(latest.titleUserEdited||(latest.title!=="New Conversation"&&latest.title!=="New Chat"))return;
-            latest.title=String(firstUserMessage||"New Conversation").trim().split(/\\s+/).join(" ").slice(0,48)||"New Conversation";
-            save();renderHistory();
-          }finally{clearTimeout(timeout);}
+        async function generateConversationTitle(id, firstUserMessage, assistantReply) {
+          const chat = state.conversations.find(c => c.id === id);
+          if (!chat || chat.titleAttempted || (chat.title !== "New Conversation" && chat.title !== "New Chat")) return;
+          const generationVersion = Number(chat.titleGenerationVersion) || 0;
+          chat.titleAttempted = true;
+          save();
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 22000);
+          try {
+            const titlePrompt = [
+              "[CHAT TITLE TASK]",
+              "Create one concise, specific title for this conversation.",
+              "Use the main topic or task, not a generic greeting.",
+              "Return ONLY the title. No quotation marks, prefix, explanation, or Markdown.",
+              "Use at most 6 words and 52 characters.",
+              "",
+              "USER'S FIRST MESSAGE:",
+              String(firstUserMessage || "").slice(0, 1800),
+              "",
+              "ASSISTANT'S FIRST REPLY:",
+              String(assistantReply || "").slice(0, 2400)
+            ].join("\n");
+            const raw = await requestGatewayWithFallback(titlePrompt, controller.signal);
+            let title = String(raw || "")
+              .replace(/```(?:text|markdown)?\s*/gi, "")
+              .replace(/```/g, "")
+              .replace(/^\s*(?:title|chat title)\s*:\s*/i, "")
+              .split(/\r?\n/)[0]
+              .replace(/\*\*/g, "")
+              .replace(/^"+|"+$/g, "")
+              .replace(/\s+/g, " ")
+              .trim();
+            title = title.split(/\s+/).slice(0, 6).join(" ").slice(0, 52).trim();
+            if (!title) throw new Error("The model returned an empty title.");
+            const latest = state.conversations.find(c => c.id === id);
+            if (!latest || Number(latest.titleGenerationVersion || 0) !== generationVersion) return;
+            if (latest.titleUserEdited || (latest.title !== "New Conversation" && latest.title !== "New Chat")) return;
+            latest.title = title;
+            latest.titleGenerated = true;
+            save();
+            renderHistory();
+            if (state.activeId === id && el.title) el.title.textContent = title;
+          } catch (error) {
+            const latest = state.conversations.find(c => c.id === id);
+            if (!latest || Number(latest.titleGenerationVersion || 0) !== generationVersion) return;
+            if (latest.titleUserEdited || (latest.title !== "New Conversation" && latest.title !== "New Chat")) return;
+            latest.title = String(firstUserMessage || "New Conversation").trim().split(/\s+/).join(" ").slice(0, 48) || "New Conversation";
+            latest.titleGenerated = false;
+            save();
+            renderHistory();
+            if (state.activeId === id && el.title) el.title.textContent = latest.title;
+            console.warn("Rainbow AI could not generate a chat title; using a safe fallback.", error);
+          } finally {
+            clearTimeout(timeout);
+          }
         }
 
         const PROFESSIONAL_PERSONALIZATION_KEY = "rainbow_ai_professional_personalization_v1";
