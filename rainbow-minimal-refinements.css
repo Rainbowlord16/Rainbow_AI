@@ -349,7 +349,7 @@
   --rw-reading-gap: clamp(25px, 3vw, 34px);
 }
 
-/* Use the already-loaded Inter family: neutral sans-serif, lighter Gemini-like rhythm. */
+/* Use the already-loaded Inter family for a neutral, lightweight sans-serif rhythm. */
 html,
 body,
 button,
