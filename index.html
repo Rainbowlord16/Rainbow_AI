@@ -3546,6 +3546,22 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
     <link rel="stylesheet" href="./rainbow-responsive-layouts.css" />
     <link rel="stylesheet" href="./rainbow-squircle-polish.css" />
     <link rel="stylesheet" href="./rainbow-mobile-layout-hotfix.css" />
+    <style id="rainbow-avatar-studio-styles">
+      .rainbow-avatar-studio{margin:16px 0 20px;padding:14px;border:1px solid var(--border-subtle);border-radius:18px;background:var(--bg-surface-1)}
+      .rainbow-avatar-studio-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+      .rainbow-avatar-studio-heading h3{font-size:.9rem;font-weight:750;color:var(--text-primary);margin:0}
+      .rainbow-avatar-studio-heading p{font-size:.72rem;color:var(--text-muted);margin:4px 0 0}
+      .rainbow-avatar-preview{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:17px;font-size:30px;background:linear-gradient(145deg,rgba(99,102,241,.2),rgba(236,72,153,.18));border:1px solid var(--border-accent);box-shadow:0 8px 22px rgba(99,102,241,.12)}
+      .rainbow-avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+      .rainbow-avatar-choice{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 4px;border-radius:13px;border:1px solid var(--border-subtle);background:var(--bg-surface-2);color:var(--text-secondary);transition:transform .18s,border-color .18s,background .18s}
+      .rainbow-avatar-choice span{font-size:25px;line-height:1.25}
+      .rainbow-avatar-choice small{font-size:.62rem;font-weight:650;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+      .rainbow-avatar-choice[aria-pressed="true"]{border-color:var(--accent-primary);background:var(--accent-soft);color:var(--text-primary);box-shadow:0 0 0 1px var(--accent-primary) inset}
+      .rainbow-avatar-choice:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+      .message-avatar.user-avatar{font-size:17px;overflow:hidden;background:var(--accent-soft);background-position:center;background-size:cover}
+      .assistant-companion-badge{width:19px;height:19px;margin-left:-13px;margin-top:12px;display:grid;place-items:center;border-radius:50%;font-size:11px;background:var(--bg-surface-2);border:1px solid var(--border-accent);box-shadow:0 2px 7px rgba(0,0,0,.16);z-index:1}
+      @media(max-width:420px){.rainbow-avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rainbow-avatar-studio{padding:11px}}
+    </style>
 </head>
 
   <body>
@@ -5866,7 +5882,30 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
     <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" aria-hidden="true">
       <div class="modal-backdrop" data-close-modal="profileModal"></div><div class="modal-panel">
         <div class="modal-header"><h2 id="profileModalTitle">Your profile</h2><button type="button" class="icon-btn" data-close-modal="profileModal" aria-label="Close profile settings">×</button></div>
-        <div class="modal-body"><label class="form-label" for="profileImageUrlInput">Profile image URL</label><input id="profileImageUrlInput" class="form-input" type="url" placeholder="https://example.com/avatar.png" autocomplete="url"/><div class="profile-image-row"><img id="profileImagePreview" class="profile-image-preview hidden" alt="Profile image preview"/><button type="button" class="btn btn-secondary" id="chooseProfileImageBtn">Upload image</button><button type="button" class="btn btn-secondary" id="clearProfileImageBtn">Remove image</button><input id="profileImageFileInput" type="file" accept="image/*" hidden/></div><p class="form-help">Use a public image URL or upload an image from your device. Saved only in this browser.</p><label class="form-label" for="profileNameInput">Display name</label><input id="profileNameInput" class="form-input" maxlength="40" placeholder="What should Rainbow AI call you?"/>
+        <div class="modal-body"><label class="form-label" for="profileImageUrlInput">Profile image URL</label><input id="profileImageUrlInput" class="form-input" type="url" placeholder="https://example.com/avatar.png" autocomplete="url"/><div class="profile-image-row"><img id="profileImagePreview" class="profile-image-preview hidden" alt="Profile image preview"/><button type="button" class="btn btn-secondary" id="chooseProfileImageBtn">Upload image</button><button type="button" class="btn btn-secondary" id="clearProfileImageBtn">Remove image</button><input id="profileImageFileInput" type="file" accept="image/*" hidden/></div><p class="form-help">Use a public image URL or upload an image from your device. Saved only in this browser.</p>
+        <section class="rainbow-avatar-studio" aria-labelledby="avatarStudioTitle">
+          <div class="rainbow-avatar-studio-heading"><div><h3 id="avatarStudioTitle">Avatar &amp; pet collection</h3><p>Choose the little character that appears beside your messages.</p></div><div id="avatarStudioPreview" class="rainbow-avatar-preview" aria-label="Selected avatar preview">🌈</div></div>
+          <div id="rainbowAvatarChoices" class="rainbow-avatar-grid" role="group" aria-label="Choose your avatar">
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rainbow-spark" aria-pressed="false"><span>🌈</span><small>Rainbow Spark</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="pond-duckling" aria-pressed="false"><span>🐤</span><small>Pond Duckling</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="blue-mallard" aria-pressed="false"><span>🦆</span><small>Blue Mallard</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rubber-ducky" aria-pressed="false"><span>🦆</span><small>Rubber Ducky</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="holo-duck" aria-pressed="false"><span>🤖</span><small>Holo Duck</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="mecha-goose" aria-pressed="false"><span>🦾</span><small>Mecha Goose</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="glitch-phoenix" aria-pressed="false"><span>🐦‍🔥</span><small>Glitch Phoenix</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="astral-swan" aria-pressed="false"><span>🦢</span><small>Astral Swan</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="void-seraph" aria-pressed="false"><span>🪽</span><small>Void Seraph</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="chronos-dragon" aria-pressed="false"><span>🐉</span><small>Chronos Dragon</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="fox" aria-pressed="false"><span>🦊</span><small>Fox</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="cat" aria-pressed="false"><span>🐱</span><small>Cat</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="robot" aria-pressed="false"><span>🤖</span><small>Robot</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="butterfly" aria-pressed="false"><span>🦋</span><small>Butterfly</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="teddy" aria-pressed="false"><span>🧸</span><small>Teddy</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="wizard" aria-pressed="false"><span>🧙</span><small>Wizard</small></button>
+          </div>
+          <p class="form-help">Duck Quack Friends are cosmetic companions. Your uploaded photo can still be used instead.</p>
+        </section>
+        <label class="form-label" for="profileNameInput">Display name</label><input id="profileNameInput" class="form-input" maxlength="40" placeholder="What should Rainbow AI call you?"/>
         <p class="form-help">This profile is saved only in this browser. No account or sign-in is required.</p>
         <label class="form-label" for="profileGreetingSelect">Welcome greeting</label><select id="profileGreetingSelect" class="form-select"><option value="random">Surprise me each refresh</option><option value="friendly">Friendly and relaxed</option><option value="focused">Focused and productive</option></select></div>
         <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal="profileModal">Cancel</button><button id="saveProfileBtn" type="button" class="btn btn-primary">Save profile</button></div>
@@ -6340,7 +6379,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
           for (const message of conversation?.messages || []) {
             const row=document.createElement("div");row.className="message-row "+(message.role==="user"?"user-row":"assistant-row");
             const header=document.createElement("div");header.className="message-header";
-            if(message.role==="assistant"){const avatar=document.createElement("img");avatar.className="message-avatar assistant-avatar-img";avatar.src="./icon-dark.png";avatar.alt="Rainbow AI";header.appendChild(avatar);}else{const avatar=document.createElement("div");avatar.className="message-avatar user-avatar";avatar.textContent="Y";header.appendChild(avatar);}
+            if(message.role==="assistant"){const avatar=document.createElement("img");avatar.className="message-avatar assistant-avatar-img";avatar.src="./icon-dark.png";avatar.alt="Rainbow AI";header.appendChild(avatar);const companion=document.createElement("span");companion.className="assistant-companion-badge";companion.textContent="🦋";companion.title="Prism, Rainbow's companion";companion.setAttribute("aria-label","Prism, Rainbow's companion");header.appendChild(companion);}else{const avatar=document.createElement("div");avatar.className="message-avatar user-avatar";const profile=readProfile();if(profile.image){avatar.style.backgroundImage="url("+JSON.stringify(profile.image)+")";avatar.textContent="";}else{avatar.textContent=RAINBOW_AVATAR_CHARACTERS[selectedAvatarCharacter(profile)] || "🌈";}header.appendChild(avatar);}
             const label=document.createElement("span");label.className="message-author";label.textContent=message.role==="user"?"You":"Rainbow AI";header.appendChild(label);
             const bubble=document.createElement("div");bubble.className="message-bubble";const content=document.createElement("div");content.className="message-content";
             if(message.role==="assistant"&&typeof window.marked?.parse==="function"&&typeof window.DOMPurify?.sanitize==="function")content.innerHTML=window.DOMPurify.sanitize(window.marked.parse(String(message.content||"")));else content.textContent=String(message.content||"");
@@ -8180,11 +8219,27 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
 
 
         const PROFILE_KEY = "rainbow_ai_profile";
+        const RAINBOW_AVATAR_CHARACTERS = {"rainbow-spark":"🌈","pond-duckling":"🐤","blue-mallard":"🦆","rubber-ducky":"🦆","holo-duck":"🤖","mecha-goose":"🦾","glitch-phoenix":"🐦‍🔥","astral-swan":"🦢","void-seraph":"🪽","chronos-dragon":"🐉",fox:"🦊",cat:"🐱",robot:"🤖",butterfly:"🦋",teddy:"🧸",wizard:"🧙"};
         function readProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; } }
+        function selectedAvatarCharacter(profile=readProfile()) { return RAINBOW_AVATAR_CHARACTERS[profile.avatarCharacter] ? profile.avatarCharacter : "rainbow-spark"; }
+        function renderAvatarStudioSelection() {
+          const profile=readProfile(), selected=selectedAvatarCharacter(profile), emoji=RAINBOW_AVATAR_CHARACTERS[selected];
+          $("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected)));
+          const preview=$("#avatarStudioPreview");if(preview){preview.textContent=emoji;preview.setAttribute("aria-label","Selected avatar: "+selected.replace(/-/g," "));}
+        }
+        $("#rainbowAvatarChoices")?.addEventListener("click",event=>{
+          const button=event.target.closest("[data-avatar-character]");if(!button)return;
+          const profile=readProfile();profile.avatarCharacter=button.dataset.avatarCharacter;delete profile.image;
+          try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch{notify("Could not save this avatar on your device.");return;}
+          if($("#profileImageUrlInput"))$("#profileImageUrlInput").value="";
+          if($("#profileImageFileInput"))$("#profileImageFileInput").value="";
+          renderAvatarStudioSelection();syncProfile();notify("Avatar updated.");
+        });
         function setProfileAvatar(imageSrc) {
-          $$(".profile-avatar").forEach(node => {
+          const profile=readProfile(), emoji=RAINBOW_AVATAR_CHARACTERS[selectedAvatarCharacter(profile)];
+          $(".profile-avatar").forEach(node => {
             if (imageSrc) { node.textContent = ""; node.style.backgroundImage = "url("+JSON.stringify(imageSrc)+")"; node.style.backgroundSize = "cover"; node.style.backgroundPosition = "center"; }
-            else { node.style.backgroundImage = ""; node.textContent = ((readProfile().name || "Rainbow User")[0] || "R").toUpperCase(); }
+            else { node.style.backgroundImage = ""; node.textContent = emoji || ((profile.name || "Rainbow User")[0] || "R").toUpperCase(); }
           });
           const preview=$("#profileImagePreview");
           if(preview){preview.src=imageSrc||"";preview.classList.toggle("hidden",!imageSrc);}
@@ -8192,11 +8247,12 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         function syncProfile() {
           const profile = readProfile(), name = (profile.name || "").trim();
           if ($("#profileDisplayName")) $("#profileDisplayName").textContent = name || "Rainbow User";
-          $$(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.textContent=(name[0]||"R").toUpperCase(); }});
+          $(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.textContent=RAINBOW_AVATAR_CHARACTERS[selectedAvatarCharacter(profile)] || (name[0]||"R").toUpperCase(); }});
           if ($("#profileNameInput")) $("#profileNameInput").value = name;
           if ($("#profileGreetingSelect")) $("#profileGreetingSelect").value = profile.greeting || "random";
           if ($("#profileImageUrlInput")) $("#profileImageUrlInput").value = profile.image && /^https?:/i.test(profile.image) ? profile.image : "";
           setProfileAvatar(profile.image || "");
+          renderAvatarStudioSelection();
         }
         $("#openProfileBtn")?.addEventListener("click", event => {
           event.preventDefault();
