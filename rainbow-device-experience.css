@@ -456,3 +456,51 @@ html, body, #appShell {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* IMMERSIVE WELCOME · Rainbow nano-particle field
+   The canvas sits behind the welcome copy and remains theme-independent. */
+#appShell #welcomeScreen {
+  position: relative !important;
+  isolation: isolate;
+}
+#appShell #welcomeScreen::before {
+  content: "";
+  position: absolute;
+  inset: -8% -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(255, 76, 126, .105), transparent 38%),
+    radial-gradient(ellipse at 78% 22%, rgba(91, 140, 255, .12), transparent 40%),
+    radial-gradient(ellipse at 54% 82%, rgba(172, 86, 255, .10), transparent 42%);
+  opacity: .95;
+}
+#appShell #welcomeScreen > canvas.rainbow-nano-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .82;
+  contain: strict;
+}
+#appShell #welcomeScreen > :not(canvas) {
+  position: relative;
+  z-index: 2;
+}
+html[data-theme="light"] #appShell #welcomeScreen > canvas.rainbow-nano-particles {
+  opacity: .66;
+}
+html[data-theme="midnight"] #appShell #welcomeScreen > canvas.rainbow-nano-particles {
+  opacity: .9;
+}
+@media (max-width: 600px) {
+  #appShell #welcomeScreen::before { inset: -5% -18%; }
+  #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .72; }
+}
+@media (prefers-reduced-motion: reduce), [data-reduced-motion="true"] {
+  #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .48; }
+}
