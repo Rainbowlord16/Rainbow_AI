@@ -44,21 +44,31 @@ class InferencePayload(BaseModel):
 
 
 def format_prompt_for_model(user_message: str, history: list = None) -> str:
-    """Build the model's expected turn/channel prompt format."""
-    prompt = ""
+    """Build the verified Gemma 4 prompt used by Rainbow's published adapter."""
+    system_prompt = (
+        "You are Rainbow, an intelligent, versatile, and helpful AI companion. "
+        "Be friendly, clear, creative, and useful."
+    )
+    prompt = "<bos><|turn>system\\n" + system_prompt + "<turn|>\\n"
+
     if history:
         for turn in history:
             if not isinstance(turn, dict):
                 continue
             role = turn.get("role", "user")
             content = str(turn.get("content", "")).strip()
+            if not content:
+                continue
             if role == "user":
-                prompt += f"<|turn>user\n{content}\n"
+                prompt += f"<|turn>user\\n{content}<turn|>\\n"
             elif role in ("assistant", "model"):
-                prompt += f"<|turn>model\n<|channel>final\n{content}<|channel|>\n"
-    prompt += f"<|turn>user\n{user_message.strip()}<|turn>model\n<|channel>final\n"
-    return prompt
+                prompt += f"<|turn>model\\n<|channel>final\\n{content}<turn|>\\n"
 
+    prompt += (
+        f"<|turn>user\\n{user_message.strip()}<turn|>\\n"
+        "<|turn>model\\n<|channel>thought\\n<channel|>"
+    )
+    return prompt
 
 def sanitize_model_output(raw_text: str) -> str:
     """Remove leaked model control markers from the visible answer."""
