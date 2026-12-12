@@ -4436,7 +4436,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
                     type="file"
                     class="hidden"
                     multiple
-                    accept="*/*"
+                    accept=".txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.htm,.log,.yaml,.yml,.toml,.py,.js,.ts,.css,.sql,.sh,.ipynb,.rtf,.pdf,.docx,.xlsx,.xlsm,image/*"
                   />
                   <textarea
                     id="composerInput"
@@ -7668,7 +7668,7 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
 /* RAINBOW_FILE_INTELLIGENCE_V1 — shared local format detection and extraction. */
 (function(){
  "use strict";
- const textExt=new Set("txt md markdown csv tsv json jsonl xml html htm css js mjs cjs ts tsx jsx py ipynb java c h cpp hpp cs go rs php rb swift kt sql sh bash ps1 bat cmd yaml yml toml ini conf log rtf svg tex rst".split(" "));
+ const textExt=new Set("txt md markdown csv tsv json jsonl xml html htm log yaml yml toml py js ts css sql sh ipynb rtf".split(" "));
  const extOf=n=>(String(n||"").split(".").pop()||"").toLowerCase();
  const limit=t=>String(t||"").slice(0,180000);
  async function extract(file){
@@ -7701,11 +7701,11 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
   }
   if(["png","jpg","jpeg","gif","webp","bmp","avif","heic","heif","tif","tiff"].includes(ext)||type.startsWith("image/")){
    let dimensions="";if(type.startsWith("image/")&&"createImageBitmap"in window){try{const b=await createImageBitmap(file);dimensions=b.width+" × "+b.height;b.close();}catch(e){}}
-   return{text:"",meta:{...meta,dimensions},status:"metadata-only",note:"Image accepted. The current chat gateway is text-only; image pixels are not sent to the model."};
+   return{text:"",meta:{...meta,dimensions},status:"metadata-only",note:"Image accepted. The Rainbow gateway extracts visible text with OCR; the text-only model does not understand visual image details."};
   }
   if(["mp3","wav","m4a","aac","ogg","flac","mp4","mov","webm","mkv"].includes(ext)||type.startsWith("audio/")||type.startsWith("video/"))
-   return{text:"",meta,status:"metadata-only",note:"Media accepted and identified. Transcription and video understanding need a media backend that is not connected yet."};
-  return{text:"",meta,status:"metadata-only",note:"File accepted and identified; no safe content extractor is available for this format yet."};
+   return{text:"",meta,status:"unsupported",note:"Audio and video attachments are not supported yet. Transcription and video analysis are not connected."};
+  return{text:"",meta,status:"unsupported",note:"This file format is not supported by the connected Rainbow gateway yet."};
  }
  window.RainbowFileIntelligence={extract,version:1};
 })();
@@ -7734,18 +7734,27 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
         attachmentInput?.addEventListener("change", async () => {
           const files = Array.from(attachmentInput.files || []);
           if (!files.length) return;
+          if (stagedRainbowFiles.length + files.length > 8) {
+            notify("You can attach up to 8 files per message.");
+            attachmentInput.value = "";
+            return;
+          }
           let added = 0;
+          let queuedBytes = stagedRainbowFiles.reduce((sum, file) => sum + file.size, 0);
           for (const file of files) {
             try {
               if (file.size > 25 * 1024 * 1024) throw new Error("Maximum attachment size is 25 MB.");
+              if (queuedBytes + file.size > 40 * 1024 * 1024) throw new Error("Combined attachments cannot exceed 40 MB.");
               const result = await window.RainbowFileIntelligence.extract(file);
+              if (result.status === "unsupported") throw new Error(result.note || "This file format is not supported.");
               if (result.text) indexRainbowText(file.name, result.text);
               stagedRainbowFiles.push(file);
+              queuedBytes += file.size;
               added++;
             } catch (error) { notify(file.name + ": " + (error?.message || "could not be processed")); }
           }
           renderStagedRainbowFiles();
-          if (added) notify(added + " attachment(s) ready. Original file content will be sent with your next message.");
+          if (added) notify(added + " attachment(s) ready. Documents are extracted as text; images use OCR only, not visual understanding.");
           attachmentInput.value = "";
         });
         async function rainbowFileToPayload(file) {
