@@ -33,7 +33,7 @@
   ask.className = "rw-ecosystem-ai";
   ask.type = "button";
   ask.textContent = "✦ Ask Rainbow";
-  ask.addEventListener("click", () => window.RainbowBridge.openAI(buildPageContext("general"), page));
+  ask.addEventListener("click", () => window.RainbowBridge.openRainbow(buildPageContext("general"), page));
   bar.appendChild(ask);
 
   function cleanText(node, limit=6000) {
@@ -76,7 +76,7 @@
     button.type = "button";
     button.className = "rw-ai-tool-btn";
     button.textContent = label;
-    button.addEventListener("click", () => window.RainbowBridge.openAI(buildPageContext(action), source));
+    button.addEventListener("click", () => window.RainbowBridge.openRainbow(buildPageContext(action), source));
     return button;
   }
   function addActionDock() {
@@ -138,7 +138,7 @@
         button.type = "button";
         button.className = "rw-ecosystem-ai rw-home-ai-guide";
         button.textContent = "✦ Build my path with Rainbow AI";
-        button.addEventListener("click", () => window.RainbowBridge.openAI(buildPageContext("general"),"homepage.html"));
+        button.addEventListener("click", () => window.RainbowBridge.openRainbow(buildPageContext("general"),"homepage.html"));
         const subtitle = hero.querySelector(".hero-subtitle");
         (subtitle || hero).insertAdjacentElement("afterend",button);
       }
@@ -150,7 +150,7 @@
     addActionDock();
   });
   window.RainbowBridge = {
-    openAI(prompt, source) {
+    openRainbow(prompt, source) {
       const payload = {prompt:String(prompt || "Help me with Rainbow AI.").slice(0,10000),source:String(source || page),createdAt:Date.now()};
       try {
         localStorage.setItem("rainbow:handoff:v1",JSON.stringify(payload));
