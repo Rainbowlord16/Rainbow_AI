@@ -4436,7 +4436,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
                     type="file"
                     class="hidden"
                     multiple
-                    accept=".txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.htm,.log,.yaml,.yml,.toml,.py,.js,.ts,.css,.sql,.sh,.ipynb,.rtf,.pdf,.docx,.xlsx,.xlsm,image/*"
+                    accept=".txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.htm,.log,.yaml,.yml,.toml,.py,.js,.ts,.css,.sql,.sh,.ipynb,.rtf,.pdf,.docx ,.xlsx,.xlsm,image/png,image/jpeg,image/webp,image/bmp,image/tiff"
                   />
                   <textarea
                     id="composerInput"
@@ -7694,12 +7694,12 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
    if(!window.mammoth)throw new Error("DOCX parser unavailable; check your connection.");
    const out=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return{text:limit(out.value),meta,status:"extracted",note:out.messages?.map(x=>x.message).join("; ")||""};
   }
-  if(["xlsx","xls","xlsm","ods"].includes(ext)||type.includes("spreadsheet")){
+  if(["xlsx","xlsm"].includes(ext)){
    if(!window.XLSX)throw new Error("Spreadsheet parser unavailable; check your connection.");
    const wb=XLSX.read(await file.arrayBuffer(),{type:"array"}),parts=wb.SheetNames.slice(0,30).map(n=>"[Sheet: "+n+"]\n"+XLSX.utils.sheet_to_csv(wb.Sheets[n]));
    return{text:limit(parts.join("\n\n")),meta,status:"extracted",note:wb.SheetNames.length>30?"First 30 sheets extracted.":""};
   }
-  if(["png","jpg","jpeg","gif","webp","bmp","avif","heic","heif","tif","tiff"].includes(ext)||type.startsWith("image/")){
+  if(["png","jpg","jpeg","webp","bmp","tif","tiff"].includes(ext)){
    let dimensions="";if(type.startsWith("image/")&&"createImageBitmap"in window){try{const b=await createImageBitmap(file);dimensions=b.width+" × "+b.height;b.close();}catch(e){}}
    return{text:"",meta:{...meta,dimensions},status:"metadata-only",note:"Image accepted. The Rainbow gateway extracts visible text with OCR; the text-only model does not understand visual image details."};
   }
