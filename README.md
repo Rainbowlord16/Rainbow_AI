@@ -59,7 +59,7 @@ The adapter listens on port `8000` by default. Configure the frontend gateway UR
 
 - Conversation and tool data may be stored in browser `localStorage`; it is local to that browser profile and is not automatically synced between devices.
 - The file intake layer extracts text from supported text, PDF, DOCX, and spreadsheet formats when the optional parsers are available.
-- Image, audio, and video attachments are currently metadata-only in the text-only gateway flow; they are not equivalent to image understanding, transcription, or video analysis.
+- Image attachments are sent to the Rainbow gateway for OCR text extraction only. The text-only model does not understand visual image details. Audio and video uploads are not supported yet; transcription and video analysis are not connected.
 - FlowForge currently saves and hands off workflow plans; it does not execute arbitrary external actions.
 - Code Arena runs the local preview in a sandboxed iframe.
 - Rainbow Simulator is an educational queue/capacity model, not a production load-testing service.
