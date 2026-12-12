@@ -4856,6 +4856,12 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
                 <option value="dark">Deep Charcoal</option>
                 <option value="midnight">Midnight OLED</option>
                 <option value="light">Daylight Crisp</option>
+                <option value="aurora">Aurora Bloom</option>
+                <option value="nebula">Nebula Dream</option>
+                <option value="sakura">Sakura Glow</option>
+                <option value="forest">Forest Canopy</option>
+                <option value="ember">Emberlight</option>
+                <option value="arctic">Arctic Glass</option>
               </select>
             </div>
             <div class="form-group">
@@ -6208,15 +6214,15 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             // Prefer the dedicated theme preference, while migrating older saved state.
             let persistedTheme = null;
             try { persistedTheme = localStorage.getItem(THEME_STORAGE_KEY); } catch {}
-            if (!["dark", "midnight", "light"].includes(persistedTheme)) {
+            if (!["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(persistedTheme)) {
               try {
                 const legacyTheme = localStorage.getItem("rainbow_theme");
-                if (["dark", "midnight", "light"].includes(legacyTheme)) persistedTheme = legacyTheme;
+                if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(legacyTheme)) persistedTheme = legacyTheme;
               } catch {}
             }
-            if (["dark", "midnight", "light"].includes(persistedTheme)) {
+            if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(persistedTheme)) {
               state.theme = persistedTheme;
-            } else if (["dark", "midnight", "light"].includes(saved.theme)) {
+            } else if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(saved.theme)) {
               state.theme = saved.theme;
             }
             state.studyMode = Boolean(saved.studyMode);
@@ -7133,7 +7139,7 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
 
         const THEME_STORAGE_KEY = "rainbow_ai_theme_preference";
         function setTheme(theme) {
-          if (!["dark", "midnight", "light"].includes(theme)) return;
+          if (!["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(theme)) return;
           state.theme = theme;
           document.documentElement.dataset.theme = theme;
           const themeSelect = $("#themeSelect");

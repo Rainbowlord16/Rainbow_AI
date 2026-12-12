@@ -504,3 +504,94 @@ html[data-theme="midnight"] #appShell #welcomeScreen > canvas.rainbow-nano-parti
 @media (prefers-reduced-motion: reduce), [data-reduced-motion="true"] {
   #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .48; }
 }
+
+
+/* Rainbow AI atmospheric theme collection.
+   Each theme changes the workspace environment, not just its accent colour. */
+[data-theme="aurora"] {
+  --bg-app:#071b20; --bg-sidebar:#0a252b; --bg-surface-1:#10323a;
+  --bg-surface-2:#16414a; --bg-surface-3:#20545a;
+  --bg-glass:rgba(9,38,43,.86); --bg-modal-backdrop:rgba(2,15,20,.78);
+  --bg-code:#071b20; --bg-code-header:#10323a; --bg-user-bubble:#17444a;
+  --text-primary:#e8fff8; --text-secondary:#b4ded4; --text-muted:#80b5aa;
+  --border-subtle:rgba(105,240,190,.10); --border-default:rgba(105,240,190,.18);
+  --border-strong:rgba(105,240,190,.28); --border-accent:rgba(76,230,185,.5);
+  --accent-primary:#5ce1b5; --accent-primary-hover:#8af2d0; --accent-secondary:#72c9ff;
+  --accent-soft:rgba(92,225,181,.16); --accent-glow:rgba(92,225,181,.36);
+}
+[data-theme="nebula"] {
+  --bg-app:#100b25; --bg-sidebar:#171033; --bg-surface-1:#211743;
+  --bg-surface-2:#2a1d50; --bg-surface-3:#38265f;
+  --bg-glass:rgba(27,18,54,.88); --bg-modal-backdrop:rgba(8,5,20,.8);
+  --bg-code:#100b25; --bg-code-header:#211743; --bg-user-bubble:#33245b;
+  --text-primary:#f5edff; --text-secondary:#d0c1ee; --text-muted:#a395c8;
+  --border-subtle:rgba(190,145,255,.11); --border-default:rgba(190,145,255,.19);
+  --border-strong:rgba(190,145,255,.3); --border-accent:rgba(190,125,255,.5);
+  --accent-primary:#bb8cff; --accent-primary-hover:#d0adff; --accent-secondary:#ff8bd7;
+  --accent-soft:rgba(187,140,255,.17); --accent-glow:rgba(187,140,255,.4);
+}
+[data-theme="sakura"] {
+  --bg-app:#24111d; --bg-sidebar:#301725; --bg-surface-1:#3c1d2e;
+  --bg-surface-2:#492438; --bg-surface-3:#5a2c43;
+  --bg-glass:rgba(57,25,43,.88); --bg-modal-backdrop:rgba(19,7,14,.78);
+  --bg-code:#24111d; --bg-code-header:#3c1d2e; --bg-user-bubble:#59283f;
+  --text-primary:#fff0f5; --text-secondary:#f0c9d8; --text-muted:#c99bad;
+  --border-subtle:rgba(255,170,205,.10); --border-default:rgba(255,170,205,.18);
+  --border-strong:rgba(255,170,205,.28); --border-accent:rgba(255,130,180,.5);
+  --accent-primary:#ff8fbd; --accent-primary-hover:#ffb1d0; --accent-secondary:#ffc477;
+  --accent-soft:rgba(255,143,189,.16); --accent-glow:rgba(255,143,189,.38);
+}
+[data-theme="forest"] {
+  --bg-app:#101d17; --bg-sidebar:#16271e; --bg-surface-1:#1d3327;
+  --bg-surface-2:#263f31; --bg-surface-3:#31503c;
+  --bg-glass:rgba(25,48,35,.88); --bg-modal-backdrop:rgba(6,16,10,.8);
+  --bg-code:#101d17; --bg-code-header:#1d3327; --bg-user-bubble:#2c4936;
+  --text-primary:#effff1; --text-secondary:#c3dfc7; --text-muted:#91b39a;
+  --border-subtle:rgba(147,220,157,.10); --border-default:rgba(147,220,157,.18);
+  --border-strong:rgba(147,220,157,.28); --border-accent:rgba(120,220,140,.48);
+  --accent-primary:#8bd69b; --accent-primary-hover:#b0e9b9; --accent-secondary:#d0df8b;
+  --accent-soft:rgba(139,214,155,.16); --accent-glow:rgba(139,214,155,.34);
+}
+[data-theme="ember"] {
+  --bg-app:#24130d; --bg-sidebar:#30190f; --bg-surface-1:#402014;
+  --bg-surface-2:#512a18; --bg-surface-3:#63351e;
+  --bg-glass:rgba(62,30,16,.88); --bg-modal-backdrop:rgba(18,8,3,.8);
+  --bg-code:#24130d; --bg-code-header:#402014; --bg-user-bubble:#5b2d18;
+  --text-primary:#fff3e8; --text-secondary:#f1d0b5; --text-muted:#c49b7d;
+  --border-subtle:rgba(255,176,110,.10); --border-default:rgba(255,176,110,.18);
+  --border-strong:rgba(255,176,110,.28); --border-accent:rgba(255,151,83,.5);
+  --accent-primary:#ff9b5e; --accent-primary-hover:#ffb784; --accent-secondary:#ffd06f;
+  --accent-soft:rgba(255,155,94,.16); --accent-glow:rgba(255,155,94,.36);
+}
+[data-theme="arctic"] {
+  --bg-app:#eaf4f8; --bg-sidebar:#dcecf2; --bg-surface-1:#f8fdff;
+  --bg-surface-2:#e8f4f8; --bg-surface-3:#d5e9f0;
+  --bg-glass:rgba(248,253,255,.88); --bg-modal-backdrop:rgba(16,43,58,.38);
+  --bg-code:#122431; --bg-code-header:#1b3443; --bg-user-bubble:#d5eaf5;
+  --text-primary:#102a38; --text-secondary:#315568; --text-muted:#648394;
+  --border-subtle:rgba(31,92,117,.09); --border-default:rgba(31,92,117,.16);
+  --border-strong:rgba(31,92,117,.26); --border-accent:rgba(25,151,190,.45);
+  --accent-primary:#168db4; --accent-primary-hover:#08769b; --accent-secondary:#5a9ee8;
+  --accent-soft:rgba(22,141,180,.14); --accent-glow:rgba(22,141,180,.28);
+  --text-inverse:#ffffff;
+}
+
+/* Atmosphere behind the nano-particle field adapts to each environment. */
+[data-theme="aurora"] #appShell #welcomeScreen::before {
+  background:radial-gradient(ellipse at 18% 28%,rgba(54,230,175,.18),transparent 42%),radial-gradient(ellipse at 78% 22%,rgba(60,190,255,.17),transparent 42%),radial-gradient(ellipse at 54% 82%,rgba(130,255,190,.12),transparent 44%);
+}
+[data-theme="nebula"] #appShell #welcomeScreen::before {
+  background:radial-gradient(ellipse at 18% 28%,rgba(165,92,255,.2),transparent 42%),radial-gradient(ellipse at 78% 22%,rgba(255,95,205,.16),transparent 42%),radial-gradient(ellipse at 54% 82%,rgba(90,115,255,.15),transparent 44%);
+}
+[data-theme="sakura"] #appShell #welcomeScreen::before {
+  background:radial-gradient(ellipse at 18% 28%,rgba(255,115,175,.2),transparent 42%),radial-gradient(ellipse at 78% 22%,rgba(255,190,125,.16),transparent 42%),radial-gradient(ellipse at 54% 82%,rgba(220,110,210,.14),transparent 44%);
+}
+[data-theme="forest"] #appShell #welcomeScreen::before {
+  background:radial-gradient(ellipse at 18% 28%,rgba(100,220,125,.18),transparent 42%),radial-gradient(ellipse at 78% 22%,rgba(180,220,105,.14),transparent 42%),radial-gradient(ellipse at 54% 82%,rgba(70,180,145,.14),transparent 44%);
+}
+[data-theme="ember"] #appShell #welcomeScreen::before {
+  background:radial-gradient(ellipse at 18% 28%,rgba(255,130,65,.2),transparent 42%),radial-gradient(ellipse at 78% 22%,rgba(255,195,85,.16),transparent 42%),radial-gradient(ellipse at 54% 82%,rgba(245,85,100,.14),transparent 44%);
+}
+[data-theme="arctic"] #appShell #welcomeScreen::before {
+  background:radial-gradient(ellipse at 18% 28%,rgba(90,190,240,.18),transparent 42%),radial-gradient(ellipse at 78% 22%,rgba(115,155,255,.14),transparent 42%),radial-gradient(ellipse at 54% 82%,rgba(110,225,225,.14),transparent 44%);
+}
