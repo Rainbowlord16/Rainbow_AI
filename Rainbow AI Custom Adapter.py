@@ -85,6 +85,43 @@ def format_prompt_for_model(user_message: str, history: list = None) -> str:
     )
     return prompt
 
+def answer_identity_question(user_input: str):
+    """Return verified identity facts for direct identity/provenance questions."""
+    tail = user_input[-1800:].lower()
+
+    asks_creator = bool(re.search(
+        r"\\b(who (?:created|made|built|developed) you|who is your creator|who created rainbow(?: ai)?)\\b",
+        tail
+    ))
+    asks_identity = bool(re.search(
+        r"\\b(who are you|what is your name|what's your name|what is your name)\\b",
+        tail
+    ))
+    asks_model = bool(re.search(
+        r"\\b(who (?:developed|created|made) (?:your )?(?:underlying )?model|"
+        r"who is the developer of (?:your )?(?:underlying )?model|"
+        r"what model (?:are you|powers you))\\b",
+        tail
+    ))
+
+    if not (asks_creator or asks_identity or asks_model):
+        return None
+
+    answers = []
+    if asks_creator:
+        answers.append("Rainbow AI was created by Herish, known as RainbowLord.")
+    if asks_identity:
+        answers.append("I am Rainbow, the AI companion in the Rainbow AI app.")
+    if asks_model:
+        answers.append(
+            "I am powered by Rainbow AI 12B Unified. The original safetensors model "
+            "is published by RainbowLord, and this deployment uses a GGUF conversion "
+            "from mradermacher. The exact base-model developer has not been independently "
+            "verified, so I should not attribute it to Google DeepMind or another provider."
+        )
+    return "\\n\\n".join(answers)
+
+
 def sanitize_model_output(raw_text: str) -> str:
     """Remove leaked model control markers from the visible answer."""
     if not raw_text:
@@ -134,6 +171,11 @@ def predict(payload: InferencePayload):
             raise HTTPException(status_code=400, detail="The prompt cannot be empty.")
         if len(user_input) > 30000:
             raise HTTPException(status_code=413, detail="The prompt is too long (maximum 30000 characters).")
+
+        # Answer verified identity facts directly so model priors cannot override them.
+        identity_answer = answer_identity_question(user_input)
+        if identity_answer:
+            return {"data": [identity_answer]}
 
         # Keep the second array value accepted for frontend compatibility.
         # This adapter currently uses the one model loaded by llama.cpp.
