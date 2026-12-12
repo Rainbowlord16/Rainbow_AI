@@ -312,3 +312,78 @@ body > nav.rw-mobile-tabbar > button {
     transition-duration: .01ms !important;
   }
 }
+
+/* Welcome screen: remove the oversized enclosing panel and keep the copy fully readable. */
+html body #appShell #welcomeScreen {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: clamp(18px, 3vh, 34px) clamp(12px, 2vw, 22px) !important;
+  gap: clamp(14px, 2.2vh, 24px) !important;
+  overflow: visible !important;
+}
+html body #appShell #welcomeScreen .welcome-hero {
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  gap: clamp(10px, 1.8vh, 18px) !important;
+}
+html body #appShell #welcomeScreen .welcome-details {
+  width: 100% !important;
+  max-width: 760px !important;
+  margin-inline: auto !important;
+  padding: 8px 0 14px !important;
+  gap: 14px !important;
+}
+html body #appShell #welcomeScreen .welcome-subtext {
+  display: block !important;
+  width: min(100%, 560px) !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  padding-inline: 8px !important;
+  text-align: center !important;
+  line-height: 1.65 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty;
+}
+html body #appShell #welcomeScreen .welcome-capabilities {
+  width: 100% !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+}
+html body #appShell #welcomeScreen .starter-prompts-section {
+  width: 100% !important;
+  max-width: 760px !important;
+  margin-inline: auto !important;
+}
+@media (max-width: 1024px) {
+  html body #appShell #welcomeScreen {
+    padding: 18px 10px 24px !important;
+    gap: 12px !important;
+  }
+  html body #appShell #welcomeScreen .welcome-hero {
+    min-height: 0 !important;
+    gap: 10px !important;
+  }
+  html body #appShell #welcomeScreen .welcome-details {
+    padding: 6px 0 10px !important;
+    gap: 12px !important;
+  }
+  html body #appShell #welcomeScreen .welcome-subtext {
+    max-width: 42ch !important;
+    font-size: .9rem !important;
+    line-height: 1.55 !important;
+  }
+}
+@media (max-width: 600px) {
+  html body #appShell #welcomeScreen {
+    padding: 14px 8px 22px !important;
+    gap: 10px !important;
+  }
+  html body #appShell #welcomeScreen .welcome-subtext {
+    max-width: 34ch !important;
+    font-size: .875rem !important;
+  }
+}
