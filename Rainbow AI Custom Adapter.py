@@ -64,7 +64,7 @@ def format_prompt_for_model(user_message: str, history: list = None) -> str:
         "but do not repeat it in every reply. Do not claim capabilities you do not "
         "actually have."
     )
-    prompt = "<bos><|turn>system\\n" + system_prompt + "<turn|>\\n"
+    prompt = "<bos><|turn>system\n" + system_prompt + "<turn|>\n"
 
     if history:
         for turn in history:
@@ -75,13 +75,13 @@ def format_prompt_for_model(user_message: str, history: list = None) -> str:
             if not content:
                 continue
             if role == "user":
-                prompt += f"<|turn>user\\n{content}<turn|>\\n"
+                prompt += f"<|turn>user\n{content}<turn|>\n"
             elif role in ("assistant", "model"):
-                prompt += f"<|turn>model\\n<|channel>final\\n{content}<turn|>\\n"
+                prompt += f"<|turn>model\n<|channel>final\n{content}<turn|>\n"
 
     prompt += (
-        f"<|turn>user\\n{user_message.strip()}<turn|>\\n"
-        "<|turn>model\\n<|channel>thought\\n<channel|>"
+        f"<|turn>user\n{user_message.strip()}<turn|>\n"
+        "<|turn>model\n<|channel>thought\n<channel|>"
     )
     return prompt
 
