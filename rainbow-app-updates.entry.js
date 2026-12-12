@@ -4,7 +4,9 @@ const API = "https://api.github.com/repos/Rainbowlord16/Rainbow_AI";
 const BUNDLE_ASSET = "rainbow-ai-web-bundle.zip";
 const APK_ASSET = "rainbow-ai-android.apk";
 const FALLBACK_NATIVE_VERSION = "1.0.1";
+const platform = window.Capacitor?.getPlatform?.() || "web";
 const isNative = Boolean(window.Capacitor?.isNativePlatform?.());
+const isAndroid = isNative && platform === "android";
 
 const button = () => document.getElementById("checkAppUpdateBtn");
 const statusNode = () => document.getElementById("appUpdateStatus");
@@ -38,7 +40,7 @@ async function getLatestWebRelease() {
 
 async function showLatestApk(nativeVersion) {
   const link = apkLink();
-  if (!link || !isNative) return false;
+  if (!link || !isAndroid) return false;
 
   const release = await githubJson(`${API}/releases/tags/android-v${nativeVersion}`);
   const asset = release.assets?.find(item => item.name === APK_ASSET);
@@ -86,7 +88,12 @@ async function updateNativeApp() {
   }
 
   if (installedNativeVersion !== latest.nativeVersion) {
-    setStatus("APK update ready", `Installed native version ${installedNativeVersion}; version ${latest.nativeVersion} is available. Download and install the APK below.`);
+    if (isAndroid) {
+      setStatus("APK update ready", `Installed native version ${installedNativeVersion}; version ${latest.nativeVersion} is available. Download and install the APK below.`);
+    } else {
+      setStatus("Native update required", "This iOS app needs a new signed native build. Install it through the approved Xcode, TestFlight, or App Store distribution channel.");
+      return;
+    }
   } else {
     setStatus("Checking web files…", "Checking the newest Rainbow AI web bundle.");
     const active = current?.bundle;
@@ -181,10 +188,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!control) return;
   control.addEventListener("click", handleUpdateClick);
   setStatus(isNative ? "App updates" : "Website updates",
-    isNative ? "Check for web updates, hard-refresh, or download a fresh APK." : "Clear the cached website files and hard-refresh Rainbow AI.");
+    isAndroid ? "Check for web updates, hard-refresh, or download a fresh Android APK." : isNative ? "Check for web updates. Native iOS updates require a signed iOS build." : "Clear the cached website files and hard-refresh Rainbow AI.");
 
-  if (isNative) {
-    // Keep the APK escape hatch visible even when the native shell is current.
+  if (isAndroid) {
+    // Keep the APK escape hatch visible even when the Android shell is current.
     getLatestWebRelease()
       .then(latest => showLatestApk(latest.nativeVersion))
       .catch(error => console.warn("Rainbow AI APK availability check failed:", error));
