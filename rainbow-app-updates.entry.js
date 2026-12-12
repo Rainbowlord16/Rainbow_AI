@@ -7,6 +7,7 @@ const FALLBACK_NATIVE_VERSION = "1.0.1";
 const platform = window.Capacitor?.getPlatform?.() || "web";
 const isNative = Boolean(window.Capacitor?.isNativePlatform?.());
 const isAndroid = isNative && platform === "android";
+// APK installation is Android-only; iOS native updates require signed iOS distribution.
 
 const button = () => document.getElementById("checkAppUpdateBtn");
 const statusNode = () => document.getElementById("appUpdateStatus");
