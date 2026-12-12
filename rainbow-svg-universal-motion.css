@@ -323,3 +323,66 @@ svg[data-rw-motion="format"]:is(:hover,[data-rw-active="1"]) [data-rw-part],
 #appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="heading"] [data-rw-part] {animation:rw-heading-step 500ms ease both!important}
 #appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg[data-rw-motion="palette"] {animation:rw-palette-turn 620ms ease both!important}
 #appShell :is(.sidebar-nav-btn,.sidebar-explore-btn):is(:hover,:focus-visible,:active) svg:is([data-rw-motion="workspace"],[data-rw-motion="project"],[data-rw-motion="prompt"],[data-rw-motion="agent"],[data-rw-motion="canvas"],[data-rw-motion="workflow"],[data-rw-motion="database"],[data-rw-motion="terminal"]) [data-rw-part] {animation:rw-workspace-tool 560ms cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(var(--rw-key-index,0)*32ms)!important}
+
+
+/* UNIVERSAL SEMANTIC COVERAGE v3
+   Apply each icon's own gesture in every app surface, not only sidebar rows.
+   This includes workspace tiles, toolbars, composer controls, dialogs and menus. */
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="attach"] [data-rw-part],
+svg[data-rw-motion="attach"][data-rw-active="1"] [data-rw-part] { animation:rw-attach-snap 500ms ease both; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="fork"] [data-rw-part],
+svg[data-rw-motion="fork"][data-rw-active="1"] [data-rw-part] { animation:rw-branch-grow 560ms ease both; transform-origin:left center; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="text"] [data-rw-part],
+svg[data-rw-motion="text"][data-rw-active="1"] [data-rw-part] { animation:rw-type-write 620ms steps(3,end) both; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="edit"] [data-rw-part],
+svg[data-rw-motion="edit"][data-rw-active="1"] [data-rw-part] { animation:rw-pencil-write 520ms ease both; transform-origin:20% 80%; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="lock"] [data-rw-part],
+svg[data-rw-motion="lock"][data-rw-active="1"] [data-rw-part] { animation:rw-lock-click 480ms ease both; transform-origin:center; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="unlock"] [data-rw-part],
+svg[data-rw-motion="unlock"][data-rw-active="1"] [data-rw-part] { animation:rw-unlock-click 500ms ease both; transform-origin:center; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="calendar"] [data-rw-part],
+svg[data-rw-motion="calendar"][data-rw-active="1"] [data-rw-part] { animation:rw-calendar-flip 560ms ease both; transform-origin:center; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="clock"] [data-rw-part],
+svg[data-rw-motion="clock"][data-rw-active="1"] [data-rw-part] { animation:rw-clock-tick 620ms ease both; transform-origin:center; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="code"] [data-rw-part],
+svg[data-rw-motion="code"][data-rw-active="1"] [data-rw-part] { animation:rw-code-type 540ms steps(2,end) both; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="chart"] [data-rw-part],
+svg[data-rw-motion="chart"][data-rw-active="1"] [data-rw-part] { animation:rw-chart-rise 580ms cubic-bezier(.2,.8,.2,1) both; transform-origin:bottom center; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="pin"] [data-rw-part],
+svg[data-rw-motion="pin"][data-rw-active="1"] [data-rw-part] { animation:rw-pin-drop 520ms cubic-bezier(.18,.86,.28,1.18) both; transform-origin:center top; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="image"] [data-rw-part],
+svg[data-rw-motion="image"][data-rw-active="1"] [data-rw-part] { animation:rw-image-develop 640ms ease both; }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="globe"] [data-rw-part],
+svg[data-rw-motion="globe"][data-rw-active="1"] [data-rw-part] { animation:rw-globe-spin 720ms ease both; transform-origin:center; }
+
+/* Remaining everyday controls also receive a distinct, recognizable action. */
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="home"],
+svg[data-rw-motion="home"][data-rw-active="1"] { animation:rw-home-arrive 480ms cubic-bezier(.2,.8,.2,1) both; transform-origin:bottom center; }
+@keyframes rw-home-arrive { 0%{transform:translateY(2px) scale(.94)} 65%{transform:translateY(-1px) scale(1.04)} 100%{transform:none} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="menu"] [data-rw-part],
+svg[data-rw-motion="menu"][data-rw-active="1"] [data-rw-part] { animation:rw-menu-unfold 460ms ease both; }
+@keyframes rw-menu-unfold { 0%{transform:scaleX(.35);opacity:.4} 100%{transform:scaleX(1);opacity:1} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="filter"] [data-rw-part],
+svg[data-rw-motion="filter"][data-rw-active="1"] [data-rw-part] { animation:rw-filter-drop 520ms ease both; transform-origin:top center; }
+@keyframes rw-filter-drop { 0%{transform:translateY(-2px) scaleY(.7);opacity:.4} 100%{transform:none;opacity:1} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="eye"] [data-rw-part],
+svg[data-rw-motion="eye"][data-rw-active="1"] [data-rw-part] { animation:rw-eye-blink 520ms ease both; transform-origin:center; }
+@keyframes rw-eye-blink { 0%,100%{transform:scaleY(1)} 38%{transform:scaleY(.12)} 68%{transform:scaleY(1.06)} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="link"] [data-rw-part],
+svg[data-rw-motion="link"][data-rw-active="1"] [data-rw-part] { animation:rw-link-connect 520ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rw-link-connect { 0%{transform:translateX(-2px) rotate(-8deg)} 55%{transform:translateX(1px) rotate(4deg)} 100%{transform:none} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="stop"],
+svg[data-rw-motion="stop"][data-rw-active="1"] { animation:rw-stop-press 360ms ease both; transform-origin:center; }
+@keyframes rw-stop-press { 0%,100%{transform:scale(1)} 48%{transform:scale(.78)} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="pause"] [data-rw-part],
+svg[data-rw-motion="pause"][data-rw-active="1"] [data-rw-part] { animation:rw-pause-set 420ms ease both; }
+@keyframes rw-pause-set { 0%{transform:scaleY(.55);opacity:.55} 100%{transform:scaleY(1);opacity:1} }
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion="alert"] [data-rw-part],
+svg[data-rw-motion="alert"][data-rw-active="1"] [data-rw-part] { animation:rw-alert-pulse 500ms ease both; transform-origin:center; }
+@keyframes rw-alert-pulse { 0%,100%{transform:scale(1)} 35%{transform:scale(1.12)} 65%{transform:scale(.96)} }
+
+/* Keep the full interaction meaningful on touch: the decorator activates the
+   same choreography on pointerdown/hover, while keyboard focus stays supported. */
+@media (prefers-reduced-motion:reduce),[data-reduced-motion="true"] {
+  svg[data-rw-motion-ready="1"] [data-rw-part] { animation:none!important; }
+}
