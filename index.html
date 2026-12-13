@@ -5924,7 +5924,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
         "use strict";
 
         const $ = (selector, root = document) => root.querySelector(selector);
-        const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+        const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
         // Emergency-safe profile entry point. Capture the click before optional
         // workspace modules can interfere with the regular button handler.
         document.addEventListener("click", event => {
