@@ -3331,7 +3331,7 @@ svg[data-rw-motion="generic"]:hover [data-rw-part="stroke"],button:hover svg[dat
       }
 
 
-</style>
+.rainbow-character-svg{display:block;width:100%;height:100%;overflow:visible}.rainbow-avatar-choice>span{display:grid;place-items:center;width:58px;height:58px}.rainbow-avatar-choice>span .rainbow-character-svg{width:58px;height:58px}.rainbow-avatar-preview{display:grid;place-items:center}.rainbow-avatar-preview .rainbow-character-svg{width:88px;height:88px}.profile-avatar .rainbow-character-svg{width:100%;height:100%;display:block}.rainbow-avatar-choice[aria-pressed="true"]{outline:2px solid var(--accent,#7b6cff);outline-offset:2px}</style>
   <style id="rw-workspace-window-styles">
 /* Rainbow Workspace Windows — independent, same-origin workspace instances */
 #rwWorkspaceLauncher{position:static;z-index:auto;width:100%;display:flex;align-items:center;justify-content:flex-start;gap:9px;margin-top:5px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--accent-primary,#3b82f6) 38%,transparent);border-radius:var(--radius-md,12px);background:color-mix(in srgb,var(--accent-primary,#3b82f6) 10%,var(--panel,#11131a));color:var(--text-primary,#f8fafc);box-shadow:none;backdrop-filter:none;font:600 13px/1.2 inherit;cursor:pointer}
@@ -5884,24 +5884,24 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
         <div class="modal-header"><h2 id="profileModalTitle">Your profile</h2><button type="button" class="icon-btn" data-close-modal="profileModal" aria-label="Close profile settings">×</button></div>
         <div class="modal-body"><label class="form-label" for="profileImageUrlInput">Profile image URL</label><input id="profileImageUrlInput" class="form-input" type="url" placeholder="https://example.com/avatar.png" autocomplete="url"/><div class="profile-image-row"><img id="profileImagePreview" class="profile-image-preview hidden" alt="Profile image preview"/><button type="button" class="btn btn-secondary" id="chooseProfileImageBtn">Upload image</button><button type="button" class="btn btn-secondary" id="clearProfileImageBtn">Remove image</button><input id="profileImageFileInput" type="file" accept="image/*" hidden/></div><p class="form-help">Use a public image URL or upload an image from your device. Saved only in this browser.</p>
         <section class="rainbow-avatar-studio" aria-labelledby="avatarStudioTitle">
-          <div class="rainbow-avatar-studio-heading"><div><h3 id="avatarStudioTitle">Avatar &amp; pet collection</h3><p>Choose the little character that appears beside your messages.</p></div><div id="avatarStudioPreview" class="rainbow-avatar-preview" aria-label="Selected avatar preview">🌈</div></div>
+          <div class="rainbow-avatar-studio-heading"><div><h3 id="avatarStudioTitle">Avatar &amp; pet collection</h3><p>Choose the little character that appears beside your messages.</p></div><div id="avatarStudioPreview" class="rainbow-avatar-preview" aria-label="Selected avatar preview"></div></div>
           <div id="rainbowAvatarChoices" class="rainbow-avatar-grid" role="group" aria-label="Choose your avatar">
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rainbow-spark" aria-pressed="false"><span>🌈</span><small>Rainbow Spark</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="pond-duckling" aria-pressed="false"><span>🐤</span><small>Pond Duckling</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="blue-mallard" aria-pressed="false"><span>🦆</span><small>Blue Mallard</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rubber-ducky" aria-pressed="false"><span>🦆</span><small>Rubber Ducky</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="holo-duck" aria-pressed="false"><span>🤖</span><small>Holo Duck</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="mecha-goose" aria-pressed="false"><span>🦾</span><small>Mecha Goose</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="glitch-phoenix" aria-pressed="false"><span>🐦‍🔥</span><small>Glitch Phoenix</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="astral-swan" aria-pressed="false"><span>🦢</span><small>Astral Swan</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="void-seraph" aria-pressed="false"><span>🪽</span><small>Void Seraph</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="chronos-dragon" aria-pressed="false"><span>🐉</span><small>Chronos Dragon</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="fox" aria-pressed="false"><span>🦊</span><small>Fox</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="cat" aria-pressed="false"><span>🐱</span><small>Cat</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="robot" aria-pressed="false"><span>🤖</span><small>Robot</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="butterfly" aria-pressed="false"><span>🦋</span><small>Butterfly</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="teddy" aria-pressed="false"><span>🧸</span><small>Teddy</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="wizard" aria-pressed="false"><span>🧙</span><small>Wizard</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rainbow-spark" aria-pressed="false"><span><small>Rainbow Spark</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="pond-duckling" aria-pressed="false"><span><small>Pond Duckling</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="blue-mallard" aria-pressed="false"><span><small>Blue Mallard</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rubber-ducky" aria-pressed="false"><span><small>Rubber Ducky</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="holo-duck" aria-pressed="false"><span><small>Holo Duck</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="mecha-goose" aria-pressed="false"><span><small>Mecha Goose</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="glitch-phoenix" aria-pressed="false"><span><small>Glitch Phoenix</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="astral-swan" aria-pressed="false"><span><small>Astral Swan</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="void-seraph" aria-pressed="false"><span><small>Void Seraph</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="chronos-dragon" aria-pressed="false"><span><small>Chronos Dragon</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="fox" aria-pressed="false"><span><small>Fox</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="cat" aria-pressed="false"><span><small>Cat</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="robot" aria-pressed="false"><span><small>Robot</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="butterfly" aria-pressed="false"><span><small>Butterfly</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="teddy" aria-pressed="false"><span><small>Teddy</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="wizard" aria-pressed="false"><span><small>Wizard</small></button>
           </div>
           <p class="form-help">Duck Quack Friends are cosmetic companions. Your uploaded photo can still be used instead.</p>
         </section>
@@ -8239,13 +8239,21 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
 
 
         const PROFILE_KEY = "rainbow_ai_profile";
-        const RAINBOW_AVATAR_CHARACTERS = {"rainbow-spark":"🌈","pond-duckling":"🐤","blue-mallard":"🦆","rubber-ducky":"🦆","holo-duck":"🤖","mecha-goose":"🦾","glitch-phoenix":"🐦‍🔥","astral-swan":"🦢","void-seraph":"🪽","chronos-dragon":"🐉",fox:"🦊",cat:"🐱",robot:"🤖",butterfly:"🦋",teddy:"🧸",wizard:"🧙"};
+        const RAINBOW_AVATAR_CHARACTERS={"rainbow-spark":"Rainbow Spark","pond-duckling":"Pond Duckling","blue-mallard":"Blue Mallard","rubber-ducky":"Rubber Ducky","holo-duck":"Holo Duck","mecha-goose":"Mecha Goose","glitch-phoenix":"Glitch Phoenix","astral-swan":"Astral Swan","void-seraph":"Void Seraph","chronos-dragon":"Chronos Dragon",fox:"Fox",cat:"Cat",robot:"Robot",butterfly:"Butterfly",teddy:"Teddy",wizard:"Wizard"};
+function avatarSvg(id){
+const palettes={"rainbow-spark":["#ff7ab6","#786cff"],"pond-duckling":["#ffe08a","#f5a94e"],"blue-mallard":["#52c8c2","#2874a6"],"rubber-ducky":["#ffe36e","#ffb43d"],"holo-duck":["#79e7e9","#657dff"],"mecha-goose":["#b8c7d9","#65758b"],"glitch-phoenix":["#ff956b","#d94d83"],"astral-swan":["#c7c5ff","#7c8de8"],"void-seraph":["#9d8aff","#34305f"],"chronos-dragon":["#71d8b5","#347b91"],fox:["#ffad65","#d86b48"],cat:["#c3b6ff","#7770a9"],robot:["#9ed7ff","#597da8"],butterfly:["#ff9ed0","#9a79e8"],teddy:["#c99b78","#8b624e"],wizard:["#9f8aff","#4d477f"]};
+const p=palettes[id]||palettes["rainbow-spark"],shapes={"pond-duckling":'<path d="M29 39 25 20 42 32M70 39 76 20 59 32"/><path d="M42 59q8-7 16 0l-8 8Z" fill="#f4a53c"/>',"blue-mallard":'<path d="M29 38q-9-19 9-19l8 17M70 38q9-19-9-19l-8 17"/><path d="M42 59q8-7 16 0l-8 8Z" fill="#f5d77a"/>',"rubber-ducky":'<path d="M31 35q-8-15 7-18M42 59q8-7 16 0l-8 8Z" fill="#f5a33b"/>',"holo-duck":'<path d="M50 22V10" stroke="#d8fbff" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="#d8fbff"/><path d="M42 59q8-7 16 0l-8 8Z" fill="#d8fbff"/>',"mecha-goose":'<path d="M25 44 20 28l18 6M75 44l5-16-18 6" fill="none" stroke="#72e4d4" stroke-width="5"/>',"glitch-phoenix":'<path d="M50 9q20 20 9 32 18-8 19-25 16 27-7 41" fill="none" stroke="#ffd36d" stroke-width="5"/>',"astral-swan":'<path d="m50 5 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#fff0fc"/>',"void-seraph":'<path d="M22 52Q2 24 22 20q17 3 18 27M78 52q20-28 0-32-17 3-18 27" fill="none" stroke="#d6caff" stroke-width="5"/><ellipse cx="50" cy="10" rx="17" ry="5" fill="none" stroke="#d6caff" stroke-width="3"/>',"chronos-dragon":'<path d="M28 39 18 17l23 15M72 39l10-22-23 15" fill="none" stroke="#f2d58b" stroke-width="5"/>',"fox":'<path d="M27 43 19 13l25 19M73 43l8-30-25 19" fill="none" stroke="#fff0d7" stroke-width="5"/>',"cat":'<path d="M27 42 22 17l22 14M73 42l5-25-22 14" fill="none" stroke="#fff2fb" stroke-width="5"/>',"robot":'<path d="M50 20V8" stroke="#e5f5ff" stroke-width="3"/><circle cx="50" cy="7" r="5" fill="#e5f5ff"/><rect x="32" y="45" width="14" height="11" rx="4" fill="#18324a"/><rect x="54" y="45" width="14" height="11" rx="4" fill="#18324a"/>',"butterfly":'<path d="M43 48Q12 5 12 39q0 20 31 19M57 48Q88 5 88 39q0 20-31 19" fill="none" stroke="#ffe8a7" stroke-width="5"/>',"teddy":'<circle cx="29" cy="32" r="13" fill="#c99b78" stroke="#8b624e" stroke-width="3"/><circle cx="71" cy="32" r="13" fill="#c99b78" stroke="#8b624e" stroke-width="3"/>',"wizard":'<path d="M27 35 50 2l24 33Z" fill="#4d477f" stroke="#f7d889" stroke-width="2"/><path d="M23 36h54" stroke="#f7d889" stroke-width="5" stroke-linecap="round"/>'};
+const special=shapes[id]||'<path d="M29 36q-8-17 8-19M71 36q8-17-8-19"/>';
+const beak=["pond-duckling","blue-mallard","rubber-ducky"].includes(id)?'<path d="M42 60q8-7 16 0l-8 8Z" fill="#f2a342"/>':"";
+const eyes=id==="robot"||id==="holo-duck"||id==="mecha-goose"?'<rect x="34" y="47" width="12" height="9" rx="4" fill="#18324a"/><rect x="54" y="47" width="12" height="9" rx="4" fill="#18324a"/><circle cx="40" cy="51" r="2" fill="#fff"/><circle cx="60" cy="51" r="2" fill="#fff"/>':'<ellipse cx="39" cy="49" rx="3" ry="4" fill="#26344b"/><ellipse cx="61" cy="49" rx="3" ry="4" fill="#26344b"/><circle cx="40" cy="48" r="1" fill="#fff"/><circle cx="62" cy="48" r="1" fill="#fff"/>';
+return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria-label="'+(RAINBOW_AVATAR_CHARACTERS[id]||"Rainbow Spark")+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient><radialGradient id="b'+id+'"><stop stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="88" rx="29" ry="6" fill="#1b2740" opacity=".12"/><path d="M22 55Q20 28 50 27Q80 28 78 55Q77 81 50 82Q23 81 22 55Z" fill="url(#a'+id+')" stroke="'+p[1]+'" stroke-width="2.5"/>'+special+'<ellipse cx="39" cy="39" rx="15" ry="8" fill="url(#b'+id+')"/>'+eyes+beak+'<path d="M44 69q6 5 12 0" fill="none" stroke="#7a4c59" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="62" r="4" fill="#ff9baf" opacity=".7"/><circle cx="71" cy="62" r="4" fill="#ff9baf" opacity=".7"/></svg>';
+}
         function readProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; } }
         function selectedAvatarCharacter(profile=readProfile()) { return RAINBOW_AVATAR_CHARACTERS[profile.avatarCharacter] ? profile.avatarCharacter : "rainbow-spark"; }
         function renderAvatarStudioSelection() {
-          const profile=readProfile(), selected=selectedAvatarCharacter(profile), emoji=RAINBOW_AVATAR_CHARACTERS[selected];
-          $("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected)));
-          const preview=$("#avatarStudioPreview");if(preview){preview.textContent=emoji;preview.setAttribute("aria-label","Selected avatar: "+selected.replace(/-/g," "));}
+          const profile=readProfile(), selected=selectedAvatarCharacter(profile);
+          $("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>{button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected));const icon=button.querySelector("span");if(icon)icon.innerHTML=avatarSvg(button.dataset.avatarCharacter);});
+          const preview=$("#avatarStudioPreview");if(preview){preview.innerHTML=avatarSvg(selected);preview.setAttribute("aria-label","Selected avatar: "+(RAINBOW_AVATAR_CHARACTERS[selected]||selected));}
         }
         $("#rainbowAvatarChoices")?.addEventListener("click",event=>{
           const button=event.target.closest("[data-avatar-character]");if(!button)return;
@@ -8256,10 +8264,10 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
           renderAvatarStudioSelection();syncProfile();notify("Avatar updated.");
         });
         function setProfileAvatar(imageSrc) {
-          const profile=readProfile(), emoji=RAINBOW_AVATAR_CHARACTERS[selectedAvatarCharacter(profile)];
+          const profile=readProfile(), character=selectedAvatarCharacter(profile);
           $$(".profile-avatar").forEach(node => {
             if (imageSrc) { node.textContent = ""; node.style.backgroundImage = "url("+JSON.stringify(imageSrc)+")"; node.style.backgroundSize = "cover"; node.style.backgroundPosition = "center"; }
-            else { node.style.backgroundImage = ""; node.textContent = emoji || ((profile.name || "Rainbow User")[0] || "R").toUpperCase(); }
+            else { node.style.backgroundImage = ""; node.innerHTML = avatarSvg(character); }
           });
           const preview=$("#profileImagePreview");
           if(preview){preview.src=imageSrc||"";preview.classList.toggle("hidden",!imageSrc);}
@@ -8267,7 +8275,7 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         function syncProfile() {
           const profile = readProfile(), name = (profile.name || "").trim();
           if ($("#profileDisplayName")) $("#profileDisplayName").textContent = name || "Rainbow User";
-          $$(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.textContent=RAINBOW_AVATAR_CHARACTERS[selectedAvatarCharacter(profile)] || (name[0]||"R").toUpperCase(); }});
+          $(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.innerHTML=avatarSvg(selectedAvatarCharacter(profile)); }});
           if ($("#profileNameInput")) $("#profileNameInput").value = name;
           if ($("#profileGreetingSelect")) $("#profileGreetingSelect").value = profile.greeting || "random";
           if ($("#profileImageUrlInput")) $("#profileImageUrlInput").value = profile.image && /^https?:/i.test(profile.image) ? profile.image : "";
@@ -8353,7 +8361,7 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
 /* RAINBOW_WORKSPACE_CORE_V1 — shared module registry, events, storage and API */
 (function(){
   "use strict";
-  if(window.RainbowWorkspace?.version)return;
+  if(window.RainbowWorkspace?.version && typeof window.RainbowWorkspace.register==="function")return;
   const modules=new Map(),listeners=new Map(),PREFIX="rainbow_workspace_v1:";
   const catalog=[["chat","Rainbow Chat","core"],["projects","Rainbow Projects","core"],["nova","Nova","core"],["agents","Rainbow Agents","active"],["prompt-studio","Prompt Studio","core"],["canvas","Rainbow Canvas","core"],["truthlens","TruthLens","active"],["knowledge-graph","Knowledge Graph","planned"],["memory-vault","Memory Vault","planned"],["decision-lab","Decision Lab","planned"],["document-intelligence","Document Intelligence","planned"],["flowforge","FlowForge","planned"],["code-arena","Code Arena","planned"],["simulator","Rainbow Simulator","planned"],["storyworld","StoryWorld","planned"],["dashboard","Personal Dashboard","planned"],["api-playground","API Playground","planned"],["focus-mode","Focus Mode","planned"],["study-mode","Study Mode","core"]];
   catalog.forEach(([id,name,status])=>modules.set(id,{id,name,status,capabilities:[]}));
@@ -8365,7 +8373,7 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
   function storageKey(key){if(!/^[a-z0-9._-]{1,100}$/i.test(String(key)))throw new Error("Invalid workspace storage key.");return PREFIX+key;}
   const storage={get(key,fallback=null){try{const raw=localStorage.getItem(storageKey(key));return raw===null?fallback:JSON.parse(raw);}catch{return fallback;}},set(key,value){try{localStorage.setItem(storageKey(key),JSON.stringify(value));return true;}catch(error){console.warn("[RainbowWorkspace] Storage write failed.",error);return false;}},remove(key){try{localStorage.removeItem(storageKey(key));return true;}catch{return false;}}};
   async function request(path,options={}){if(typeof path!=="string"||!path.startsWith("/api/")||path.startsWith("//"))throw new Error("Workspace API paths must begin with /api/.");const gateway=String((typeof state!=="undefined"&&state.gateway)||"").trim();let base;try{base=new URL(gateway);if(!["http:","https:"].includes(base.protocol)||base.username||base.password)throw new Error();}catch{throw new Error("Configure a valid http(s) Rainbow gateway in Settings.");}const url=new URL(path,base);if(url.origin!==base.origin)throw new Error("Cross-origin workspace API requests are blocked.");if(!url.pathname.startsWith("/api/"))throw new Error("Workspace API paths must remain inside the /api/ namespace.");const timeout=Math.min(120000,Math.max(1000,Number(options.timeout)||45000)),controller=new AbortController();let timedOut=false,externallyAborted=false;const onExternalAbort=()=>{externallyAborted=true;controller.abort(options.signal?.reason);};if(options.signal?.aborted)onExternalAbort();else options.signal?.addEventListener("abort",onExternalAbort,{once:true});const timer=setTimeout(()=>{timedOut=true;controller.abort();},timeout);try{const response=await fetch(url.href,{method:options.method||"POST",headers:{"Content-Type":"application/json",...(options.headers||{})},body:options.body===undefined?undefined:JSON.stringify(options.body),signal:controller.signal});const data=await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.detail||data?.error||("Rainbow API returned HTTP "+response.status));return data;}catch(error){if(timedOut)throw new Error("Rainbow API request timed out.");if(externallyAborted||error.name==="AbortError")throw new Error("Rainbow API request was cancelled.");throw error;}finally{clearTimeout(timer);options.signal?.removeEventListener("abort",onExternalAbort);}}
-  window.RainbowWorkspace=Object.freeze({version:"1.0.0",catalog:getModules,register,on,emit,getContext,storage,api:Object.freeze({request,post:(path,body,opts={})=>request(path,{...opts,method:"POST",body})})});
+  window.RainbowWorkspace=Object.freeze({...window.RainbowWorkspace,version:"1.0.0",catalog:getModules,register,on,emit,getContext,storage,api:Object.freeze({request,post:(path,body,opts={})=>request(path,{...opts,method:"POST",body})})});
   emit("workspace:ready",{version:"1.0.0"});
 })();
 /* END RAINBOW_WORKSPACE_CORE_V1 */
@@ -8378,7 +8386,7 @@ const KEY="rainbow_agents_studio_v1",defaults=[
 {id:"analyst",name:"Rainbow Analyst",role:"Review and quality assurance",description:"Checks results for gaps, risks and consistency.",instructions:"Review the previous output against the original task. Identify defects, missing requirements, security concerns and concrete improvements.",knowledge:"",tools:"",color:"#e18b48"},
 {id:"writer",name:"Rainbow Writer",role:"Writing and documentation",description:"Creates clear explanations and documentation.",instructions:"Produce polished documentation and a concise final summary based on the supplied work.",knowledge:"",tools:"",color:"#dc6fa7"},
 {id:"tutor",name:"Rainbow Tutor",role:"Learning and explanations",description:"Explains complex ideas through guided learning.",instructions:"Teach in small steps, adapt to the learner, use examples and check understanding.",knowledge:"",tools:"",color:"#36b6c8"}];
-window.RainbowWorkspace?.register("agents",{name:"Rainbow Agents",capabilities:["agent-library","sequential-workflows","local-agent-notes","run-history"]});
+if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register("agents",{name:"Rainbow Agents",capabilities:["agent-library","sequential-workflows","local-agent-notes","run-history"]});
 let d={agents:defaults,workflows:[{id:"default",name:"Build and Review",agentIds:["researcher","architect","coder","analyst","writer"]}],runs:[],activeWorkflowId:"default",page:"overview",busy:false};try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.agents)&&Array.isArray(x.workflows)&&Array.isArray(x.runs))d={...d,...x};}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d));}catch{notify("Agent storage is full; clear old run history.");}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -8807,7 +8815,7 @@ const moduleInfo=[
  ["focus-mode","Focus Mode",["focus-timer","session-totals"]],
  ["file-hub","File Hub",["indexed-document-search","excerpt-reuse"]]
 ];
-moduleInfo.forEach(([id,name,capabilities])=>window.RainbowWorkspace?.register(id,{name,capabilities}));
+moduleInfo.forEach(([id,name,capabilities])=>{if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register(id,{name,capabilities});});
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function listFiles(){
  const names=window.RainbowWorkspace?.documents?.list?.()||[];
