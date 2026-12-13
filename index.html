@@ -5886,22 +5886,22 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
         <section class="rainbow-avatar-studio" aria-labelledby="avatarStudioTitle">
           <div class="rainbow-avatar-studio-heading"><div><h3 id="avatarStudioTitle">Avatar &amp; pet collection</h3><p>Choose the little character that appears beside your messages.</p></div><div id="avatarStudioPreview" class="rainbow-avatar-preview" aria-label="Selected avatar preview"></div></div>
           <div id="rainbowAvatarChoices" class="rainbow-avatar-grid" role="group" aria-label="Choose your avatar">
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rainbow-spark" aria-pressed="false"><span><small>Rainbow Spark</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="pond-duckling" aria-pressed="false"><span><small>Pond Duckling</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="blue-mallard" aria-pressed="false"><span><small>Blue Mallard</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rubber-ducky" aria-pressed="false"><span><small>Rubber Ducky</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="holo-duck" aria-pressed="false"><span><small>Holo Duck</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="mecha-goose" aria-pressed="false"><span><small>Mecha Goose</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="glitch-phoenix" aria-pressed="false"><span><small>Glitch Phoenix</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="astral-swan" aria-pressed="false"><span><small>Astral Swan</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="void-seraph" aria-pressed="false"><span><small>Void Seraph</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="chronos-dragon" aria-pressed="false"><span><small>Chronos Dragon</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="fox" aria-pressed="false"><span><small>Fox</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="cat" aria-pressed="false"><span><small>Cat</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="robot" aria-pressed="false"><span><small>Robot</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="butterfly" aria-pressed="false"><span><small>Butterfly</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="teddy" aria-pressed="false"><span><small>Teddy</small></button>
-            <button type="button" class="rainbow-avatar-choice" data-avatar-character="wizard" aria-pressed="false"><span><small>Wizard</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rainbow-spark" aria-pressed="false"><span></span><small>Rainbow Spark</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="pond-duckling" aria-pressed="false"><span></span><small>Pond Duckling</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="blue-mallard" aria-pressed="false"><span></span><small>Blue Mallard</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="rubber-ducky" aria-pressed="false"><span></span><small>Rubber Ducky</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="holo-duck" aria-pressed="false"><span></span><small>Holo Duck</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="mecha-goose" aria-pressed="false"><span></span><small>Mecha Goose</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="glitch-phoenix" aria-pressed="false"><span></span><small>Glitch Phoenix</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="astral-swan" aria-pressed="false"><span></span><small>Astral Swan</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="void-seraph" aria-pressed="false"><span></span><small>Void Seraph</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="chronos-dragon" aria-pressed="false"><span></span><small>Chronos Dragon</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="fox" aria-pressed="false"><span></span><small>Fox</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="cat" aria-pressed="false"><span></span><small>Cat</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="robot" aria-pressed="false"><span></span><small>Robot</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="butterfly" aria-pressed="false"><span></span><small>Butterfly</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="teddy" aria-pressed="false"><span></span><small>Teddy</small></button>
+            <button type="button" class="rainbow-avatar-choice" data-avatar-character="wizard" aria-pressed="false"><span></span><small>Wizard</small></button>
           </div>
           <p class="form-help">Duck Quack Friends are cosmetic companions. Your uploaded photo can still be used instead.</p>
         </section>
@@ -8310,7 +8310,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
           $("#accountSettingsImageStatus").textContent = profile.image ? "Custom profile image is set" : "No custom image set";
           const avatar = $("#accountSettingsAvatar");
           if (avatar) {
-            avatar.textContent = profile.image ? "" : name.charAt(0).toUpperCase();
+            avatar.innerHTML = profile.image ? "" : avatarSvg(selectedAvatarCharacter(profile));
             avatar.style.backgroundImage = profile.image ? "url(" + JSON.stringify(profile.image) + ")" : "";
             avatar.style.backgroundSize = "cover";
             avatar.style.backgroundPosition = "center";
