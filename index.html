@@ -7326,7 +7326,7 @@ svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],s
         // Keyboard shortcuts: Ctrl on Windows/Linux, Command on macOS.
         document.addEventListener("keydown", (event) => {
           const mod = event.ctrlKey || event.metaKey;
-          const key = event.key.toLowerCase();
+          const key = String(event.key || "").toLowerCase();
           const target = event.target;
           const typing = target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
           if (event.key === "Escape") return; // The global topmost-overlay handler owns Escape.
