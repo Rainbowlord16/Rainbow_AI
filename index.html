@@ -8275,7 +8275,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
         function syncProfile() {
           const profile = readProfile(), name = (profile.name || "").trim();
           if ($("#profileDisplayName")) $("#profileDisplayName").textContent = name || "Rainbow User";
-          $(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.innerHTML=avatarSvg(selectedAvatarCharacter(profile)); }});
+          $$(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.innerHTML=avatarSvg(selectedAvatarCharacter(profile)); }});
           if ($("#profileNameInput")) $("#profileNameInput").value = name;
           if ($("#profileGreetingSelect")) $("#profileGreetingSelect").value = profile.greeting || "random";
           if ($("#profileImageUrlInput")) $("#profileImageUrlInput").value = profile.image && /^https?:/i.test(profile.image) ? profile.image : "";
