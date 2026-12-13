@@ -8417,7 +8417,7 @@ document.getElementById("rainbowAgentsSidebarBtn")?.addEventListener("click",()=
 
 /* TRUTHLENS_V1 — evidence-first client */
 (function(){
-  window.RainbowWorkspace?.register("truthlens",{name:"TruthLens",capabilities:["claim-analysis","source-links","evidence-report"]});
+  if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register("truthlens",{name:"TruthLens",capabilities:["claim-analysis","source-links","evidence-report"]});
   const trigger=document.getElementById("truthLensSidebarBtn");
   if(!trigger)return;
   const modal=document.createElement("section");
