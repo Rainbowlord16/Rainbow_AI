@@ -8252,7 +8252,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
         function selectedAvatarCharacter(profile=readProfile()) { return RAINBOW_AVATAR_CHARACTERS[profile.avatarCharacter] ? profile.avatarCharacter : "rainbow-spark"; }
         function renderAvatarStudioSelection() {
           const profile=readProfile(), selected=selectedAvatarCharacter(profile);
-          $("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>{button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected));const icon=button.querySelector("span");if(icon)icon.innerHTML=avatarSvg(button.dataset.avatarCharacter);});
+          $$("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>{button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected));const icon=button.querySelector("span");if(icon)icon.innerHTML=avatarSvg(button.dataset.avatarCharacter);});
           const preview=$("#avatarStudioPreview");if(preview){preview.innerHTML=avatarSvg(selected);preview.setAttribute("aria-label","Selected avatar: "+(RAINBOW_AVATAR_CHARACTERS[selected]||selected));}
         }
         $("#rainbowAvatarChoices")?.addEventListener("click",event=>{
