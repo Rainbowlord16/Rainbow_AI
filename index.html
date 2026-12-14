@@ -4735,6 +4735,11 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
             <p>Your profile details are stored in this browser's local storage. They are not an online account or cloud-synced profile.</p>
             <div class="account-settings-row"><div><strong>Profile image</strong><span id="accountSettingsImageStatus">No custom image set</span></div><button type="button" class="secondary-btn" id="accountSettingsImageBtn">Manage image</button></div>
           </div>
+          <div class="account-settings-section account-security-entry">
+            <h3>Security &amp; sign-in</h3>
+            <p>Manage your Rainbow account sign-in, check your registered email, and add a passkey for this website.</p>
+            <button type="button" class="secondary-btn" id="accountSecurityBtn">Open security &amp; sign-in</button>
+          </div>
           <p class="account-settings-footnote">These controls apply to this browser on this device.</p>
         </div>
       </section>
@@ -8019,6 +8024,10 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
           $("#profileMenu")?.classList.add("hidden");
           syncAccountSettings();
           openModal("accountSettingsModal");
+        });
+        $("#accountSecurityBtn")?.addEventListener("click", () => {
+          const securityRoute = location.hostname === "rainbow-ai.pages.dev" ? "auth?manage=1" : "auth.html?manage=1";
+          location.href = securityRoute;
         });
         $("#accountSettingsEditBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); });
         $("#accountSettingsEditNameBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); });
