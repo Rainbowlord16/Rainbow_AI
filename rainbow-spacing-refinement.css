@@ -1,6 +1,6 @@
 /* Rainbow AI spacing refinement.
-   Keeps the established phone and desktop behavior while giving tablet screens
-   the same deliberate, compact rhythm used in Duck Quack's tablet layout. */
+   Keeps established phone and desktop behavior while giving tablet screens
+   a deliberate, compact spacing rhythm. */
 :root {
   --rw-space-gutter: clamp(12px, 2vw, 20px);
   --rw-space-panel: clamp(10px, 1.5vw, 16px);
