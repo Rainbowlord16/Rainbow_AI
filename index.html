@@ -6542,7 +6542,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
           const detail = payload?.detail || payload?.error || payload?.message;
           if (typeof detail === "string" && detail.trim()) throw new Error(detail);
           throw new Error(
-            "The gateway returned JSON, but no non-empty assistant text was found. Check the FastAPI response's data/output field."
+            "Rainbow AI received an unexpected response. Please try again. If the problem continues, check your connection and try again later."
           );
         }
 
