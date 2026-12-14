@@ -17,6 +17,11 @@
       item.tabIndex = active ? 0 : -1;
     });
   }
+  function setRovingTabStop(button) {
+    document.querySelectorAll(".rw-mobile-tabbar button[data-section]").forEach(item => {
+      item.tabIndex = item === button ? 0 : -1;
+    });
+  }
   function activate(action, button) {
     setActiveButton(button);
     const click = selector => document.querySelector(selector)?.click();
@@ -49,6 +54,13 @@
       ].map(([key, label]) => '<button type="button" data-section="' + key + '"' + (key === "chat" ? ' aria-current="page" tabindex="0"' : ' tabindex="-1"') + ' aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + '</svg><span>' + label + '</span></button>').join("");
       document.body.appendChild(nav);
     }
+    const navButtons = Array.from(nav.querySelectorAll("button[data-section]"));
+    if (!nav.querySelector("button[aria-current='page']")) {
+      const chatButton = nav.querySelector("button[data-section='chat']") || navButtons[0];
+      chatButton?.setAttribute("aria-current", "page");
+    }
+    const currentButton = nav.querySelector("button[aria-current='page']");
+    navButtons.forEach(button => { button.tabIndex = button === currentButton ? 0 : -1; });
     if (nav.dataset.rwBound === "true") return;
     nav.dataset.rwBound = "true";
     nav.addEventListener("click", event => {
@@ -67,7 +79,7 @@
       else return;
       event.preventDefault();
       buttons[next].focus();
-      setActiveButton(buttons[next]);
+      setRovingTabStop(buttons[next]);
     });
   }
   function sync() {
