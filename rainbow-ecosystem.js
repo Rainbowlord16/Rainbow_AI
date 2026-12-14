@@ -37,7 +37,26 @@
   ask.type = "button";
   ask.textContent = "✦ Ask Rainbow";
   ask.addEventListener("click", () => window.RainbowBridge.openRainbow(buildPageContext("general"), page));
-  bar.appendChild(ask);\n  const account = document.createElement("a");\n  account.className = "rw-ecosystem-link";\n  account.href = pageUrl("auth.html");\n  account.textContent = "Sign in";\n  account.dataset.rwAccount = "1";\n  bar.appendChild(account);\n  try {\n    const token = localStorage.getItem("rainbow:account:session:v1");\n    if (token) fetch("https://rainbow-ai-accounts.herish-kondeti.workers.dev/auth/me", {headers:{Authorization:"Bearer "+token},cache:"no-store"})\n      .then(response => { if (response.ok) account.textContent = "My account"; account.href = pageUrl("auth.html") + "?manage=1"; else localStorage.removeItem("rainbow:account:session:v1"); })\n      .catch(() => {});\n  } catch (_) {}
+  bar.appendChild(ask);
+  const account = document.createElement("a");
+  account.className = "rw-ecosystem-link";
+  account.href = pageUrl("auth.html");
+  account.textContent = "Sign in";
+  account.dataset.rwAccount = "1";
+  bar.appendChild(account);
+  try {
+    const token = localStorage.getItem("rainbow:account:session:v1");
+    if (token) fetch("https://rainbow-ai-accounts.herish-kondeti.workers.dev/auth/me", {headers:{Authorization:"Bearer "+token},cache:"no-store"})
+      .then(response => { if (response.ok) {
+          account.textContent = "My account";
+          account.href = pageUrl("auth.html") + "?manage=1";
+        } else {
+          localStorage.removeItem("rainbow:account:session:v1");
+          account.textContent = "Sign in";
+          account.href = pageUrl("auth.html");
+        } })
+      .catch(() => {});
+  } catch (_) {}
 
   function cleanText(node, limit=6000) {
     return String(node?.innerText || node?.textContent || "").replace(/\s+/g," ").trim().slice(0,limit);
@@ -58,18 +77,25 @@
       const instructions = action === "similar"
         ? "Create three similar practice problems, then provide a separate answer key with clear worked solutions."
         : "Solve this expression carefully. Show the order of operations and every meaningful step, verify the result, and explain any domain or rounding assumptions.";
-      return "I am using Rainbow Calculator. " + instructions + "\nExpression: " + expression + "\nRecent calculation history: " + (history || "None");
+      return "I am using Rainbow Calculator. " + instructions + "
+Expression: " + expression + "
+Recent calculation history: " + (history || "None");
     }
     if (page === "languagebook.html") {
       const c = languageContext();
       const common = "Course: " + c.course + "; level: " + c.level + "; current question: " + c.question + "; lesson material: " + (c.lesson || "No lesson material currently visible") + "; selected text: " + (c.selected || "None");
       const prompts = {
-        explain: "Act as my patient language tutor. Explain the current question and underlying grammar/vocabulary in simple steps. Give examples and common mistakes. Do not invent course facts.\n" + common,
-        tutorial: "Create a structured, beginner-friendly tutorial from the visible lesson material. Include learning goals, explanation, examples, a short recap, and a mini exercise with answers at the end. If material is missing, clearly say what you need.\n" + common,
-        practice: "Create five level-appropriate practice questions based on the current course and visible lesson. Mix question types, then put the answer key and explanations after the questions.\n" + common,
-        translate: "Help me understand and translate the selected text in the context of my current language course. Explain important words, grammar, pronunciation guidance, and a natural example.\n" + common
+        explain: "Act as my patient language tutor. Explain the current question and underlying grammar/vocabulary in simple steps. Give examples and common mistakes. Do not invent course facts.
+" + common,
+        tutorial: "Create a structured, beginner-friendly tutorial from the visible lesson material. Include learning goals, explanation, examples, a short recap, and a mini exercise with answers at the end. If material is missing, clearly say what you need.
+" + common,
+        practice: "Create five level-appropriate practice questions based on the current course and visible lesson. Mix question types, then put the answer key and explanations after the questions.
+" + common,
+        translate: "Help me understand and translate the selected text in the context of my current language course. Explain important words, grammar, pronunciation guidance, and a natural example.
+" + common
       };
-      return prompts[action] || ("Help me learn this material as a patient language tutor.\n" + common);
+      return prompts[action] || ("Help me learn this material as a patient language tutor.
+" + common);
     }
     if (page === "homepage.html") return "Give me a guided tour of Rainbow AI, then suggest a learning or building path using the tools available in this project.";
     return "Help me with this Rainbow project page.";
@@ -157,7 +183,7 @@
       const payload = {prompt:String(prompt || "Help me with Rainbow AI.").slice(0,10000),source:String(source || page),createdAt:Date.now()};
       try {
         localStorage.setItem("rainbow:handoff:v1",JSON.stringify(payload));
-        location.href = pageUrl("index.html") + "?handoff=1";
+        location.href = (extensionless ? "/" : pageUrl("index.html")) + "?handoff=1";
       } catch (error) {
         const status = document.createElement("div");
         status.className = "rw-ecosystem-status";
