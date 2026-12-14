@@ -1,6 +1,9 @@
 (() => {
   "use strict";
-  const page = (location.pathname.split("/").pop() || "homepage.html").toLowerCase();
+  const currentFile = (location.pathname.split("/").pop() || "homepage").toLowerCase();
+  const page = currentFile.endsWith(".html") ? currentFile : currentFile + ".html";
+  const extensionless = location.hostname === "rainbow-ai.pages.dev";
+  const pageUrl = file => extensionless ? file.replace(/\.html$/i, "") : file;
   const pages = [
     {file:"homepage.html",label:"Home",key:"home"},
     {file:"index.html",label:"AI Workspace",key:"ai"},
@@ -12,7 +15,7 @@
   bar.setAttribute("aria-label","Rainbow ecosystem navigation");
   const brand = document.createElement("a");
   brand.className = "rw-ecosystem-brand";
-  brand.href = "homepage.html";
+  brand.href = pageUrl("homepage.html");
   const mark = document.createElement("span");
   mark.className = "rw-ecosystem-mark";
   mark.setAttribute("aria-hidden","true");
@@ -24,7 +27,7 @@
     const link = document.createElement("a");
     link.className = "rw-ecosystem-link";
     link.dataset.rwLink = item.key;
-    link.href = item.file;
+    link.href = pageUrl(item.file);
     link.textContent = item.label;
     if (page === item.file) link.setAttribute("aria-current","page");
     bar.appendChild(link);
@@ -154,7 +157,7 @@
       const payload = {prompt:String(prompt || "Help me with Rainbow AI.").slice(0,10000),source:String(source || page),createdAt:Date.now()};
       try {
         localStorage.setItem("rainbow:handoff:v1",JSON.stringify(payload));
-        location.href = "index.html?handoff=1";
+        location.href = pageUrl("index.html") + "?handoff=1";
       } catch (error) {
         const status = document.createElement("div");
         status.className = "rw-ecosystem-status";
