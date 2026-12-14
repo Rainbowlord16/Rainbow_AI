@@ -4,7 +4,7 @@ const API="https://rainbow-ai-accounts.herish-kondeti.workers.dev";
 const TOKEN_KEY="rainbow:account:session:v1";
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const nextRaw=params.get("next")||"index.html";
+const nextRaw=params.get("next")||(location.hostname==="rainbow-ai.pages.dev"?"/":"./index.html");
 const next=nextRaw.startsWith("/")&&!nextRaw.startsWith("//")?nextRaw:("./"+nextRaw.replace(/^\.\//,""));
 const isCloudflare=location.hostname==="rainbow-ai.pages.dev";
 const route=file=>isCloudflare?file.replace(/\.html$/,""):file;
