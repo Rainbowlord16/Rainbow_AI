@@ -6841,7 +6841,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             state.busy = false;
             if (state.activeGeneration?.id === generationId) state.activeGeneration = null;
             if (state.controller === controller) state.controller = null;
-            if (el.send) el.send.disabled = !String(el.input?.value || "").trim();
+            if (el.send) el.send.disabled = !String(el.input?.value || "").trim() && stagedRainbowFiles.length === 0;
             $("#stopGenerationBtn")?.classList.add("hidden");
             renderAll();
           }
@@ -7314,13 +7314,13 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             el.input.style.height = "auto";
             el.input.focus();
           }
-          if (el.send) el.send.disabled = true;
+          if (el.send) el.send.disabled = !stagedRainbowFiles.length || state.busy;
           $("#clearComposerBtn")?.classList.add("hidden");
         });
 
         el.input?.addEventListener("input", () => {
           const hasText = Boolean(el.input.value.trim());
-          if (el.send) el.send.disabled = !hasText || state.busy;
+          if (el.send) el.send.disabled = (!hasText && stagedRainbowFiles.length === 0) || state.busy;
           $("#clearComposerBtn")?.classList.toggle("hidden", !el.input.value);
           const counter = $("#charCounter");
           if (counter) counter.textContent = `${el.input.value.length} chars`;
@@ -7500,7 +7500,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             const remove = document.createElement("button");
             remove.type = "button"; remove.className = "staged-file-remove";
             remove.setAttribute("aria-label", "Remove " + file.name); remove.textContent = "×";
-            remove.addEventListener("click", () => { stagedRainbowFiles.splice(index, 1); renderStagedRainbowFiles(); });
+            remove.addEventListener("click", () => { stagedRainbowFiles.splice(index, 1); renderStagedRainbowFiles(); if (el.send) el.send.disabled = (!String(el.input?.value || "").trim() && stagedRainbowFiles.length === 0) || state.busy; });
             pill.appendChild(remove); host.appendChild(pill);
           });
         }
@@ -7528,6 +7528,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             } catch (error) { notify(file.name + ": " + (error?.message || "could not be processed")); }
           }
           renderStagedRainbowFiles();
+          if (el.send) el.send.disabled = (!String(el.input?.value || "").trim() && stagedRainbowFiles.length === 0) || state.busy;
           if (added) notify(added + " attachment(s) ready. Documents are extracted as text; images use OCR only, not visual understanding.");
           attachmentInput.value = "";
         });
