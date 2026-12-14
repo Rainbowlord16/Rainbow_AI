@@ -19,7 +19,33 @@
     />
     <meta name="theme-color" content="#0b0c10" />
     <meta name="color-scheme" content="dark light" />
-    <title>Rainbow AI — Intelligent Workspace</title>
+    <title>Rainbow AI — Intelligent Workspace</title>\n\n<style id="rw-auth-gate-style">.rw-auth-pending body{visibility:hidden}.rw-auth-error{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#080a12;color:#f8fafc;font:14px/1.5 Inter,system-ui,sans-serif;text-align:center}.rw-auth-error button{margin-top:14px;padding:11px 18px;border:0;border-radius:12px;background:#dbeafe;color:#111827;font-weight:700;cursor:pointer}</style>
+<script>
+(() => {
+  const key="rainbow:account:session:v1";
+  const api="https://rainbow-ai-accounts.herish-kondeti.workers.dev";
+  const cloud=location.hostname==="rainbow-ai.pages.dev";
+  const auth=cloud?"./auth":"./auth.html";
+  const token=(()=>{try{return localStorage.getItem(key)||""}catch{return""}})();
+  const destination=location.pathname+location.search+location.hash;
+  const goAuth=()=>location.replace(auth+"?next="+encodeURIComponent(destination));
+  document.documentElement.classList.add("rw-auth-pending");
+  if(!token){goAuth();return}
+  fetch(api+"/auth/me",{headers:{Authorization:"Bearer "+token},cache:"no-store"})
+    .then(response=>{
+      if(response.ok){document.documentElement.classList.remove("rw-auth-pending");return}
+      localStorage.removeItem(key);goAuth();
+    })
+    .catch(()=>{
+      document.documentElement.classList.remove("rw-auth-pending");
+      const panel=document.createElement("section");
+      panel.className="rw-auth-error";
+      panel.innerHTML='<div><strong>Rainbow could not verify your account.</strong><p>Check your connection, then try again. Your chats and local workspace data have not been changed.</p><button type="button">Try again</button></div>';
+      panel.querySelector("button").addEventListener("click",()=>location.reload());
+      document.addEventListener("DOMContentLoaded",()=>document.body.appendChild(panel));
+    });
+})();
+</script>
 
     <!-- Transparent, logo-only Rainbow favicon. Keep app-install artwork separate. -->
 <link rel="icon" type="image/png" href="./rainbow-logo-cutout.png" />
