@@ -6322,10 +6322,17 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
         }
 
         function setPromptEditMode(enabled) {
-          if (el.input) el.input.placeholder = enabled ? "Correct the prompt, then choose Save & Regenerate" : "Message Rainbow AI… (Enter to send)";
+          if (el.input) el.input.placeholder = enabled ? "Correct the prompt, then choose Save & Regenerate" : "Message Rainbow AI…";
           const label = el.send?.querySelector("span");
           if (label) label.textContent = enabled ? "Save & Regenerate" : "Send";
-          if (el.send) el.send.setAttribute("aria-label", enabled ? "Save edited prompt and regenerate response" : "Send message");
+          if (el.send) {
+            el.send.setAttribute("aria-label", enabled ? "Save edited prompt and regenerate response" : "Send message");
+            el.send.title = enabled ? "Save edited prompt and regenerate the response" : "Send message";
+          }
+          const keyboardHint = document.getElementById("composerKeyboardHint");
+          if (keyboardHint) keyboardHint.textContent = enabled
+            ? "Enter to save and regenerate · Shift+Enter for a new line · Escape to cancel"
+            : "Enter to send · Shift+Enter for a new line · Press ? for shortcuts";
         }
 
         function newConversation() {
