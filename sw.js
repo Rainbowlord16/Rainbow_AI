@@ -1,7 +1,7 @@
-const CACHE_NAME = "rainbow-ai-shell-v47";
+const CACHE_NAME = "rainbow-ai-shell-v48";
 const APP_SHELL = [
   "./",
-  "./index.html",
+  "./index.html",\n  "./auth.html",\n  "./auth.css",\n  "./auth.js",
   "./homepage.html",
   "./languagebook.html",
   "./calculator.html",
