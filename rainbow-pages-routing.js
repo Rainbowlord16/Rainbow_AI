@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   if (location.hostname !== "rainbow-ai.pages.dev") return;
-  const known = new Set(["homepage.html", "index.html", "languagebook.html", "calculator.html"]);
+  const known = new Set(["homepage.html", "index.html", "languagebook.html", "calculator.html", "auth.html", "auth.css", "auth.js"]);
   function normalize(root = document) {
     root.querySelectorAll?.("a[href]").forEach(anchor => {
       try {
