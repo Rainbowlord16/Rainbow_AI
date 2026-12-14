@@ -1,0 +1,167 @@
+/* Rainbow AI · consolidated frontend finish layer
+   Loaded after the legacy responsive layers. Visual-only overrides: no state,
+   storage, chat, profile, model, or gateway behavior is changed. */
+
+:root {
+  --rw-finish-focus: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--accent-primary);
+}
+
+/* PHONE WELCOME: keep the first impression quiet and centered. The full
+   capability and starter content remains available on larger screens. */
+@media (max-width: 600px) {
+  #appShell #chatScrollContainer { scroll-padding-block: 18px 24px; }
+  #appShell #welcomeScreen {
+    width: 100%;
+    min-height: min(48dvh, 390px);
+    justify-content: center;
+    padding: 18px 10px !important;
+    gap: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #appShell #welcomeScreen .welcome-hero {
+    width: 100%;
+    gap: 15px !important;
+    align-items: center;
+  }
+  #appShell #welcomeScreen .welcome-prism-badge {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    border: 0;
+    background: transparent;
+    box-shadow: 0 8px 30px rgba(91,140,255,.12);
+  }
+  #appShell #welcomeScreen .welcome-heading {
+    max-width: 18ch;
+    font-size: clamp(1.55rem, 7vw, 2rem);
+    line-height: 1.16;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  #appShell #welcomeScreen .welcome-details { display: none !important; }
+  #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .7; }
+}
+
+/* 320px phones: prevent header and composer controls from pushing the canvas
+   sideways. Text labels yield before controls become inaccessible. */
+@media (max-width: 380px) {
+  #appShell .workspace-header { padding-inline: 7px !important; }
+  #appShell .header-left, #appShell .header-right { gap: 3px !important; }
+  #appShell .header-chat-title { max-width: 31vw !important; }
+  #appShell .composer-region { padding-inline: 6px !important; }
+  #appShell .composer-box { border-radius: 16px; }
+  #appShell .composer-tool-btn { min-width: 36px; padding-inline: 5px; }
+  #appShell .composer-tool-btn span { display: none; }
+  #appShell .char-counter { font-size: 10px; white-space: nowrap; }
+  body > nav.rw-mobile-tabbar > button { letter-spacing: -.2px; }
+}
+
+/* Collapsed desktop sidebar: the profile remains a centered avatar, never a
+   vertical word or a stretched footer row. */
+@media (min-width: 1025px) {
+  #appShell.sidebar-collapsed .sidebar-footer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 0;
+  }
+  #appShell.sidebar-collapsed #openProfileBtn {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px !important;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 3px !important;
+    margin-inline: auto;
+    writing-mode: horizontal-tb !important;
+  }
+  #appShell.sidebar-collapsed #openProfileBtn .profile-avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    writing-mode: horizontal-tb;
+  }
+  #appShell.sidebar-collapsed #openProfileBtn .sidebar-nav-btn-left {
+    display: none !important;
+  }
+  #appShell.sidebar-collapsed .sidebar-footer-actions > #openSettingsBtn,
+  #appShell.sidebar-collapsed .sidebar-footer-actions > #openShortcutsBtn {
+    flex: 0 0 42px !important;
+    width: 42px;
+    min-width: 42px;
+    justify-content: center;
+    padding: 8px !important;
+  }
+}
+
+/* Drawer and modal layering: keep the drawer above its scrim and the dock
+   below modal dialogs. */
+@media (max-width: 1024px) {
+  #appShell .sidebar-backdrop { z-index: 239; }
+  #appShell .sidebar { z-index: 240; }
+  body > nav.rw-mobile-tabbar { z-index: 230 !important; }
+  body .modal-backdrop { z-index: 1000; }
+  #appShell.mobile-sidebar-open .sidebar-backdrop,
+  #appShell .sidebar-backdrop.visible { opacity: 1; pointer-events: auto; }
+  #appShell .sidebar-backdrop.visible { cursor: pointer; }
+}
+
+/* Consistent keyboard focus and comfortable touch targets. */
+#appShell :where(button, a, input, select, textarea, [role="button"]):focus-visible,
+body > nav.rw-mobile-tabbar button:focus-visible {
+  outline: none;
+  box-shadow: var(--rw-finish-focus);
+}
+@media (hover: none), (pointer: coarse) {
+  #appShell :where(.sidebar-nav-btn, .new-chat-btn, .composer-tool-btn,
+    .send-btn, .stop-btn, .icon-btn) { min-height: 40px; }
+}
+
+/* Purposeful icon motion, tied to the control's meaning. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #appShell :is(button,a,[role="button"]):is([aria-label*="settings" i],[title*="settings" i]):hover svg {
+    animation: rw-finish-gears 700ms cubic-bezier(.2,.75,.25,1);
+    transform-origin: center;
+  }
+  #appShell :is(button,a,[role="button"]):is([aria-label*="search" i],[title*="search" i]):hover svg {
+    animation: rw-finish-search 520ms ease-out;
+    transform-origin: 40% 40%;
+  }
+  #appShell :is(button,a,[role="button"]):is([aria-label*="shortcut" i],[title*="shortcut" i]):hover svg {
+    animation: rw-finish-keys 420ms ease-out;
+  }
+  #appShell :is(button,a,[role="button"]):is([aria-label*="history" i],[title*="history" i]):hover svg {
+    animation: rw-finish-clock 600ms ease-out;
+    transform-origin: 50% 50%;
+  }
+  #appShell :is(button,a,[role="button"]):is([aria-label*="sidebar" i],[title*="sidebar" i]):hover svg {
+    animation: rw-finish-sidebar 420ms ease-out;
+  }
+  #appShell :is(button,a,[role="button"]):is([aria-label*="theme" i],[title*="theme" i]):hover svg {
+    animation: rw-finish-palette 620ms ease-out;
+    transform-origin: 50% 50%;
+  }
+}
+@keyframes rw-finish-gears { 0%{transform:rotate(0)} 65%{transform:rotate(42deg)} 100%{transform:rotate(30deg)} }
+@keyframes rw-finish-search { 0%,100%{transform:translate(0,0)} 35%{transform:translate(2px,-2px)} 70%{transform:translate(-1px,1px)} }
+@keyframes rw-finish-keys { 0%,100%{transform:translateY(0)} 35%{transform:translateY(2px)} 70%{transform:translateY(-1px)} }
+@keyframes rw-finish-clock { 0%,100%{transform:rotate(0)} 35%{transform:rotate(-18deg)} 70%{transform:rotate(8deg)} }
+@keyframes rw-finish-sidebar { 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(.84)} }
+@keyframes rw-finish-palette { 0%,100%{transform:rotate(0) scale(1)} 45%{transform:rotate(-14deg) scale(1.08)} 75%{transform:rotate(5deg) scale(1)} }
+
+@media (prefers-reduced-motion: reduce), [data-reduced-motion="true"] {
+  #appShell *, #appShell *::before, #appShell *::after,
+  body > nav.rw-mobile-tabbar, body > nav.rw-mobile-tabbar * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
