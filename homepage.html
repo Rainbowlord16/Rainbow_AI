@@ -14,7 +14,16 @@
     />
 
     <link rel="stylesheet" href="./rainbow-ecosystem.css" />
-    <script src="./rainbow-ecosystem.js" defer></script>
+    <script src="./rainbow-ecosystem.js" defer></script>\n<script>
+(() => {
+  const key="rainbow:account:session:v1",api="https://rainbow-ai-accounts.herish-kondeti.workers.dev";
+  const token=(()=>{try{return localStorage.getItem(key)||""}catch{return""}})();
+  if(!token)return;
+  fetch(api+"/auth/me",{headers:{Authorization:"Bearer "+token},cache:"no-store"})
+    .then(r=>{if(r.ok){const cloud=location.hostname==="rainbow-ai.pages.dev";location.replace(cloud?"./":"./index.html")}else localStorage.removeItem(key)})
+    .catch(()=>{});
+})();
+</script>
     <style>
       :root {
         --bg-deep: #020205;
