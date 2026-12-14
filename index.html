@@ -6189,7 +6189,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
           const detail = String(message || "An unexpected issue interrupted this step.").trim();
           const looksLikeError = /error|failed|invalid|unable|cannot|can't|missing|unavailable|denied|blocked|timed out|not valid|not found|must be|limit reached|exceeds|exceed|requires|problem|could not|no file|empty|unsupported|not connected|not configured|not implemented|offline|HTTP\s*\d{3}|returned an incomplete|cancelled by the browser/i.test(detail);
           if (!looksLikeError || detail.startsWith("I’m sorry —")) return detail;
-          return "I’m sorry — I know it’s frustrating when something you were trying to do doesn’t work, and I appreciate your patience. " + detail + " Nothing about this message means you did anything wrong. Please take a moment to check the detail above, confirm any relevant settings or connection, and try again when you feel ready. If it still doesn’t work, keep this message so we can trace the issue together. Your time and work matter, and Rainbow AI should make things easier, not leave you guessing.";
+          return detail + " Check your connection or relevant settings, then try again. If the problem continues, note what you were doing and include this message when requesting help.";
         }
 
         function notify(message) {
