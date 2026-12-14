@@ -4486,8 +4486,9 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
                     id="composerInput"
                     class="composer-textarea"
                     rows="1"
-                    placeholder="Message Rainbow AI… (Enter to send)"
+                    placeholder="Message Rainbow AI…"
                     aria-label="Message prompt"
+                    aria-describedby="composerKeyboardHint"
                   ></textarea>
 
                   <div class="composer-toolbar">
@@ -4565,7 +4566,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
                 </div>
                 <div class="composer-footnote">
                   <span>Chat history is stored locally in this browser.</span>
-                  <span>Press <kbd>?</kbd> for shortcuts</span>
+                  <span id="composerKeyboardHint">Enter to send · Shift+Enter for a new line · Press <kbd>?</kbd> for shortcuts</span>
                 </div>
               </div>
             </div>
