@@ -77,25 +77,18 @@
       const instructions = action === "similar"
         ? "Create three similar practice problems, then provide a separate answer key with clear worked solutions."
         : "Solve this expression carefully. Show the order of operations and every meaningful step, verify the result, and explain any domain or rounding assumptions.";
-      return "I am using Rainbow Calculator. " + instructions + "
-Expression: " + expression + "
-Recent calculation history: " + (history || "None");
+      return "I am using Rainbow Calculator. " + instructions + "\nExpression: " + expression + "\nRecent calculation history: " + (history || "None");
     }
     if (page === "languagebook.html") {
       const c = languageContext();
       const common = "Course: " + c.course + "; level: " + c.level + "; current question: " + c.question + "; lesson material: " + (c.lesson || "No lesson material currently visible") + "; selected text: " + (c.selected || "None");
       const prompts = {
-        explain: "Act as my patient language tutor. Explain the current question and underlying grammar/vocabulary in simple steps. Give examples and common mistakes. Do not invent course facts.
-" + common,
-        tutorial: "Create a structured, beginner-friendly tutorial from the visible lesson material. Include learning goals, explanation, examples, a short recap, and a mini exercise with answers at the end. If material is missing, clearly say what you need.
-" + common,
-        practice: "Create five level-appropriate practice questions based on the current course and visible lesson. Mix question types, then put the answer key and explanations after the questions.
-" + common,
-        translate: "Help me understand and translate the selected text in the context of my current language course. Explain important words, grammar, pronunciation guidance, and a natural example.
-" + common
+        explain: "Act as my patient language tutor. Explain the current question and underlying grammar/vocabulary in simple steps. Give examples and common mistakes. Do not invent course facts.\n" + common,
+        tutorial: "Create a structured, beginner-friendly tutorial from the visible lesson material. Include learning goals, explanation, examples, a short recap, and a mini exercise with answers at the end. If material is missing, clearly say what you need.\n" + common,
+        practice: "Create five level-appropriate practice questions based on the current course and visible lesson. Mix question types, then put the answer key and explanations after the questions.\n" + common,
+        translate: "Help me understand and translate the selected text in the context of my current language course. Explain important words, grammar, pronunciation guidance, and a natural example.\n" + common
       };
-      return prompts[action] || ("Help me learn this material as a patient language tutor.
-" + common);
+      return prompts[action] || ("Help me learn this material as a patient language tutor.\n" + common);
     }
     if (page === "homepage.html") return "Give me a guided tour of Rainbow AI, then suggest a learning or building path using the tools available in this project.";
     return "Help me with this Rainbow project page.";
