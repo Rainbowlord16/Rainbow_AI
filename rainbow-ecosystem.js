@@ -37,7 +37,7 @@
   ask.type = "button";
   ask.textContent = "✦ Ask Rainbow";
   ask.addEventListener("click", () => window.RainbowBridge.openRainbow(buildPageContext("general"), page));
-  bar.appendChild(ask);\n  const account = document.createElement("a");\n  account.className = "rw-ecosystem-link";\n  account.href = pageUrl("auth.html");\n  account.textContent = "Sign in";\n  account.dataset.rwAccount = "1";\n  bar.appendChild(account);\n  try {\n    const token = localStorage.getItem("rainbow:account:session:v1");\n    if (token) fetch("https://rainbow-ai-accounts.herish-kondeti.workers.dev/auth/me", {headers:{Authorization:"Bearer "+token},cache:"no-store"})\n      .then(response => { if (response.ok) account.textContent = "My account"; else localStorage.removeItem("rainbow:account:session:v1"); })\n      .catch(() => {});\n  } catch (_) {}
+  bar.appendChild(ask);\n  const account = document.createElement("a");\n  account.className = "rw-ecosystem-link";\n  account.href = pageUrl("auth.html");\n  account.textContent = "Sign in";\n  account.dataset.rwAccount = "1";\n  bar.appendChild(account);\n  try {\n    const token = localStorage.getItem("rainbow:account:session:v1");\n    if (token) fetch("https://rainbow-ai-accounts.herish-kondeti.workers.dev/auth/me", {headers:{Authorization:"Bearer "+token},cache:"no-store"})\n      .then(response => { if (response.ok) account.textContent = "My account"; account.href = pageUrl("auth.html") + "?manage=1"; else localStorage.removeItem("rainbow:account:session:v1"); })\n      .catch(() => {});\n  } catch (_) {}
 
   function cleanText(node, limit=6000) {
     return String(node?.innerText || node?.textContent || "").replace(/\s+/g," ").trim().slice(0,limit);
