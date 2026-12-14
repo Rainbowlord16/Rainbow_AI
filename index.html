@@ -4059,6 +4059,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
             <div class="profile-summary"><span class="profile-avatar">R</span><div><strong id="profileDisplayName">Rainbow User</strong><div class="form-help" id="profileAccountEmail">Saved on this device</div></div></div>
             <button type="button" id="editProfileBtn" role="menuitem">Edit profile</button>
             <button type="button" id="profileSettingsBtn" role="menuitem">Profile settings</button>
+            <button type="button" id="accountSecurityMenuBtn" role="menuitem">Security &amp; sign-in</button>
           </div>
           <div class="sidebar-footer-actions">
             <button id="openProfileBtn" type="button" class="sidebar-nav-btn" title="Profile and profile settings" aria-label="Open profile"><span class="profile-avatar" aria-hidden="true">R</span><span class="sidebar-nav-btn-left hide-on-collapse">Profile</span></button>
@@ -8025,10 +8026,12 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
           syncAccountSettings();
           openModal("accountSettingsModal");
         });
-        $("#accountSecurityBtn")?.addEventListener("click", () => {
+        function openAccountSecurity() {
           const securityRoute = location.hostname === "rainbow-ai.pages.dev" ? "auth?manage=1" : "auth.html?manage=1";
           location.href = securityRoute;
-        });
+        }
+        $("#accountSecurityBtn")?.addEventListener("click", openAccountSecurity);
+        $("#accountSecurityMenuBtn")?.addEventListener("click", openAccountSecurity);
         $("#accountSettingsEditBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); });
         $("#accountSettingsEditNameBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); });
         $("#accountSettingsGreetingBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); $("#profileGreetingSelect")?.focus(); });
