@@ -4709,7 +4709,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
               <strong id="accountSettingsName">Rainbow User</strong>
               <span>Personal profile · <span id="accountSettingsEmail">Signed in locally</span></span>
             </div>
-            <button type="button" class="secondary-btn" id="accountSettingsEditBtn">Edit profile</button>
+            <div class="account-settings-identity-actions"><button type="button" class="secondary-btn" id="accountSecurityTopBtn">Security &amp; sign-in</button><button type="button" class="secondary-btn" id="accountSettingsEditBtn">Edit profile</button></div>
           </div>
           <div class="account-settings-section">
             <h3>Profile & personalization</h3>
@@ -7987,8 +7987,8 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
           event.preventDefault();
           event.stopPropagation();
           $("#profileMenu")?.classList.add("hidden");
-          syncProfile();
-          openModal("profileModal");
+          syncAccountSettings();
+          openModal("accountSettingsModal");
         });
 
         // Edit Account edits the user's name, greeting, and avatar.
@@ -8031,6 +8031,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
           location.href = securityRoute;
         }
         $("#accountSecurityBtn")?.addEventListener("click", openAccountSecurity);
+        $("#accountSecurityTopBtn")?.addEventListener("click", openAccountSecurity);
         $("#accountSecurityMenuBtn")?.addEventListener("click", openAccountSecurity);
         $("#accountSettingsEditBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); });
         $("#accountSettingsEditNameBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); });
