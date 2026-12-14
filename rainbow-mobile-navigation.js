@@ -9,8 +9,16 @@
 
   };
   icons.update = '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M18.4 15A7 7 0 0 1 6 17.5L4 12"/>';
+  function setActiveButton(button) {
+    document.querySelectorAll(".rw-mobile-tabbar button[data-section]").forEach(item => {
+      const active = item === button;
+      if (active) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+      item.tabIndex = active ? 0 : -1;
+    });
+  }
   function activate(action, button) {
-    document.querySelectorAll(".rw-mobile-tabbar button").forEach(item => item.setAttribute("aria-selected", String(item === button)));
+    setActiveButton(button);
     const click = selector => document.querySelector(selector)?.click();
     const sidebar = document.getElementById("sidebar");
     const shell = document.getElementById("appShell");
@@ -38,7 +46,7 @@
       nav.setAttribute("aria-label", "Main navigation");
       nav.innerHTML = [
         ["chat", "Chat"], ["history", "History"], ["tools", "Tools"], ["settings", "Settings"], ["update", "Update"]
-      ].map(([key, label]) => '<button type="button" data-section="' + key + '" aria-selected="' + (key === "chat") + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + '</svg><span>' + label + '</span></button>').join("");
+      ].map(([key, label]) => '<button type="button" data-section="' + key + '"' + (key === "chat" ? ' aria-current="page" tabindex="0"' : ' tabindex="-1"') + ' aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + '</svg><span>' + label + '</span></button>').join("");
       document.body.appendChild(nav);
     }
     if (nav.dataset.rwBound === "true") return;
@@ -46,6 +54,20 @@
     nav.addEventListener("click", event => {
       const button = event.target.closest("button[data-section]");
       if (button) activate(button.dataset.section, button);
+    });
+    nav.addEventListener("keydown", event => {
+      const buttons = Array.from(nav.querySelectorAll("button[data-section]"));
+      const current = buttons.indexOf(document.activeElement);
+      if (current < 0) return;
+      let next = current;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % buttons.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + buttons.length) % buttons.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      buttons[next].focus();
+      setActiveButton(buttons[next]);
     });
   }
   function sync() {
