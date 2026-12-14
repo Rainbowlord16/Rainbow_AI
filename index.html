@@ -5960,7 +5960,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
         // Emergency-safe profile entry point. Capture the click before optional
         // workspace modules can interfere with the regular button handler.
         document.addEventListener("click", event => {
-          const trigger = event.target instanceof Element ? event.target.closest("#openProfileBtn, #editProfileBtn") : null;
+          const trigger = event.target instanceof Element ? event.target.closest("#editProfileBtn") : null;
           if (!trigger) return;
           event.preventDefault();
           event.stopImmediatePropagation();
