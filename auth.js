@@ -5,7 +5,11 @@ const TOKEN_KEY="rainbow:account:session:v1";
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const nextRaw=params.get("next")||(location.hostname==="rainbow-ai.pages.dev"?"/":"./index.html");
-const next=nextRaw.startsWith("/")&&!nextRaw.startsWith("//")?nextRaw:("./"+nextRaw.replace(/^\.\//,""));
+const next=nextRaw.startsWith("/")&&!nextRaw.startsWith("//")
+ ? nextRaw
+ : (location.hostname==="rainbow-ai.pages.dev"
+    ? "/" + nextRaw.replace(/^\.\//,"").replace(/^index\.html$/,"")
+    : "./" + nextRaw.replace(/^\.\//,""));
 const isCloudflare=location.hostname==="rainbow-ai.pages.dev";
 const route=file=>isCloudflare?file.replace(/\.html$/,""):file;
 let mode="login",currentUser=null;
