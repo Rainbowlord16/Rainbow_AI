@@ -637,7 +637,7 @@ button,
   }
 }
 
-/* Duck Quack-style floating four-section dock, only on phones. */
+/* Floating four-section navigation dock, only on phones. */
 .rw-mobile-tabbar { display: none; }
 @media (max-width: 767px) {
   .rw-mobile-tabbar {
