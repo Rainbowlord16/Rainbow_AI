@@ -55,7 +55,7 @@
     stroke-linecap: round !important;
     stroke-linejoin: round !important;
   }
-  body > .rw-mobile-tabbar > button[aria-selected="true"] {
+  body > .rw-mobile-tabbar > button[aria-current="page"] {
     color: var(--text-primary, #fff) !important;
     background: var(--bg-surface-2, rgba(255,255,255,.09)) !important;
   }
