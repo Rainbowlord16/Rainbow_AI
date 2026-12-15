@@ -30,30 +30,42 @@ The main workspace includes:
 - Rainbow Hub tools such as File Hub, FlowForge, Code Arena, Rainbow Simulator, StoryWorld, API Playground, Focus Mode, and Personal Dashboard.
 - TruthLens interface for evidence review, with backend availability clearly indicated.
 
-### Model backend
+### Model backend and stable Colab gateway
 
-The frontend talks to a configured gateway. The included `adapter_chat.py` is an optional FastAPI adapter for a llama.cpp server:
+The main workspace uses the stable Cloudflare Worker gateway:
 
-- Frontend-compatible route: `POST /call/predict`
-- Adapter health route: `GET /`
-- Default llama.cpp completion endpoint: `http://127.0.0.1:8081/completion`
-- Default llama.cpp health endpoint: `http://127.0.0.1:8081/health`
+- Public gateway: `https://holy-mode-e139.herish-kondeti.workers.dev`
+- Inference route: `POST /call/predict`
+- Health route: `GET /health`
+- Colab runs llama.cpp on port `8081` and the FastAPI adapter on port `8000`.
+- Cloudflare KV stores the current Quick Tunnel origin under `BACKEND_URL`; the browser never needs the temporary `trycloudflare.com` address.
 
-Install the Python dependencies in your own environment:
+The Worker source is maintained in [`backend/worker.js`](backend/worker.js). Its KV binding is named `BACKEND_CONFIG`. The authenticated update endpoint is `PUT /_admin/backend-url`; it accepts only HTTPS Cloudflare Quick Tunnel origins and requires the Worker secret `BACKEND_UPDATE_TOKEN`.
 
-```bash
-python -m pip install fastapi uvicorn requests pydantic
+**One-time security setup**
+
+1. In Cloudflare, open Workers & Pages → `holy-mode-e139` → Settings → Variables and Secrets. Add a secret named `BACKEND_UPDATE_TOKEN`.
+2. Generate a random value locally (for example, with Python's `secrets.token_urlsafe(32)`). Do not commit it or paste it into source code.
+3. Add the exact same value as a Colab Secret named `RAINBOW_BACKEND_UPDATE_TOKEN`, with notebook access enabled.
+4. The Worker already has its `BACKEND_CONFIG` KV binding. Do not remove it.
+
+**Starting Colab**
+
+After the Colab runtime has access to the model and llama.cpp binary, expose the Colab secret to the launcher and run:
+
+```python
+from google.colab import userdata
+import os
+
+os.environ["RAINBOW_BACKEND_UPDATE_TOKEN"] = userdata.get("RAINBOW_BACKEND_UPDATE_TOKEN")
+!bash /content/Rainbow_AI/backend/start_colab.sh
 ```
 
-Start the adapter after your llama.cpp server is running:
+The launcher starts or reuses llama.cpp, starts FastAPI, creates a Quick Tunnel, and securely updates the stable Worker gateway. On later Colab restarts, repeat the launch cell. The frontend URL and its saved gateway setting stay unchanged.
 
-```bash
-python adapter_chat.py
-```
+The optional legacy `adapter_chat.py` remains separate. The maintained launcher uses `backend/rainbow_fastapi.py`, whose health route is `GET /health` and whose frontend-compatible inference route is `POST /call/predict`.
 
-The adapter listens on port `8000` by default. Configure the frontend gateway URL to the reachable adapter endpoint. If the model server or tunnel is offline, AI requests cannot complete; the static tools and local page features can still be used.
-
-**Important:** this repository does not include a running hosted model, a live tunnel, or inference credentials. Do not put private API keys or backend secrets in browser JavaScript. Configure allowed browser origins with the `RAINBOW_ALLOWED_ORIGINS` environment variable when hosting the adapter.
+Never put the update token or any Cloudflare API token in browser JavaScript, GitHub files, or notebook output. If the Colab runtime is stopped, the public gateway remains stable but inference is unavailable until the launcher reconnects it.
 
 ## Local data and file handling
 
