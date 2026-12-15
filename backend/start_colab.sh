@@ -20,6 +20,13 @@ API_FILE="${RAINBOW_API_FILE:-$REPO_DIR/backend/rainbow_fastapi.py}"
 API_LOG="$ROOT/rainbow_fastapi.log"
 LLAMA_LOG="$ROOT/llama_server.log"
 TUNNEL_LOG="$ROOT/cloudflared.log"
+PUBLIC_GATEWAY="${RAINBOW_PUBLIC_GATEWAY_URL:-https://holy-mode-e139.herish-kondeti.workers.dev}"
+UPDATE_TOKEN="${RAINBOW_BACKEND_UPDATE_TOKEN:-}"
+
+if [[ -z "$UPDATE_TOKEN" ]]; then
+  echo "ERROR: Set Colab secret RAINBOW_BACKEND_UPDATE_TOKEN before starting the backend."
+  exit 6
+fi
 
 if [[ ! -f "$MODEL" ]]; then echo "ERROR: GGUF model not found: $MODEL"; exit 2; fi
 if [[ ! -x "$LLAMA_BIN" ]]; then echo "ERROR: llama-server not executable: $LLAMA_BIN"; exit 2; fi
@@ -27,7 +34,7 @@ if [[ ! -f "$API_FILE" ]]; then echo "ERROR: FastAPI file not found: $API_FILE";
 
 export LD_LIBRARY_PATH="$LLAMA_LIB:/usr/local/cuda/lib64:/usr/local/cuda/compat:${LD_LIBRARY_PATH:-}"
 export LLAMA_COMPLETION_URL="http://127.0.0.1:8081/completion"
-export RAINBOW_ALLOWED_ORIGINS="${RAINBOW_ALLOWED_ORIGINS:-https://rainbowlord16.github.io,http://localhost:5500,http://127.0.0.1:5500}"
+export RAINBOW_ALLOWED_ORIGINS="${RAINBOW_ALLOWED_ORIGINS:-https://rainbow-ai.pages.dev,https://rainbowlord16.github.io,http://localhost:5500,http://127.0.0.1:5500}"
 
 if ! curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1; then
   pkill -f "$LLAMA_BIN" 2>/dev/null || true
@@ -69,8 +76,16 @@ for i in $(seq 1 60); do
 done
 if [[ -z "$URL" ]]; then echo "ERROR: Tunnel URL not detected. See $TUNNEL_LOG"; exit 5; fi
 echo "$URL" > "$ROOT/rainbow_gateway_url.txt"
+
+echo "Updating stable Rainbow AI gateway..."
+curl -fsS -X PUT "$PUBLIC_GATEWAY/_admin/backend-url" \
+  -H "Authorization: Bearer $UPDATE_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data-binary "{\"url\":\"$URL\"}" \
+  || { echo "ERROR: Stable gateway update failed. Check BACKEND_UPDATE_TOKEN and Worker KV binding."; exit 7; }
 echo
-echo "RAINBOW_GATEWAY_URL=$URL"
+echo "RAINBOW_GATEWAY_URL=$PUBLIC_GATEWAY"
+echo "COLAB_QUICK_TUNNEL_URL=$URL"
 echo "HEALTH_URL=$URL/health"
 echo "FASTAPI_URL=$URL/call/predict"
 echo "Gateway URL is written to $ROOT/rainbow_gateway_url.txt"
