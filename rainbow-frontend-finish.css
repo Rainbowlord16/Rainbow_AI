@@ -165,3 +165,106 @@ body > nav.rw-mobile-tabbar button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* THEME SURFACE ISOLATION
+   Every theme owns its surfaces through the shared tokens. Do not leave code
+   panes, cards, dialogs, or nested controls pinned to the default dark palette. */
+html[data-theme], body[data-theme], [data-theme] {
+  color-scheme: light;
+}
+html[data-theme="dark"], html[data-theme="midnight"],
+html[data-theme="oled"], html[data-theme="deep-charcoal"] {
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-code: #f1f4fa;
+  --bg-code-header: #e7ecf5;
+  --bg-user-bubble: #e7edfe;
+  --bg-ai-bubble: transparent;
+  --bg-glass: rgba(255,255,255,.92);
+  --bg-modal-backdrop: rgba(30,41,59,.32);
+  --shadow-xs: 0 1px 2px rgba(15,23,42,.05);
+  --shadow-sm: 0 4px 12px rgba(15,23,42,.07);
+  --shadow-md: 0 8px 24px rgba(15,23,42,.10);
+  --shadow-lg: 0 18px 48px rgba(15,23,42,.14);
+}
+
+/* Components use the active palette rather than carrying their own dark fill. */
+#appShell .sidebar,
+#appShell .sidebar-footer,
+#appShell .workspace-header,
+#appShell .chat-scroll-container,
+#appShell .composer-region {
+  color: var(--text-primary);
+}
+#appShell .sidebar,
+#appShell .sidebar-footer { background-color: var(--bg-sidebar); }
+#appShell .workspace-header { background-color: var(--bg-app); }
+#appShell .composer-box,
+#appShell .sidebar-search-input,
+#appShell .gateway-status-bar,
+#appShell .kbd-badge,
+#appShell .filter-pill.active,
+#appShell .chat-item.active {
+  background-color: var(--bg-surface-1);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+#appShell .starter-card,
+#appShell .prompt-template-card,
+#appShell .modal-dialog,
+#appShell .modal-panel,
+#appShell .dropdown-menu,
+#appShell .popover,
+#appShell [role="menu"] {
+  background-color: var(--bg-surface-1);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+#appShell .message-content pre,
+#appShell .message-content pre code,
+#appShell .code-block,
+#appShell .code-block-header {
+  background: var(--bg-code);
+  color: var(--text-primary);
+}
+#appShell .message-content pre,
+#appShell .code-block {
+  border-color: var(--border-default);
+}
+#appShell .message-content :not(pre) > code {
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+#appShell input,
+#appShell textarea,
+#appShell select {
+  color: var(--text-primary);
+}
+#appShell input::placeholder,
+#appShell textarea::placeholder {
+  color: var(--text-muted);
+}
+#appShell .sidebar-nav-btn,
+#appShell .chat-item,
+#appShell .filter-pill,
+#appShell .message-actions,
+#appShell .composer-toolbar {
+  color: var(--text-secondary);
+}
+#appShell .sidebar-nav-btn:hover,
+#appShell .chat-item:hover,
+#appShell .filter-pill:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+/* Remove third-party syntax highlighter's fixed GitHub-dark canvas. */
+#appShell .hljs,
+#appShell pre code.hljs {
+  background: var(--bg-code) !important;
+  color: var(--text-primary);
+}
