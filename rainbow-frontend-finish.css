@@ -167,104 +167,104 @@ body > nav.rw-mobile-tabbar button:focus-visible {
 }
 
 
-/* THEME SURFACE ISOLATION
-   Every theme owns its surfaces through the shared tokens. Do not leave code
-   panes, cards, dialogs, or nested controls pinned to the default dark palette. */
-html[data-theme], body[data-theme], [data-theme] {
-  color-scheme: light;
-}
-html[data-theme="dark"], html[data-theme="midnight"],
-html[data-theme="oled"], html[data-theme="deep-charcoal"] {
+
+/* Complete palettes for every selectable Rainbow theme.
+   The theme picker uses these exact data-theme values. */
+html[data-theme="aurora"] {
   color-scheme: dark;
+  --bg-app:#101a20; --bg-sidebar:#14242a; --bg-surface-1:#1b3034;
+  --bg-surface-2:#223c3d; --bg-surface-3:#2d4b49;
+  --bg-surface-hover:rgba(139,235,198,.09); --bg-surface-active:rgba(139,235,198,.14);
+  --bg-glass:rgba(20,36,42,.9); --bg-modal-backdrop:rgba(5,17,19,.7);
+  --bg-code:#14272a; --bg-code-header:#1b3435;
+  --bg-user-bubble:#25463f; --bg-ai-bubble:transparent;
+  --text-primary:#effff7; --text-secondary:#c0e2d3; --text-muted:#91b8a8; --text-disabled:#668879; --text-inverse:#10201b;
+  --border-subtle:rgba(164,255,215,.09); --border-default:rgba(164,255,215,.16); --border-strong:rgba(164,255,215,.27);
+  --accent-primary:#68e6b5; --accent-primary-hover:#8af2c9; --accent-secondary:#8ecbff;
+  --accent-soft:rgba(104,230,181,.15); --accent-glow:rgba(104,230,181,.3); --border-accent:rgba(104,230,181,.48);
 }
-html[data-theme="light"] {
+html[data-theme="nebula"] {
+  color-scheme: dark;
+  --bg-app:#171326; --bg-sidebar:#201934; --bg-surface-1:#29203d;
+  --bg-surface-2:#35294d; --bg-surface-3:#44345f;
+  --bg-surface-hover:rgba(205,160,255,.09); --bg-surface-active:rgba(205,160,255,.15);
+  --bg-glass:rgba(32,25,52,.91); --bg-modal-backdrop:rgba(10,6,20,.72);
+  --bg-code:#211a32; --bg-code-header:#2d2342;
+  --bg-user-bubble:#40305c; --bg-ai-bubble:transparent;
+  --text-primary:#fbf5ff; --text-secondary:#d9c9ef; --text-muted:#ad99c8; --text-disabled:#78678f; --text-inverse:#21152d;
+  --border-subtle:rgba(218,185,255,.09); --border-default:rgba(218,185,255,.17); --border-strong:rgba(218,185,255,.28);
+  --accent-primary:#c49aff; --accent-primary-hover:#d6baff; --accent-secondary:#82caff;
+  --accent-soft:rgba(196,154,255,.16); --accent-glow:rgba(196,154,255,.32); --border-accent:rgba(196,154,255,.48);
+}
+html[data-theme="sakura"] {
   color-scheme: light;
-  --bg-code: #f1f4fa;
-  --bg-code-header: #e7ecf5;
-  --bg-user-bubble: #e7edfe;
-  --bg-ai-bubble: transparent;
-  --bg-glass: rgba(255,255,255,.92);
-  --bg-modal-backdrop: rgba(30,41,59,.32);
-  --shadow-xs: 0 1px 2px rgba(15,23,42,.05);
-  --shadow-sm: 0 4px 12px rgba(15,23,42,.07);
-  --shadow-md: 0 8px 24px rgba(15,23,42,.10);
-  --shadow-lg: 0 18px 48px rgba(15,23,42,.14);
+  --bg-app:#fff5f8; --bg-sidebar:#fbeaf0; --bg-surface-1:#fffafd;
+  --bg-surface-2:#f8e8ef; --bg-surface-3:#f1d9e4;
+  --bg-surface-hover:rgba(151,55,99,.06); --bg-surface-active:rgba(151,55,99,.1);
+  --bg-glass:rgba(255,250,253,.9); --bg-modal-backdrop:rgba(74,32,51,.3);
+  --bg-code:#f5eaf0; --bg-code-header:#eddae4;
+  --bg-user-bubble:#f6dce8; --bg-ai-bubble:transparent;
+  --text-primary:#3d2431; --text-secondary:#654354; --text-muted:#8e6c7c; --text-disabled:#b99eaa; --text-inverse:#fffafd;
+  --border-subtle:rgba(91,42,64,.08); --border-default:rgba(91,42,64,.14); --border-strong:rgba(91,42,64,.24);
+  --accent-primary:#d65b91; --accent-primary-hover:#bd477d; --accent-secondary:#9874d8;
+  --accent-soft:rgba(214,91,145,.14); --accent-glow:rgba(214,91,145,.25); --border-accent:rgba(214,91,145,.44);
+}
+html[data-theme="forest"] {
+  color-scheme: dark;
+  --bg-app:#101a16; --bg-sidebar:#17241d; --bg-surface-1:#1e3026;
+  --bg-surface-2:#293d30; --bg-surface-3:#354d3b;
+  --bg-surface-hover:rgba(167,214,143,.08); --bg-surface-active:rgba(167,214,143,.14);
+  --bg-glass:rgba(23,36,29,.92); --bg-modal-backdrop:rgba(5,14,9,.72);
+  --bg-code:#17271e; --bg-code-header:#203327;
+  --bg-user-bubble:#304b36; --bg-ai-bubble:transparent;
+  --text-primary:#f2f8ed; --text-secondary:#c9d9c0; --text-muted:#9db293; --text-disabled:#6e8567; --text-inverse:#152018;
+  --border-subtle:rgba(190,224,168,.08); --border-default:rgba(190,224,168,.15); --border-strong:rgba(190,224,168,.25);
+  --accent-primary:#a5d779; --accent-primary-hover:#bce994; --accent-secondary:#e2c77d;
+  --accent-soft:rgba(165,215,121,.15); --accent-glow:rgba(165,215,121,.28); --border-accent:rgba(165,215,121,.45);
+}
+html[data-theme="ember"] {
+  color-scheme: dark;
+  --bg-app:#211512; --bg-sidebar:#2b1b17; --bg-surface-1:#39231d;
+  --bg-surface-2:#4a2b22; --bg-surface-3:#5b3528;
+  --bg-surface-hover:rgba(255,174,112,.08); --bg-surface-active:rgba(255,174,112,.14);
+  --bg-glass:rgba(43,27,23,.92); --bg-modal-backdrop:rgba(17,7,4,.72);
+  --bg-code:#2b1b17; --bg-code-header:#39231d;
+  --bg-user-bubble:#5a3025; --bg-ai-bubble:transparent;
+  --text-primary:#fff5ed; --text-secondary:#f0d0bd; --text-muted:#c49b84; --text-disabled:#8f6b5a; --text-inverse:#281710;
+  --border-subtle:rgba(255,202,163,.08); --border-default:rgba(255,202,163,.15); --border-strong:rgba(255,202,163,.25);
+  --accent-primary:#ffad70; --accent-primary-hover:#ffc08f; --accent-secondary:#ff7894;
+  --accent-soft:rgba(255,173,112,.15); --accent-glow:rgba(255,173,112,.3); --border-accent:rgba(255,173,112,.46);
+}
+html[data-theme="arctic"] {
+  color-scheme: light;
+  --bg-app:#edf7fc; --bg-sidebar:#e1f0f8; --bg-surface-1:#f9fdff;
+  --bg-surface-2:#e8f4fa; --bg-surface-3:#d8ebf5;
+  --bg-surface-hover:rgba(30,105,143,.06); --bg-surface-active:rgba(30,105,143,.1);
+  --bg-glass:rgba(249,253,255,.9); --bg-modal-backdrop:rgba(24,63,84,.3);
+  --bg-code:#e5f1f7; --bg-code-header:#d7e9f2;
+  --bg-user-bubble:#d9edf8; --bg-ai-bubble:transparent;
+  --text-primary:#173447; --text-secondary:#35576b; --text-muted:#648295; --text-disabled:#91aab7; --text-inverse:#f9fdff;
+  --border-subtle:rgba(30,76,101,.08); --border-default:rgba(30,76,101,.14); --border-strong:rgba(30,76,101,.23);
+  --accent-primary:#278fbd; --accent-primary-hover:#167ba9; --accent-secondary:#6c86d9;
+  --accent-soft:rgba(39,143,189,.14); --accent-glow:rgba(39,143,189,.24); --border-accent:rgba(39,143,189,.42);
 }
 
-/* Components use the active palette rather than carrying their own dark fill. */
-#appShell .sidebar,
-#appShell .sidebar-footer,
-#appShell .workspace-header,
-#appShell .chat-scroll-container,
-#appShell .composer-region {
-  color: var(--text-primary);
+/* Light palettes use light syntax/code surfaces too, never a stray dark rectangle. */
+html[data-theme="light"], html[data-theme="sakura"], html[data-theme="arctic"] {
+  --bg-code:var(--bg-surface-2);
+  --bg-code-header:var(--bg-surface-3);
 }
-#appShell .sidebar,
-#appShell .sidebar-footer { background-color: var(--bg-sidebar); }
-#appShell .workspace-header { background-color: var(--bg-app); }
-#appShell .composer-box,
-#appShell .sidebar-search-input,
-#appShell .gateway-status-bar,
-#appShell .kbd-badge,
-#appShell .filter-pill.active,
-#appShell .chat-item.active {
-  background-color: var(--bg-surface-1);
-  color: var(--text-primary);
-  border-color: var(--border-default);
-}
-#appShell .starter-card,
-#appShell .prompt-template-card,
-#appShell .modal-dialog,
-#appShell .modal-panel,
-#appShell .dropdown-menu,
-#appShell .popover,
-#appShell [role="menu"] {
-  background-color: var(--bg-surface-1);
-  color: var(--text-primary);
-  border-color: var(--border-default);
+html[data-theme="dark"], html[data-theme="midnight"], html[data-theme="aurora"],
+html[data-theme="nebula"], html[data-theme="forest"], html[data-theme="ember"] {
+  color-scheme:dark;
 }
 #appShell .message-content pre,
 #appShell .message-content pre code,
 #appShell .code-block,
-#appShell .code-block-header {
-  background: var(--bg-code);
-  color: var(--text-primary);
+#appShell .code-block-header,
+#appShell pre code.hljs {
+  background-color:var(--bg-code) !important;
+  color:var(--text-primary);
 }
 #appShell .message-content pre,
-#appShell .code-block {
-  border-color: var(--border-default);
-}
-#appShell .message-content :not(pre) > code {
-  background: var(--bg-surface-2);
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
-}
-#appShell input,
-#appShell textarea,
-#appShell select {
-  color: var(--text-primary);
-}
-#appShell input::placeholder,
-#appShell textarea::placeholder {
-  color: var(--text-muted);
-}
-#appShell .sidebar-nav-btn,
-#appShell .chat-item,
-#appShell .filter-pill,
-#appShell .message-actions,
-#appShell .composer-toolbar {
-  color: var(--text-secondary);
-}
-#appShell .sidebar-nav-btn:hover,
-#appShell .chat-item:hover,
-#appShell .filter-pill:hover {
-  background: var(--bg-surface-hover);
-  color: var(--text-primary);
-}
-
-/* Remove third-party syntax highlighter's fixed GitHub-dark canvas. */
-#appShell .hljs,
-#appShell pre code.hljs {
-  background: var(--bg-code) !important;
-  color: var(--text-primary);
-}
+#appShell .code-block { border-color:var(--border-default); }
