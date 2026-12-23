@@ -268,3 +268,26 @@ html[data-theme="nebula"], html[data-theme="forest"], html[data-theme="ember"] {
 }
 #appShell .message-content pre,
 #appShell .code-block { border-color:var(--border-default); }
+
+
+/* Theme-token repair for extension controls that previously fell back to
+   hard-coded dark --panel/--panel2 values on non-default themes. */
+html[data-theme] #rwWorkspaceLauncher,
+html[data-theme] #rwCustomizeNavBtn {
+  background: var(--bg-surface-2) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+  box-shadow: none !important;
+}
+html[data-theme] #rwWorkspaceLauncher:hover,
+html[data-theme] #rwCustomizeNavBtn:hover {
+  background: var(--bg-surface-3) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+html[data-theme] .ai-accuracy-notice {
+  background: var(--bg-surface-1) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-default) !important;
+  box-shadow: none !important;
+}
