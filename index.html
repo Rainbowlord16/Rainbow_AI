@@ -24,6 +24,16 @@
 <style id="rw-auth-gate-style">.rw-auth-pending body{visibility:hidden}.rw-auth-error{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#080a12;color:#f8fafc;font:14px/1.5 Inter,system-ui,sans-serif;text-align:center}.rw-auth-error button{margin-top:14px;padding:11px 18px;border:0;border-radius:12px;background:#dbeafe;color:#111827;font-weight:700;cursor:pointer}</style>
 <script>
 (() => {
+  const path = location.pathname;
+  if (/\/index\.html$/i.test(path)) {
+    const cleanPath = path.replace(/index\.html$/i, "");
+    location.replace(cleanPath + location.search + location.hash);
+  }
+})();
+</script>
+
+<script>
+(() => {
   const key="rainbow:account:session:v1";
   const api="https://rainbow-ai-accounts.herish-kondeti.workers.dev";
   const cloud=location.hostname==="rainbow-ai.pages.dev";
