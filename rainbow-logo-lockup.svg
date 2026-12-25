@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 300" role="img" aria-labelledby="t d">
-<title id="t">Rainbow AI</title><desc id="d">Glossy rainbow arch icon and Rainbow AI wordmark.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 300" role="img" aria-labelledby="title desc">
+<title id="title">Rainbow AI</title><desc id="desc">Original glossy rainbow arch and Rainbow AI wordmark.</desc>
 <defs>
- <linearGradient id="spectrum" x1="5%" y1="72%" x2="96%" y2="25%">
-  <stop offset="0" stop-color="#ff168f"/><stop offset=".16" stop-color="#bd19ed"/><stop offset=".32" stop-color="#183cff"/><stop offset=".48" stop-color="#00cfff"/><stop offset=".64" stop-color="#19e65b"/><stop offset=".8" stop-color="#e8f500"/><stop offset="1" stop-color="#ff3b12"/>
- </linearGradient>
- <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="rainbow" x1="8%" y1="78%" x2="92%" y2="22%"><stop offset="0" stop-color="#ec168d"/><stop offset=".16" stop-color="#a52cff"/><stop offset=".32" stop-color="#2457ff"/><stop offset=".48" stop-color="#00c8f4"/><stop offset=".63" stop-color="#13dc70"/><stop offset=".79" stop-color="#f4e52a"/><stop offset=".91" stop-color="#ff9227"/><stop offset="1" stop-color="#f51c55"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".82"/><stop offset=".28" stop-color="#fff" stop-opacity=".3"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<g transform="translate(0 22) scale(.68 1)">
-<path d="M28 216C28 82 111 18 230 18s202 64 202 198c0 10-7 17-17 17h-48c-10 0-17-7-17-17 0-86-44-135-120-135s-120 49-120 135c0 10-7 17-17 17H45c-10 0-17-7-17-17Z" fill="url(#spectrum)"/>
-<path d="M38 205C43 91 119 29 230 29s187 62 192 176" fill="none" stroke="url(#gloss)" stroke-width="12" stroke-linecap="round"/>
-<path d="M38 211C38 87 115 25 230 25s192 62 192 186" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(5 10) scale(.68 .94)">
+<path d="M62 266C40 266 30 250 30 226C30 98 116 22 230 22s200 76 200 204c0 24-10 40-32 40h-44c-19 0-29-12-29-31v-35h-29c-12 0-20-7-25-20-15-43-37-65-71-65s-56 22-71 65c-5 13-13 20-25 20h-29v35c0 19-10 31-29 31Z" fill="url(#rainbow)" stroke="#fff" stroke-opacity=".34" stroke-width="3"/>
+<path d="M43 218C45 103 123 39 230 39s185 64 187 179" fill="none" stroke="url(#shine)" stroke-width="15" stroke-linecap="round"/>
+<path d="M55 221C58 118 128 52 230 52s172 66 175 169" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
 </g>
-<text x="350" y="205" fill="#f8faff" font-family="Outfit,Montserrat,Arial,sans-serif" font-size="158" font-weight="750" letter-spacing="-8">Rainbow AI</text>
+<text x="365" y="203" fill="#f8faff" font-family="Outfit,Montserrat,Arial,sans-serif" font-size="154" font-weight="760" letter-spacing="-7">Rainbow AI</text>
 </svg>
