@@ -11,5 +11,5 @@
 <path d="M38 205C43 91 119 29 230 29s187 62 192 176" fill="none" stroke="url(#gloss)" stroke-width="12" stroke-linecap="round"/>
 <path d="M38 211C38 87 115 25 230 25s192 62 192 186" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
 </g>
-<text x="350" y="205" fill="#07172f" font-family="Outfit,Montserrat,Arial,sans-serif" font-size="158" font-weight="750" letter-spacing="-8">Rainbow AI</text>
+<text x="350" y="205" fill="#f8faff" font-family="Outfit,Montserrat,Arial,sans-serif" font-size="158" font-weight="750" letter-spacing="-8">Rainbow AI</text>
 </svg>
