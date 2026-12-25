@@ -95,7 +95,7 @@ A local server is recommended over opening files directly with `file://`, especi
 
 ## Branding
 
-The approved PNG icon assets are `icon-dark.png`, `icon-light.png`, and `icon-transparent.png`. Use the dark/light variants where the surrounding theme requires contrast, and use the transparent variant when a background-independent icon is needed. Keep these filenames and their paths intact when moving or deploying the pages. `icon-new.png` is obsolete and must not be referenced or reintroduced.
+The primary website brand mark is `rainbow-logo-polished.svg`, a clean transparent vector version used across the portal, workspace, authentication, page favicons, and installed-app manifest. The site-wide brand typography is Outfit, loaded from Google Fonts with system fallbacks. The legacy PNG icon files remain in the repository for compatibility, but new website surfaces should use the polished SVG mark. `icon-new.png` is obsolete and must not be referenced or reintroduced.
 
 ## Rainbow AI assistance across the ecosystem
 
