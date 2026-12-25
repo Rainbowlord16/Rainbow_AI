@@ -10,9 +10,9 @@
   "theme_color": "#0b0c10",
   "icons": [
     {
-      "src": "./rainbow-logo-polished.svg",
+      "src": "./icon-light.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
