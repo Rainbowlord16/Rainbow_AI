@@ -6482,6 +6482,60 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             const bubble=document.createElement("div");bubble.className="message-bubble";const content=document.createElement("div");content.className="message-content";
             if(message.role==="assistant"&&typeof window.marked?.parse==="function"&&typeof window.DOMPurify?.sanitize==="function")content.innerHTML=window.DOMPurify.sanitize(window.marked.parse(String(message.content||"")));else content.textContent=String(message.content||"");
             content.querySelectorAll("pre code.language-mermaid").forEach(code=>{const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.diagramReady)return;pre.parentElement.dataset.diagramReady="1";const button=document.createElement("button");button.type="button";button.className="message-action-btn";button.textContent="Render diagram";button.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Mermaid diagram preview";frame.setAttribute("sandbox","allow-scripts");frame.style.cssText="width:100%;min-height:260px;border:1px solid var(--border-default);border-radius:10px;background:white;margin-top:8px";const encoded=encodeURIComponent(code.textContent||"");frame.srcdoc=`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></scr${"ipt"}></head><body><pre class="mermaid" id="diagram"></pre><script>mermaid.initialize({startOnLoad:false,securityLevel:"strict"});document.getElementById("diagram").textContent=decodeURIComponent("${encoded}");mermaid.run();</scr${"ipt"}>
+
+<style id="rainbow-original-logo-final-sizing">
+/* The original Rainbow arch is a wide bridge-shaped mark, not a generic semicircle. */
+#appShell:not(.sidebar-collapsed) .sidebar-header,
+#appShell:not(.sidebar-collapsed) .sidebar-header .brand-logo-btn{
+  min-height:86px!important;height:86px!important;
+}
+#appShell:not(.sidebar-collapsed) .sidebar-header .brand-logo-btn{
+  width:auto!important;max-width:calc(100% - 52px)!important;flex:1 1 auto!important;
+  padding:5px 2px!important;overflow:visible!important;
+}
+#appShell:not(.sidebar-collapsed) .sidebar-header .brand-icon{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;max-width:260px!important;height:78px!important;min-height:78px!important;
+  flex:1 1 260px!important;overflow:visible!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#appShell:not(.sidebar-collapsed) .sidebar-header .brand-logo-lockup{
+  display:block!important;width:100%!important;max-width:260px!important;height:78px!important;
+  max-height:78px!important;object-fit:contain!important;object-position:left center!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+}
+#appShell:not(.sidebar-collapsed) .sidebar-header .brand-logo-mark{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-btn{
+  width:54px!important;min-width:54px!important;max-width:54px!important;
+  height:58px!important;min-height:58px!important;padding:0!important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-icon{
+  width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+  flex:0 0 52px!important;overflow:visible!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{
+  display:block!important;width:52px!important;height:52px!important;max-width:52px!important;
+  max-height:52px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important;
+  transform:none!important;border-radius:0!important;
+}
+.welcome-prism-badge{
+  display:grid!important;place-items:center!important;width:104px!important;height:82px!important;
+  min-width:104px!important;min-height:82px!important;flex:0 0 104px!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;-webkit-mask-image:none!important;
+}
+.welcome-prism-badge>.welcome-logo-image{
+  display:block!important;width:94px!important;height:76px!important;max-width:94px!important;
+  max-height:76px!important;object-fit:contain!important;object-position:center!important;
+  border-radius:0!important;opacity:1!important;visibility:visible!important;transform:none!important;
+}
+@media(max-width:600px){
+ .welcome-prism-badge{width:90px!important;height:72px!important;min-width:90px!important;min-height:72px!important;flex-basis:90px!important}
+ .welcome-prism-badge>.welcome-logo-image{width:84px!important;height:66px!important;max-width:84px!important;max-height:66px!important}
+}
+</style>
 </body></html>`;pre.parentElement.appendChild(frame);button.disabled=true;button.textContent="Diagram preview";});pre.parentElement.insertBefore(button,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.copyReady)return;pre.parentElement.dataset.copyReady="1";const copyCode=document.createElement("button");copyCode.type="button";copyCode.className="message-action-btn";copyCode.textContent="Copy code";copyCode.title="Copy this code block";copyCode.setAttribute("aria-label","Copy code block");copyCode.addEventListener("click",async()=>{try{await copyTextToClipboard(code.textContent||"");copyCode.textContent="Copied";notify("Code copied.");setTimeout(()=>{if(copyCode.isConnected)copyCode.textContent="Copy code";},1600);}catch{notify("Clipboard access was blocked. Check your browser permissions and try again.");}});pre.parentElement.insertBefore(copyCode,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const cls=code.className||"",match=cls.match(/language-([a-z0-9_+-]+)/i),lang=(match?.[1]||"").toLowerCase();if(!["html","javascript","js"].includes(lang))return;const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.labReady)return;pre.parentElement.dataset.labReady="1";const run=document.createElement("button");run.type="button";run.className="message-action-btn";run.textContent="Run in sandbox";run.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Sandboxed code preview";frame.setAttribute("sandbox","allow-scripts");frame.style.cssText="width:100%;height:280px;border:1px solid var(--border-default);border-radius:10px;background:white;margin-top:8px";const source=code.textContent||"";frame.srcdoc=lang==="html"?source:"<!doctype html><html><body><pre id='out'></pre><script>const old=console.log;console.log=(...a)=>{document.getElementById('out').textContent+=a.join(' ')+String.fromCharCode(10);old(...a)};</scr"+"ipt><script>"+source.split("<"+"/"+"script").join("<"+String.fromCharCode(92)+"/script")+"</scr"+"ipt></body></html>";pre.parentElement.appendChild(frame);run.disabled=true;run.textContent="Preview running";});pre.parentElement.insertBefore(run,pre);});
