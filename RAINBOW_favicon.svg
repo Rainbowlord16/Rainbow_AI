@@ -1,20 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Rainbow logo">
-  <defs>
-    <linearGradient id="rainbow" x1="12" y1="64" x2="116" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ec4899"/>
-      <stop offset=".25" stop-color="#8b5cf6"/>
-      <stop offset=".5" stop-color="#3b82f6"/>
-      <stop offset=".75" stop-color="#10b981"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="crown" x1="42" y1="28" x2="86" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3b82f6"/>
-      <stop offset=".52" stop-color="#a855f7"/>
-      <stop offset="1" stop-color="#f43f5e"/>
-    </linearGradient>
-  </defs>
-  <path d="M16 106 C16 31 112 31 112 106" fill="none" stroke="url(#rainbow)" stroke-width="13" stroke-linecap="round"/>
-  <path d="M36 106 C36 61 92 61 92 106" fill="none" stroke="url(#rainbow)" stroke-width="10" stroke-linecap="round"/>
-  <path d="M45 50 L64 23 L83 50" fill="none" stroke="url(#crown)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="64" cy="15" r="4.5" fill="#f59e0b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Rainbow AI">
+<defs><linearGradient id="s" x1="5%" y1="72%" x2="96%" y2="25%"><stop offset="0" stop-color="#ff168f"/><stop offset=".16" stop-color="#bd19ed"/><stop offset=".32" stop-color="#183cff"/><stop offset=".48" stop-color="#00cfff"/><stop offset=".64" stop-color="#19e65b"/><stop offset=".8" stop-color="#e8f500"/><stop offset="1" stop-color="#ff3b12"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M20 202C20 77 68 25 128 25s108 52 108 177c0 12-8 20-20 20h-22c-12 0-20-8-20-20 0-73-15-113-46-113s-46 40-46 113c0 12-8 20-20 20H40c-12 0-20-8-20-20Z" fill="url(#s)"/>
+<path d="M27 192C32 86 74 34 128 34s96 52 101 158" fill="none" stroke="url(#h)" stroke-width="8" stroke-linecap="round"/>
 </svg>
