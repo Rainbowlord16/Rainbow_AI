@@ -3599,6 +3599,40 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
       @media(max-width:420px){.rainbow-avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rainbow-avatar-studio{padding:11px}}
     </style>
   <link rel="stylesheet" href="./rainbow-brand-refresh.css?v=1">
+
+<style id="rainbow-logo-render-fix">
+/* Final brand rendering: preserve the full horizontal lockup and the wide arch silhouette. */
+#appShell .sidebar-header .brand-icon{
+  width:100%!important;height:62px!important;min-width:0!important;flex:1 1 auto!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;-webkit-mask-image:none!important;
+}
+#appShell .sidebar-header .brand-logo-lockup{
+  display:block!important;width:min(100%,218px)!important;height:60px!important;max-width:100%!important;
+  object-fit:contain!important;object-position:left center!important;border-radius:0!important;
+}
+#appShell .sidebar-header .brand-logo-mark{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-icon{
+  width:44px!important;height:44px!important;flex:0 0 44px!important;justify-content:center!important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{
+  display:block!important;width:42px!important;height:auto!important;max-height:38px!important;
+  object-fit:contain!important;border-radius:0!important;
+}
+.welcome-prism-badge{
+  overflow:visible!important;border-radius:0!important;-webkit-mask-image:none!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.welcome-prism-badge>.welcome-logo-image{
+  display:block!important;width:52px!important;height:34px!important;max-width:52px!important;
+  max-height:34px!important;object-fit:contain!important;object-position:center!important;
+  border-radius:0!important;flex:none!important;
+}
+@media(max-width:600px){
+ .welcome-prism-badge>.welcome-logo-image{width:46px!important;height:30px!important;max-width:46px!important;max-height:30px!important}
+}
+</style>
 </head>
 
   <body>
@@ -4362,8 +4396,7 @@ svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data
                 <div id="welcomeScreen" class="welcome-screen">
                   <div class="welcome-hero">
                   <div class="welcome-prism-badge" aria-hidden="true">
-                    <img src="./rainbow-logo-polished.svg" alt="Rainbow AI" class="brand-logo-dark" />
-                    <img src="./rainbow-logo-polished.svg" alt="Rainbow AI" class="brand-logo-light" />
+                    <img src="./rainbow-logo-polished.svg" alt="Rainbow AI" class="welcome-logo-image" />
 
                     <svg class="welcome-original-mark" viewBox="0 0 64 64" fill="none">
                       <path
