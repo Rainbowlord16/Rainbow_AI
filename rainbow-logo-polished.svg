@@ -1,16 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-labelledby="title desc">
-<title id="title">Rainbow AI</title><desc id="desc">The original glossy rainbow arch mark with sculpted inner steps and transparent background.</desc>
-<defs>
- <linearGradient id="rainbow" x1="8%" y1="78%" x2="92%" y2="22%">
-  <stop offset="0" stop-color="#ec168d"/><stop offset=".16" stop-color="#a52cff"/><stop offset=".32" stop-color="#2457ff"/><stop offset=".48" stop-color="#00c8f4"/><stop offset=".63" stop-color="#13dc70"/><stop offset=".79" stop-color="#f4e52a"/><stop offset=".91" stop-color="#ff9227"/><stop offset="1" stop-color="#f51c55"/>
- </linearGradient>
- <linearGradient id="shine" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".82"/><stop offset=".28" stop-color="#fff" stop-opacity=".30"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#4a087b" stop-opacity=".35"/></linearGradient>
- <filter id="glow" x="-18%" y="-18%" width="136%" height="145%"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<path d="M62 266C40 266 30 250 30 226C30 98 116 22 230 22s200 76 200 204c0 24-10 40-32 40h-44c-19 0-29-12-29-31v-35h-29c-12 0-20-7-25-20-15-43-37-65-71-65s-56 22-71 65c-5 13-13 20-25 20h-29v35c0 19-10 31-29 31Z" fill="url(#rainbow)" opacity=".48" filter="url(#glow)"/>
-<path d="M62 266C40 266 30 250 30 226C30 98 116 22 230 22s200 76 200 204c0 24-10 40-32 40h-44c-19 0-29-12-29-31v-35h-29c-12 0-20-7-25-20-15-43-37-65-71-65s-56 22-71 65c-5 13-13 20-25 20h-29v35c0 19-10 31-29 31Z" fill="url(#rainbow)" stroke="#fff" stroke-opacity=".34" stroke-width="3"/>
-<path d="M43 218C45 103 123 39 230 39s185 64 187 179" fill="none" stroke="url(#shine)" stroke-width="15" stroke-linecap="round"/>
-<path d="M48 246C73 258 105 250 117 236M343 236c12 14 44 22 69 10" fill="none" stroke="url(#edge)" stroke-width="8" stroke-linecap="round"/>
-<path d="M55 221C58 118 128 52 230 52s172 66 175 169" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 190 1100 620" role="img" aria-labelledby="t d">
+<title id="t">Rainbow AI icon</title><desc id="d">The original glossy Rainbow AI arch artwork, cropped to its transparent edges.</desc>
+<image href="./icon-transparent.png" x="0" y="0" width="1306" height="1012" preserveAspectRatio="none"/>
 </svg>
