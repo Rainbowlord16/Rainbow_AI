@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Rainbow AI mark</title><desc id="desc">A polished, glossy rainbow arch with a transparent centre.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 420" role="img" aria-labelledby="title desc">
+<title id="title">Rainbow AI logo</title><desc id="desc">A glossy, dimensional rainbow arch with a clean transparent centre.</desc>
 <defs>
- <linearGradient id="spectrum" x1="8%" y1="85%" x2="92%" y2="18%">
-  <stop offset="0" stop-color="#ec4899"/><stop offset=".17" stop-color="#a855f7"/><stop offset=".34" stop-color="#3b82f6"/><stop offset=".51" stop-color="#22d3ee"/><stop offset=".67" stop-color="#34d399"/><stop offset=".82" stop-color="#facc15"/><stop offset="1" stop-color="#fb7185"/>
+ <linearGradient id="spectrum" x1="8%" y1="78%" x2="94%" y2="18%">
+  <stop offset="0" stop-color="#ff168f"/><stop offset=".18" stop-color="#9b20ff"/><stop offset=".36" stop-color="#123cff"/><stop offset=".52" stop-color="#00cfff"/><stop offset=".68" stop-color="#20e85b"/><stop offset=".84" stop-color="#e8f500"/><stop offset="1" stop-color="#ff4a12"/>
  </linearGradient>
- <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".42" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
- <path id="arch" fill-rule="evenodd" d="M72 365C72 196 154 82 256 82s184 114 184 283c0 32-20 54-49 54h-17c-26 0-43-18-43-43v-24c0-13-9-22-22-22h-11c-12 0-21 9-21 22v18c0 27-18 45-45 45h-32c-27 0-45-18-45-45v-18c0-13-9-22-21-22h-11c-13 0-22 9-22 22v24c0 25-17 43-43 43h-17c-29 0-49-22-49-54Z M119 365c0 8-3 12-11 12h-17c-4 0-7-3-7-12 0-140 67-236 172-236s172 96 172 236c0 9-3 12-7 12h-17c-8 0-11-4-11-12v-24c0-39-28-67-67-67h-11c-38 0-66 28-66 67v18c0 3-1 4-4 4h-32c-3 0-4-1-4-4v-18c0-39-28-67-66-67h-11c-39 0-67 28-67 67v24Z"/>
-</defs>
-<use href="#arch" fill="url(#spectrum)" opacity=".48" filter="url(#glow)"/>
-<use href="#arch" fill="url(#spectrum)" stroke="#fff" stroke-opacity=".48" stroke-width="3" stroke-linejoin="round"/>
-<path d="M101 350c3-123 66-220 155-220 76 0 136 70 151 174-25-87-78-139-151-139-84 0-139 73-155 185Z" fill="url(#shine)" opacity=".55"/>
-<path d="M89 373c9 13 27 16 45 8m289-8c-9 13-27 16-45 8" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="5" stroke-linecap="round"/>
+ <linearGradient id="topshine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".88"/><stop offset=".25" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="undershine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#18002c" stop-opacity=".28"/></linearGradient>
+ <filter id="glow" x="-30%" y="-35%" width="160%" height="175%"><feGaussianBlur stdDeviation="13"/></filter>
+ <path id="arch" fill-rule="evenodd" d="M48 340C48 162 132 48 256 48s208 114 208 292c0 33-20 53-52 53h-34c-30 0-49-20-49-50 0-88-26-143-73-143s-73 55-73 143c0 30-19 50-49 50h-34c-32 0-52-20-52-53Z M111 340c0-139 56-216 145-216s145 77 145 216c0 9 4 13 12 13h34c7 0 10-4 10-13 0-151-75-229-201-229S55 189 55 340c0 9 3 13 10 13h34c8 0 12-4 12-13Z"/>
+ </defs>
+ <use href="#arch" fill="#ff28d7" opacity=".52" filter="url(#glow)"/>
+ <path fill="url(#spectrum)" fill-rule="evenodd" d="M48 340C48 162 132 48 256 48s208 114 208 292c0 33-20 53-52 53h-34c-30 0-49-20-49-50 0-88-26-143-73-143s-73 55-73 143c0 30-19 50-49 50h-34c-32 0-52-20-52-53Z M111 340c0-139 56-216 145-216s145 77 145 216c0 9 4 13 12 13h34c7 0 10-4 10-13 0-151-75-229-201-229S55 189 55 340c0 9 3 13 10 13h34c8 0 12-4 12-13Z"/>
+ <path d="M58 330C65 177 139 67 256 67s191 110 198 263" fill="none" stroke="url(#topshine)" stroke-width="10" stroke-linecap="round"/>
+ <path d="M66 365c35 9 83 5 102-17M344 348c20 22 64 27 102 17" fill="none" stroke="url(#undershine)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M49 340C49 162 132 49 256 49s207 113 207 291" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
 </svg>
