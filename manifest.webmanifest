@@ -2,7 +2,7 @@
   "name": "Rainbow AI",
   "short_name": "Rainbow AI",
   "description": "Your intelligent Rainbow AI workspace.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
