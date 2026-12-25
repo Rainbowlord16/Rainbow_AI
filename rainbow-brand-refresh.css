@@ -12,3 +12,15 @@ img[src$="rainbow-logo-polished.svg"],.brand-logo-dark,.brand-logo-light{object-
 .rw-ecosystem-mark{width:25px;height:25px;border-radius:0;background:transparent;box-shadow:none;position:relative}
 .rw-ecosystem-mark:before{content:"";position:absolute;inset:0;background:url("./rainbow-logo-polished.svg") center/contain no-repeat}
 body{font-family:var(--rw-font-brand)}
+
+/* Approved full Rainbow AI lockup in the expanded sidebar; mark-only when collapsed. */
+#appShell .sidebar-header{min-height:76px;height:76px;padding:0 12px!important;justify-content:flex-start!important}
+#appShell .sidebar-header .brand-logo-btn{width:100%;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:0;padding:4px 2px}
+#appShell .sidebar-header .brand-icon{width:100%;height:62px;min-width:0;flex:1 1 auto;display:flex;align-items:center;justify-content:flex-start;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#appShell .sidebar-header .brand-logo-lockup{display:block!important;width:min(100%,218px);height:60px;max-width:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 10px rgba(79,70,229,.2))}
+#appShell .sidebar-header .brand-logo-mark{display:none!important;width:42px;height:42px;object-fit:contain}
+#appShell.sidebar-collapsed .sidebar-header{justify-content:center!important;padding:0 8px!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-btn{justify-content:center;width:48px;flex:0 0 48px;padding:3px}
+#appShell.sidebar-collapsed .sidebar-header .brand-icon{width:44px;height:44px;flex:0 0 44px;justify-content:center}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{display:block!important;width:42px;height:42px}
