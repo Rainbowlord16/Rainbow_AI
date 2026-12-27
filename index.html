@@ -6692,6 +6692,76 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
 }
 </style>
 
+
+<style id="rainbow-pro-every-surface">
+/* Rainbow Pro universal treatment: every UI surface gets the profile-ring look.
+   OLED black inside, full-spectrum neon rim outside. Text remains untouched. */
+html[data-theme="prism"]{
+ --rp-rim:linear-gradient(115deg,#ff27b7 0%,#ff7138 16%,#f5ff45 32%,#39f58a 49%,#20e7ff 66%,#398bff 82%,#a855ff 100%);
+ --rp-black:#000;
+}
+html[data-theme="prism"] body,
+html[data-theme="prism"] #appShell,
+html[data-theme="prism"] .app-shell,
+html[data-theme="prism"] .main-content,
+html[data-theme="prism"] .chat-area,
+html[data-theme="prism"] .workspace,
+html[data-theme="prism"] .workspace-content{background:#000!important}
+
+/* Broad component coverage: cards, panels, popups, controls, chips, tool
+   surfaces, message containers, thinking/loading UI, and future UI classes. */
+html[data-theme="prism"] :is(
+ button,input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+ textarea,select,[role="button"],[role="dialog"],[role="menu"],[role="menuitem"],
+ [role="tab"],[role="option"],[role="listbox"],[role="switch"],[role="combobox"],
+ details,summary,
+ [class*="card"],[class*="panel"],[class*="modal"],[class*="dialog"],
+ [class*="menu"],[class*="popover"],[class*="dropdown"],[class*="tooltip"],
+ [class*="chip"],[class*="pill"],[class*="badge"],[class*="tag"],
+ [class*="composer"],[class*="toolbar"],[class*="control"],
+ [class*="thinking"],[class*="reasoning"],[class*="loading"],
+ [class*="progress"],[class*="skeleton"],[class*="status"],
+ [class*="tool-card"],[class*="tool-panel"],[class*="attachment"],
+ [class*="message-bubble"],[class*="message-card"],
+ [class*="conversation-item"],[class*="chat-item"],
+ [class*="settings-section"],[class*="setting-row"],
+ [class*="workspace-window"],[class*="agent-card"]
+){
+ color:var(--text-primary);
+ border:1px solid transparent!important;
+ background-color:#000!important;
+ background-image:linear-gradient(#000,#000),var(--rp-rim)!important;
+ background-origin:border-box!important;
+ background-clip:padding-box,border-box!important;
+ box-shadow:0 0 8px rgba(255,39,183,.09),0 0 10px rgba(32,231,255,.07),0 0 10px rgba(57,245,138,.07)!important;
+}
+/* Large structural surfaces keep a fine rim instead of a heavy glowing frame. */
+html[data-theme="prism"] :is(
+ .sidebar,.sidebar-header,.sidebar-footer,.main-content,.chat-area,
+ .workspace,.workspace-content,[class*="page-shell"],[class*="app-shell"]
+){
+ background-color:#000!important;
+ box-shadow:none!important;
+}
+/* Circular avatars retain their shape and get the same rainbow ring. */
+html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assistant-avatar,.rainbow-avatar-preview){
+ border:2px solid transparent!important;
+ background-image:linear-gradient(#000,#000),var(--rp-rim)!important;
+ background-origin:border-box!important;background-clip:padding-box,border-box!important;
+}
+/* Buttons stay OLED black too, rather than turning into rainbow-filled pills. */
+html[data-theme="prism"] :is(button,[role="button"],.btn-primary,.primary-button,.send-button){
+ background-color:#000!important;color:#fff!important;
+}
+html[data-theme="prism"] :is(button,[role="button"]):hover{
+ box-shadow:0 0 12px rgba(255,39,183,.2),0 0 14px rgba(32,231,255,.16),0 0 14px rgba(57,245,138,.16)!important;
+}
+html[data-theme="prism"] :is(input,textarea,select)::placeholder{color:#888!important}
+html[data-theme="prism"] :focus-visible{outline:2px solid #20e7ff!important;outline-offset:3px}
+html[data-theme="prism"] :is(pre,code,.code-block,.markdown-body pre){
+ background-color:#000!important;color:var(--text-primary)!important;
+}
+</style>
 <style id="rainbow-pro-profile-ring-finish">
 /* Rainbow Pro: match the profile picture treatment, neon rainbow rim with OLED-black fill. */
 html[data-theme="prism"],html[data-theme="prism"] body,html[data-theme="prism"] #appShell,
