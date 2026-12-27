@@ -6693,131 +6693,76 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
 </style>
 
 
-<style id="rainbow-pro-every-surface">
-/* Rainbow Pro universal treatment: every UI surface gets the profile-ring look.
-   OLED black inside, full-spectrum neon rim outside. Text remains untouched. */
+<style id="rainbow-pro-clean-finish">
+/* Rainbow Pro: one restrained spectrum rim per component, with a true OLED-black fill. */
 html[data-theme="prism"]{
- --rp-rim:linear-gradient(115deg,#ff27b7 0%,#ff7138 16%,#f5ff45 32%,#39f58a 49%,#20e7ff 66%,#398bff 82%,#a855ff 100%);
- --rp-black:#000;
+ --rp-spectrum:linear-gradient(112deg,
+  #ff3ca6 0%,#ff3ca6 14.28%,
+  #ff8738 14.28%,#ff8738 28.56%,
+  #ffe34a 28.56%,#ffe34a 42.84%,
+  #45e879 42.84%,#45e879 57.12%,
+  #27e5df 57.12%,#27e5df 71.4%,
+  #438cff 71.4%,#438cff 85.68%,
+  #b36aff 85.68%,#b36aff 100%);
+ --rp-oled:#000;
 }
+html[data-theme="prism"],
 html[data-theme="prism"] body,
 html[data-theme="prism"] #appShell,
 html[data-theme="prism"] .app-shell,
 html[data-theme="prism"] .main-content,
 html[data-theme="prism"] .chat-area,
 html[data-theme="prism"] .workspace,
-html[data-theme="prism"] .workspace-content{background:#000!important}
-
-/* Broad component coverage: cards, panels, popups, controls, chips, tool
-   surfaces, message containers, thinking/loading UI, and future UI classes. */
+html[data-theme="prism"] .workspace-content,
+html[data-theme="prism"] .sidebar{
+ background:#000!important;
+}
+/* Independent surfaces only. Descendants of a surface are excluded so borders never stack. */
 html[data-theme="prism"] :is(
- button,input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
- textarea,select,[role="button"],[role="dialog"],[role="menu"],[role="menuitem"],
- [role="tab"],[role="option"],[role="listbox"],[role="switch"],[role="combobox"],
- details,summary,
- [class*="card"],[class*="panel"],[class*="modal"],[class*="dialog"],
- [class*="menu"],[class*="popover"],[class*="dropdown"],[class*="tooltip"],
- [class*="chip"],[class*="pill"],[class*="badge"],[class*="tag"],
- [class*="composer"],[class*="toolbar"],[class*="control"],
- [class*="thinking"],[class*="reasoning"],[class*="loading"],
- [class*="progress"],[class*="skeleton"],[class*="status"],
- [class*="tool-card"],[class*="tool-panel"],[class*="attachment"],
- [class*="message-bubble"],[class*="message-card"],
- [class*="conversation-item"],[class*="chat-item"],
- [class*="settings-section"],[class*="setting-row"],
- [class*="workspace-window"],[class*="agent-card"]
-){
- color:var(--text-primary);
+ .card,.settings-card,.workspace-card,.modal-panel,.settings-panel,
+ .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
+ .chat-item,.conversation-item,.composer,.chat-composer,.message-composer,
+ .message-bubble,.message-card,.tool-card,.tool-panel,.attachment-card,
+ .settings-section,.setting-row,.workspace-window,.agent-card,
+ [role="dialog"],[role="menu"],[role="listbox"],
+ button,[role="button"],input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+ textarea,select,summary
+):not(:is(
+ .card,.settings-card,.workspace-card,.modal-panel,.settings-panel,
+ .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
+ .chat-item,.conversation-item,.composer,.chat-composer,.message-composer,
+ .message-bubble,.message-card,.tool-card,.tool-panel,.attachment-card,
+ .settings-section,.setting-row,.workspace-window,.agent-card,
+ [role="dialog"],[role="menu"],[role="listbox"]
+) :is(
+ .card,.settings-card,.workspace-card,.modal-panel,.settings-panel,
+ .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
+ .chat-item,.conversation-item,.composer,.chat-composer,.message-composer,
+ .message-bubble,.message-card,.tool-card,.tool-panel,.attachment-card,
+ .settings-section,.setting-row,.workspace-window,.agent-card,
+ [role="dialog"],[role="menu"],[role="listbox"],
+ button,[role="button"],input,textarea,select,summary
+)){
+ color:var(--text-primary,#f5f5f7)!important;
  border:1px solid transparent!important;
- background-color:#000!important;
- background-image:linear-gradient(#000,#000),var(--rp-rim)!important;
- background-origin:border-box!important;
- background-clip:padding-box,border-box!important;
- box-shadow:0 0 8px rgba(255,39,183,.09),0 0 10px rgba(32,231,255,.07),0 0 10px rgba(57,245,138,.07)!important;
+ background:linear-gradient(#000,#000) padding-box,var(--rp-spectrum) border-box!important;
+ box-shadow:0 0 7px rgba(255,255,255,.045)!important;
 }
-/* Large structural surfaces keep a fine rim instead of a heavy glowing frame. */
-html[data-theme="prism"] :is(
- .sidebar,.sidebar-header,.sidebar-footer,.main-content,.chat-area,
- .workspace,.workspace-content,[class*="page-shell"],[class*="app-shell"]
-){
- background-color:#000!important;
- box-shadow:none!important;
-}
-/* Circular avatars retain their shape and get the same rainbow ring. */
-html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assistant-avatar,.rainbow-avatar-preview){
- border:2px solid transparent!important;
- background-image:linear-gradient(#000,#000),var(--rp-rim)!important;
- background-origin:border-box!important;background-clip:padding-box,border-box!important;
-}
-/* Buttons stay OLED black too, rather than turning into rainbow-filled pills. */
 html[data-theme="prism"] :is(button,[role="button"],.btn-primary,.primary-button,.send-button){
- background-color:#000!important;color:#fff!important;
+ color:#fff!important;
 }
 html[data-theme="prism"] :is(button,[role="button"]):hover{
- box-shadow:0 0 12px rgba(255,39,183,.2),0 0 14px rgba(32,231,255,.16),0 0 14px rgba(57,245,138,.16)!important;
+ box-shadow:0 0 9px rgba(255,255,255,.10)!important;
 }
-html[data-theme="prism"] :is(input,textarea,select)::placeholder{color:#888!important}
-html[data-theme="prism"] :focus-visible{outline:2px solid #20e7ff!important;outline-offset:3px}
+html[data-theme="prism"] :is(input,textarea,select)::placeholder{color:#858585!important}
+html[data-theme="prism"] :focus-visible{outline:2px solid #27e5df!important;outline-offset:2px}
 html[data-theme="prism"] :is(pre,code,.code-block,.markdown-body pre){
- background-color:#000!important;color:var(--text-primary)!important;
+ background:#000!important;color:var(--text-primary,#f5f5f7)!important;
 }
-</style>
-<style id="rainbow-pro-profile-ring-finish">
-/* Rainbow Pro: match the profile picture treatment, neon rainbow rim with OLED-black fill. */
-html[data-theme="prism"],html[data-theme="prism"] body,html[data-theme="prism"] #appShell,
-html[data-theme="prism"] .app-shell,html[data-theme="prism"] .main-content,html[data-theme="prism"] .chat-area{
-  background:#000!important;
-}
-html[data-theme="prism"] .sidebar,
-html[data-theme="prism"] .sidebar-header,
-html[data-theme="prism"] .sidebar-footer,
-html[data-theme="prism"] .modal-panel,
-html[data-theme="prism"] .settings-panel,
-html[data-theme="prism"] .profile-menu,
-html[data-theme="prism"] .dropdown-menu,
-html[data-theme="prism"] .context-menu,
-html[data-theme="prism"] .popover,
-html[data-theme="prism"] .card,
-html[data-theme="prism"] .settings-card,
-html[data-theme="prism"] .workspace-card,
-html[data-theme="prism"] .chat-item,
-html[data-theme="prism"] .conversation-item,
-html[data-theme="prism"] .composer,
-html[data-theme="prism"] .chat-composer,
-html[data-theme="prism"] .message-composer,
-html[data-theme="prism"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
-html[data-theme="prism"] textarea,
-html[data-theme="prism"] select,
-html[data-theme="prism"] .new-chat-btn,
-html[data-theme="prism"] .btn-primary,
-html[data-theme="prism"] .primary-button,
-html[data-theme="prism"] .send-button{
-  color:var(--text-primary)!important;
-  border:1px solid transparent!important;
-  background:linear-gradient(#000,#000) padding-box,var(--theme-accent) border-box!important;
-  box-shadow:0 0 10px rgba(255,39,183,.10),0 0 12px rgba(32,231,255,.08),0 0 12px rgba(57,245,138,.08)!important;
-}
-html[data-theme="prism"] .sidebar,
-html[data-theme="prism"] .sidebar-header,
-html[data-theme="prism"] .sidebar-footer{background-color:#000!important}
-html[data-theme="prism"] .btn-primary,
-html[data-theme="prism"] .primary-button,
-html[data-theme="prism"] .send-button{color:#fff!important;font-weight:700}
-html[data-theme="prism"] .nav-item.active,
-html[data-theme="prism"] .sidebar-nav .active,
-html[data-theme="prism"] .sidebar-nav-btn.active{
-  background:linear-gradient(#000,#000) padding-box,var(--theme-accent) border-box!important;
-  border:1px solid transparent!important;
-  box-shadow:0 0 12px rgba(255,39,183,.12),0 0 12px rgba(57,245,138,.10)!important;
-}
-html[data-theme="prism"] .chat-item:hover,
-html[data-theme="prism"] .conversation-item:hover,
-html[data-theme="prism"] .settings-card:hover,
-html[data-theme="prism"] .workspace-card:hover,
-html[data-theme="prism"] .card:hover{background:linear-gradient(#000,#000) padding-box,var(--theme-accent) border-box!important}
-@media(prefers-reduced-motion:no-preference){
- html[data-theme="prism"] .card,html[data-theme="prism"] .settings-card,html[data-theme="prism"] .workspace-card,
- html[data-theme="prism"] .chat-item,html[data-theme="prism"] .conversation-item{transition:box-shadow .2s ease,border-color .2s ease}
+html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assistant-avatar,.rainbow-avatar-preview){
+ border:2px solid transparent!important;
+ background:linear-gradient(#000,#000) padding-box,var(--rp-spectrum) border-box!important;
+ box-shadow:0 0 7px rgba(255,255,255,.07)!important;
 }
 </style>
 </body></html>`;pre.parentElement.appendChild(frame);button.disabled=true;button.textContent="Diagram preview";});pre.parentElement.insertBefore(button,pre);});
