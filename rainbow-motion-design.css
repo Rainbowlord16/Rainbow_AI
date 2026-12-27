@@ -255,3 +255,72 @@
     filter: none !important;
   }
 }
+
+
+/* Mobile-first tactile feedback. Touch devices do not have hover, so every
+   interactive surface gets a short press response on pointer activation. */
+@media (hover: none), (pointer: coarse) {
+  body :is(button,a,[role="button"],.sidebar-nav-btn,.starter-card,.capability-chip) {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .16s cubic-bezier(.2,.8,.2,1),
+                background-color .18s ease, filter .18s ease;
+  }
+  body :is(button,a,[role="button"],.sidebar-nav-btn,.starter-card,.capability-chip):active,
+  body :is(button,a,[role="button"],.sidebar-nav-btn,.starter-card,.capability-chip).rw-tap-press {
+    transform: scale(.965);
+    filter: brightness(1.12);
+  }
+  body > nav.rw-mobile-tabbar > button:active,
+  body > nav.rw-mobile-tabbar > button.rw-tap-press {
+    transform: translateY(1px) scale(.94);
+    background: color-mix(in srgb, var(--accent-primary, #a78bfa) 13%, transparent) !important;
+  }
+}
+
+/* Play-Store-inspired update feedback: the refresh glyph becomes a download
+   activity indicator and a fine progress trace sweeps along the control. */
+:is(#appShell .rainbow-update-button, body > nav.rw-mobile-tabbar > button[data-section="update"]) {
+  position: relative;
+  overflow: hidden;
+}
+:is(#appShell .rainbow-update-button, body > nav.rw-mobile-tabbar > button[data-section="update"])::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#ff526b,#ffad45,#f5e95a,#55dc91,#43c9ed,#7185ff,#c27aff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+:is(#appShell .rainbow-update-button, body > nav.rw-mobile-tabbar > button[data-section="update"]).rw-update-motion::after {
+  opacity: .9;
+  animation: rw-update-progress-sweep .95s cubic-bezier(.22,.7,.25,1) both;
+}
+:is(#appShell .rainbow-update-button, body > nav.rw-mobile-tabbar > button[data-section="update"]).rw-update-motion svg {
+  animation: rw-update-download-turn .72s cubic-bezier(.2,.8,.2,1) both !important;
+}
+@keyframes rw-update-download-turn {
+  0% { transform: rotate(0) translateY(0) scale(1); }
+  38% { transform: rotate(150deg) translateY(1px) scale(.88); }
+  72% { transform: rotate(310deg) translateY(-2px) scale(1.08); }
+  100% { transform: rotate(360deg) translateY(0) scale(1); }
+}
+@keyframes rw-update-progress-sweep {
+  0% { transform: scaleX(.04); opacity: 0; }
+  12% { opacity: .9; }
+  78% { transform: scaleX(1); opacity: .9; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(button,a,[role="button"],.sidebar-nav-btn,.starter-card,.capability-chip),
+  body > nav.rw-mobile-tabbar > button { transition: none !important; }
+  :is(#appShell .rainbow-update-button, body > nav.rw-mobile-tabbar > button[data-section="update"]).rw-update-motion svg,
+  :is(#appShell .rainbow-update-button, body > nav.rw-mobile-tabbar > button[data-section="update"]).rw-update-motion::after {
+    animation: none !important;
+  }
+}
