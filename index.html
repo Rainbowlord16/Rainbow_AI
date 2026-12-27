@@ -3794,9 +3794,11 @@ html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline
 
 
 <style id="rainbow-pro-sidebar-microglow-v1">
-/* A barely-there spectrum edge, shared by every theme. */
-#appShell > #sidebar.sidebar {
+/* A barely-there spectrum edge, shared by every theme.
+   #sidebar follows #sidebarBackdrop inside #appShell, so it is not a direct child. */
+#appShell #sidebar.sidebar {
   border: 1px solid transparent !important;
+  border-radius: 22px !important;
   background:
     linear-gradient(var(--bg-sidebar, var(--bg-app, #000)), var(--bg-sidebar, var(--bg-app, #000))) padding-box,
     linear-gradient(135deg,
@@ -3807,7 +3809,6 @@ html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline
       color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 7%, transparent) 72%,
       color-mix(in srgb, var(--rainbow-blue, #7185ff) 7%, transparent) 88%,
       color-mix(in srgb, var(--rainbow-violet, #c27aff) 7%, transparent) 100%) border-box !important;
-  box-shadow: none !important;
 }
 </style>
 </head>
