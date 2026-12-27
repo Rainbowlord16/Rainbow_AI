@@ -3736,6 +3736,32 @@ html[data-theme] .composer, html[data-theme] .chat-composer, html[data-theme] .m
 html[data-theme] .ai-accuracy-notice { background-color:var(--bg-surface-2); color:var(--text-secondary); border-color:var(--border-default); }
 </style>
 
+
+<style id="rainbow-pro-theme">
+/* Rainbow Pro: pure-black canvas with restrained neon-prism accents. */
+html[data-theme="prism"] {
+ color-scheme:dark;
+ --bg-app:#000000; --bg-sidebar:#050507; --bg-surface-1:#09090d; --bg-surface-2:#101015; --bg-surface-3:#191920;
+ --bg-surface-hover:rgba(255,255,255,.055); --bg-surface-active:rgba(255,255,255,.095); --bg-glass:rgba(8,8,12,.94);
+ --bg-modal-backdrop:rgba(0,0,0,.88); --bg-code:#050508; --bg-code-header:#0d0d13; --bg-user-bubble:#171321; --bg-ai-bubble:transparent;
+ --text-primary:#f8f8fc; --text-secondary:#c3c1cf; --text-muted:#858292; --text-disabled:#555360; --text-inverse:#000;
+ --border-subtle:rgba(255,255,255,.075); --border-default:rgba(255,255,255,.13); --border-strong:rgba(255,255,255,.23);
+ --shadow-xs:0 1px 2px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.5); --shadow-md:0 10px 30px rgba(0,0,0,.62); --shadow-lg:0 20px 60px rgba(0,0,0,.78);
+ --rainbow-neon-pink:#ff27b7; --rainbow-neon-purple:#a855ff; --rainbow-neon-blue:#398bff; --rainbow-neon-cyan:#20e7ff; --rainbow-neon-green:#39f58a; --rainbow-neon-yellow:#f5ff45; --rainbow-neon-orange:#ff7138;
+ --theme-accent:linear-gradient(100deg,#ff27b7 0%,#a855ff 19%,#398bff 38%,#20e7ff 55%,#39f58a 72%,#f5ff45 86%,#ff7138 100%);
+}
+html[data-theme="prism"] body,html[data-theme="prism"] #appShell{background:#000!important;color:var(--text-primary)}
+html[data-theme="prism"] .sidebar,html[data-theme="prism"] .sidebar-header,html[data-theme="prism"] .sidebar-footer{background:#050507!important;border-color:var(--border-subtle)}
+html[data-theme="prism"] .modal-panel,html[data-theme="prism"] .settings-panel,html[data-theme="prism"] .profile-menu,html[data-theme="prism"] .dropdown-menu,html[data-theme="prism"] .context-menu,html[data-theme="prism"] .popover{background:var(--bg-surface-1)!important;color:var(--text-primary);border-color:var(--border-default)}
+html[data-theme="prism"] .card,html[data-theme="prism"] .settings-card,html[data-theme="prism"] .workspace-card,html[data-theme="prism"] .chat-item,html[data-theme="prism"] .conversation-item{background:var(--bg-surface-2)!important;color:var(--text-primary);border-color:var(--border-default)}
+html[data-theme="prism"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),html[data-theme="prism"] textarea,html[data-theme="prism"] select{background:var(--bg-surface-1)!important;color:var(--text-primary);border-color:var(--border-default)}
+html[data-theme="prism"] .composer,html[data-theme="prism"] .chat-composer,html[data-theme="prism"] .message-composer{background:var(--bg-glass)!important;border-color:rgba(168,85,255,.28)}
+html[data-theme="prism"] .btn-primary,html[data-theme="prism"] .primary-button,html[data-theme="prism"] .send-button{background:var(--theme-accent)!important;color:#08080b!important;border:0!important;box-shadow:0 0 18px rgba(168,85,255,.18)}
+html[data-theme="prism"] .nav-item.active,html[data-theme="prism"] .sidebar-nav .active{background:linear-gradient(100deg,rgba(255,39,183,.13),rgba(56,139,255,.12),rgba(32,231,255,.1))!important;border:1px solid rgba(168,85,255,.24)}
+html[data-theme="prism"] :focus-visible{outline:2px solid var(--rainbow-neon-cyan);outline-offset:2px}
+html[data-theme="prism"] .ai-accuracy-notice{background:var(--bg-surface-2)!important;border-color:rgba(57,245,138,.22)}
+</style>
+
 </head>
 
   <body>
@@ -5054,6 +5080,7 @@ html[data-theme] .ai-accuracy-notice { background-color:var(--bg-surface-2); col
                 <option value="forest">Forest Canopy</option>
                 <option value="ember">Emberlight</option>
                 <option value="arctic">Arctic Glass</option>
+                <option value="prism">Rainbow Pro</option>
               </select>
             </div>
             <div class="form-group">
@@ -6447,15 +6474,15 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             // Prefer the dedicated theme preference, while migrating older saved state.
             let persistedTheme = null;
             try { persistedTheme = localStorage.getItem(THEME_STORAGE_KEY); } catch {}
-            if (!["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(persistedTheme)) {
+            if (!["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic", "prism"].includes(persistedTheme)) {
               try {
                 const legacyTheme = localStorage.getItem("rainbow_theme");
-                if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(legacyTheme)) persistedTheme = legacyTheme;
+                if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic", "prism"].includes(legacyTheme)) persistedTheme = legacyTheme;
               } catch {}
             }
-            if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(persistedTheme)) {
+            if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic", "prism"].includes(persistedTheme)) {
               state.theme = persistedTheme;
-            } else if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(saved.theme)) {
+            } else if (["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic", "prism"].includes(saved.theme)) {
               state.theme = saved.theme;
             }
             state.studyMode = Boolean(saved.studyMode);
@@ -7103,7 +7130,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
 
         const THEME_STORAGE_KEY = "rainbow_ai_theme_preference";
         function setTheme(theme) {
-          if (!["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic"].includes(theme)) return;
+          if (!["dark", "midnight", "light", "aurora", "nebula", "sakura", "forest", "ember", "arctic", "prism"].includes(theme)) return;
           state.theme = theme;
           document.documentElement.dataset.theme = theme;
           if (typeof applyBubblePreferences === "function") applyBubblePreferences();
