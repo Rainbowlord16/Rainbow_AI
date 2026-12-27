@@ -10294,6 +10294,103 @@ body { overflow: hidden; }
   }
 })();
 </script>
+<style id="rainbow-pro-spectrum-coverage-v3">
+/* Rainbow Pro v3: consistent seven-colour profile-ring treatment across the app. */
+html[data-theme="prism"]{
+  --rp-black:#000;
+  --rp-rim:linear-gradient(90deg,
+    #ff2da8 0%, #ff553d 16.666%, #ffd52e 33.333%,
+    #5cff55 50%, #19e6ff 66.666%, #3678ff 83.333%, #b34cff 100%);
+  --rp-glow-pink:rgba(255,45,168,.30);
+  --rp-glow-orange:rgba(255,85,61,.25);
+  --rp-glow-yellow:rgba(255,213,46,.22);
+  --rp-glow-green:rgba(92,255,85,.24);
+  --rp-glow-cyan:rgba(25,230,255,.27);
+  --rp-glow-blue:rgba(54,120,255,.25);
+  --rp-glow-purple:rgba(179,76,255,.27);
+}
+html[data-theme="prism"] body,
+html[data-theme="prism"] #appShell,
+html[data-theme="prism"] #appShell .app-shell,
+html[data-theme="prism"] #appShell .main-content,
+html[data-theme="prism"] #appShell .chat-area,
+html[data-theme="prism"] #appShell .workspace,
+html[data-theme="prism"] #appShell .workspace-content{
+  background:#000!important;
+  color:#f7f7fb!important;
+}
+/* Real UI surfaces, including dynamically-created cards and controls. */
+html[data-theme="prism"] :is(
+  button,[role="button"],[role="tab"],[role="menuitem"],[role="option"],
+  [role="switch"],[role="checkbox"],[role="radio"],[role="combobox"],
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+  textarea,select,summary,details,dialog,fieldset,
+  article,aside,nav,
+  [class*="card"],[class*="panel"],[class*="modal"],[class*="dialog"],
+  [class*="menu"],[class*="popover"],[class*="dropdown"],[class*="tooltip"],
+  [class*="chip"],[class*="pill"],[class*="badge"],[class*="tag"],
+  [class*="composer"],[class*="toolbar"],[class*="control"],
+  [class*="thinking"],[class*="reasoning"],[class*="loading"],
+  [class*="progress"],[class*="skeleton"],[class*="status"],
+  [class*="tool"],[class*="attachment"],[class*="message"],
+  [class*="conversation"],[class*="chat-"],
+  [class*="settings"],[class*="workspace"],[class*="agent"],
+  [class*="starter"],[class*="prompt"],[class*="profile"],
+  [class*="account"],[class*="notification"],[class*="toast"],
+  [class*="file-"],[class*="result"],[class*="search-"],
+  [class*="history-"],[class*="nav-"],[class*="tab-"],
+  [class*="tile"],[class*="widget"],[class*="surface"],
+  [class*="window"],[class*="form-group"],[class*="setting-row"]
+){
+  color:var(--text-primary,#f7f7fb)!important;
+  border:1.5px solid transparent!important;
+  background:linear-gradient(#000,#000) padding-box,var(--rp-rim) border-box!important;
+  box-shadow:
+    0 0 7px var(--rp-glow-pink),
+    0 0 9px var(--rp-glow-orange),
+    0 0 8px var(--rp-glow-yellow),
+    0 0 9px var(--rp-glow-green),
+    0 0 9px var(--rp-glow-cyan),
+    0 0 8px var(--rp-glow-blue),
+    0 0 9px var(--rp-glow-purple)!important;
+}
+/* Keep the largest layout regions black, while still outlining their edges. */
+html[data-theme="prism"] :is(
+  #appShell,.sidebar,.sidebar-header,.sidebar-footer,
+  .main-content,.chat-area,.workspace,.workspace-content,
+  [class*="page-shell"],[class*="app-shell"]
+){
+  background:#000!important;
+  border-color:transparent!important;
+  box-shadow:0 0 8px var(--rp-glow-pink),0 0 8px var(--rp-glow-green),0 0 8px var(--rp-glow-blue)!important;
+}
+/* Avatars keep their circular shape. Their rim uses the exact same spectrum. */
+html[data-theme="prism"] :is(
+  .profile-avatar,.message-avatar,.user-avatar,.assistant-avatar,
+  .rainbow-avatar-preview,[class*="avatar"]
+){
+  border:2px solid transparent!important;
+  background:linear-gradient(#000,#000) padding-box,var(--rp-rim) border-box!important;
+  box-shadow:0 0 8px var(--rp-glow-pink),0 0 8px var(--rp-glow-yellow),0 0 8px var(--rp-glow-cyan),0 0 8px var(--rp-glow-purple)!important;
+}
+/* Inputs and buttons remain black inside, including primary/send actions. */
+html[data-theme="prism"] :is(button,[role="button"],input,textarea,select){
+  background-color:#000!important;
+  color:#fff!important;
+}
+html[data-theme="prism"] :is(input,textarea,select)::placeholder{color:#92929c!important}
+html[data-theme="prism"] :focus-visible{outline:2px solid #19e6ff!important;outline-offset:3px}
+html[data-theme="prism"] :is(pre,code,.code-block,.markdown-body pre){
+  background:#000!important;color:#f7f7fb!important;
+}
+html[data-theme="prism"] :is(button,[role="button"]):hover{
+  box-shadow:0 0 11px var(--rp-glow-pink),0 0 12px var(--rp-glow-yellow),0 0 12px var(--rp-glow-cyan),0 0 11px var(--rp-glow-purple)!important;
+}
+html[data-theme="prism"] :is(.btn-primary,.primary-button,.send-button){
+  background:linear-gradient(#000,#000) padding-box,var(--rp-rim) border-box!important;
+  color:#fff!important;
+}
+</style>
 </body>
 </html>
 
