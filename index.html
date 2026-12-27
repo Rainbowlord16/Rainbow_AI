@@ -3793,6 +3793,23 @@ html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline
 </style>
 
 
+<style id="rainbow-pro-sidebar-microglow-v1">
+/* A barely-there spectrum edge, shared by every theme. */
+#appShell > #sidebar.sidebar {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(var(--bg-sidebar, var(--bg-app, #000)), var(--bg-sidebar, var(--bg-app, #000))) padding-box,
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--rainbow-red, #ff526b) 7%, transparent) 0%,
+      color-mix(in srgb, var(--rainbow-orange, #ffad45) 7%, transparent) 18%,
+      color-mix(in srgb, var(--rainbow-yellow, #f5e95a) 7%, transparent) 36%,
+      color-mix(in srgb, var(--rainbow-green, #55dc91) 7%, transparent) 54%,
+      color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 7%, transparent) 72%,
+      color-mix(in srgb, var(--rainbow-blue, #7185ff) 7%, transparent) 88%,
+      color-mix(in srgb, var(--rainbow-violet, #c27aff) 7%, transparent) 100%) border-box !important;
+  box-shadow: none !important;
+}
+</style>
 </head>
 
   <body>
@@ -10268,38 +10285,4 @@ html[data-theme="prism"] #appShell .composer-box {
 </style>
 
 
-<style id="rainbow-pro-sidebar-microglow-v1">
-/* A whisper of the reference spectrum, retained across every theme. */
-html[data-theme] #appShell .sidebar {
-  border: 1px solid transparent !important;
-  background:
-    linear-gradient(var(--bg-sidebar, var(--bg-app, #000)), var(--bg-sidebar, var(--bg-app, #000))) padding-box,
-    linear-gradient(135deg,
-      color-mix(in srgb, var(--rainbow-red, #ff526b) 1%, transparent) 0%,
-      color-mix(in srgb, var(--rainbow-orange, #ffad45) 1%, transparent) 18%,
-      color-mix(in srgb, var(--rainbow-yellow, #f5e95a) 1%, transparent) 36%,
-      color-mix(in srgb, var(--rainbow-green, #55dc91) 1%, transparent) 54%,
-      color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 1%, transparent) 72%,
-      color-mix(in srgb, var(--rainbow-blue, #7185ff) 1%, transparent) 88%,
-      color-mix(in srgb, var(--rainbow-violet, #c27aff) 1%, transparent) 100%) border-box !important;
-  box-shadow: none !important;
-}
-html[data-theme] #appShell .sidebar :is(
-  .new-chat-btn, .sidebar-nav-btn, .sidebar-explore-btn,
-  .icon-btn, .conversation-item, .chat-item,
-  .sidebar-top-actions button, .sidebar-footer button
-) {
-  border-color: transparent !important;
-  background-color: var(--bg-sidebar, var(--bg-app, #000)) !important;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.018) !important;
-}
-html[data-theme] #appShell .sidebar :is(
-  .new-chat-btn, .sidebar-nav-btn, .sidebar-explore-btn,
-  .icon-btn, .conversation-item, .chat-item,
-  .sidebar-top-actions button, .sidebar-footer button
-):hover {
-  background-color: var(--bg-surface-hover, rgba(255,255,255,.018)) !important;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.035) !important;
-  filter: none !important;
-}
-</style>
+
