@@ -10084,7 +10084,7 @@ body { overflow: hidden; }
   <link rel="stylesheet" href="./rainbow-layout-fixes.css" />
   <link rel="stylesheet" href="./rainbow-motion-design.css" />
   <link rel="stylesheet" href="./rainbow-clarity-pass.css" />
-  <link rel="stylesheet" href="./rainbow-svg-universal-motion.css?v=11" />
+  <link rel="stylesheet" href="./rainbow-svg-universal-motion.css?v=12" />
 
   <style id="rw-sidebar-toggle-contract-v2">
     #appShell:not(.sidebar-collapsed) .sidebar-header { justify-content:flex-start !important; }
@@ -10269,36 +10269,36 @@ html[data-theme="prism"] #appShell .composer-box {
 
 
 <style id="rainbow-pro-sidebar-microglow-v1">
-/* A whisper of the reference spectrum. Keep native corner geometry intact. */
-html[data-theme="prism"] #appShell .sidebar {
+/* A whisper of the reference spectrum, retained across every theme. */
+html[data-theme] #appShell .sidebar {
   border: 1px solid transparent !important;
   background:
-    linear-gradient(#000, #000) padding-box,
+    linear-gradient(var(--bg-sidebar, var(--bg-app, #000)), var(--bg-sidebar, var(--bg-app, #000))) padding-box,
     linear-gradient(135deg,
-      color-mix(in srgb, var(--rainbow-red) 1%, transparent) 0%,
-      color-mix(in srgb, var(--rainbow-orange) 1%, transparent) 18%,
-      color-mix(in srgb, var(--rainbow-yellow) 1%, transparent) 36%,
-      color-mix(in srgb, var(--rainbow-green) 1%, transparent) 54%,
-      color-mix(in srgb, var(--rainbow-cyan) 1%, transparent) 72%,
-      color-mix(in srgb, var(--rainbow-blue) 1%, transparent) 88%,
-      color-mix(in srgb, var(--rainbow-violet) 1%, transparent) 100%) border-box !important;
+      color-mix(in srgb, var(--rainbow-red, #ff526b) 1%, transparent) 0%,
+      color-mix(in srgb, var(--rainbow-orange, #ffad45) 1%, transparent) 18%,
+      color-mix(in srgb, var(--rainbow-yellow, #f5e95a) 1%, transparent) 36%,
+      color-mix(in srgb, var(--rainbow-green, #55dc91) 1%, transparent) 54%,
+      color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 1%, transparent) 72%,
+      color-mix(in srgb, var(--rainbow-blue, #7185ff) 1%, transparent) 88%,
+      color-mix(in srgb, var(--rainbow-violet, #c27aff) 1%, transparent) 100%) border-box !important;
   box-shadow: none !important;
 }
-html[data-theme="prism"] #appShell .sidebar :is(
+html[data-theme] #appShell .sidebar :is(
   .new-chat-btn, .sidebar-nav-btn, .sidebar-explore-btn,
   .icon-btn, .conversation-item, .chat-item,
   .sidebar-top-actions button, .sidebar-footer button
 ) {
   border-color: transparent !important;
-  background-color: #000 !important;
+  background-color: var(--bg-sidebar, var(--bg-app, #000)) !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.018) !important;
 }
-html[data-theme="prism"] #appShell .sidebar :is(
+html[data-theme] #appShell .sidebar :is(
   .new-chat-btn, .sidebar-nav-btn, .sidebar-explore-btn,
   .icon-btn, .conversation-item, .chat-item,
   .sidebar-top-actions button, .sidebar-footer button
 ):hover {
-  background-color: rgba(255,255,255,.018) !important;
+  background-color: var(--bg-surface-hover, rgba(255,255,255,.018)) !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.035) !important;
   filter: none !important;
 }
