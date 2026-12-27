@@ -56,3 +56,45 @@
 }
 .rainbow-update-download:hover { background: var(--bg-surface-hover); }
 .rainbow-update-download[hidden] { display: none !important; }
+
+/* Mobile updater feedback: scoped to the updater only. */
+.rainbow-update-button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .16s ease, border-color .18s ease, background-color .18s ease;
+}
+.rainbow-update-button:active:not(:disabled) {
+  transform: scale(.985);
+}
+.rainbow-update-button:disabled {
+  cursor: progress;
+}
+.rainbow-update-button:disabled::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -38%;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.075), transparent);
+  animation: rainbow-update-sweep 1.25s ease-in-out infinite;
+}
+.rainbow-update-button:disabled svg {
+  transform-origin: center;
+  animation: rainbow-update-spin 1.1s linear infinite;
+}
+@keyframes rainbow-update-sweep {
+  to { transform: translateX(365%); }
+}
+@keyframes rainbow-update-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-update-button,
+  .rainbow-update-button:disabled::after,
+  .rainbow-update-button:disabled svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
