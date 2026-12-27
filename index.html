@@ -6694,16 +6694,8 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
 
 
 <style id="rainbow-pro-clean-finish">
-/* Rainbow Pro: one restrained spectrum rim per component, with a true OLED-black fill. */
+/* Rainbow Pro base: OLED-black surfaces only. Neon placement will be added selectively later. */
 html[data-theme="prism"]{
- --rp-spectrum:linear-gradient(112deg,
-  #ff3ca6 0%,#ff3ca6 14.28%,
-  #ff8738 14.28%,#ff8738 28.56%,
-  #ffe34a 28.56%,#ffe34a 42.84%,
-  #45e879 42.84%,#45e879 57.12%,
-  #27e5df 57.12%,#27e5df 71.4%,
-  #438cff 71.4%,#438cff 85.68%,
-  #b36aff 85.68%,#b36aff 100%);
  --rp-oled:#000;
 }
 html[data-theme="prism"],
@@ -6717,7 +6709,7 @@ html[data-theme="prism"] .workspace-content,
 html[data-theme="prism"] .sidebar{
  background:#000!important;
 }
-/* Independent surfaces only. Descendants of a surface are excluded so borders never stack. */
+/* Keep component surfaces black and use quiet neutral borders. No rainbow gradients or neon glow. */
 html[data-theme="prism"] :is(
  .card,.settings-card,.workspace-card,.modal-panel,.settings-panel,
  .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
@@ -6727,42 +6719,31 @@ html[data-theme="prism"] :is(
  [role="dialog"],[role="menu"],[role="listbox"],
  button,[role="button"],input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
  textarea,select,summary
-):not(:is(
- .card,.settings-card,.workspace-card,.modal-panel,.settings-panel,
- .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
- .chat-item,.conversation-item,.composer,.chat-composer,.message-composer,
- .message-bubble,.message-card,.tool-card,.tool-panel,.attachment-card,
- .settings-section,.setting-row,.workspace-window,.agent-card,
- [role="dialog"],[role="menu"],[role="listbox"]
-) :is(
- .card,.settings-card,.workspace-card,.modal-panel,.settings-panel,
- .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
- .chat-item,.conversation-item,.composer,.chat-composer,.message-composer,
- .message-bubble,.message-card,.tool-card,.tool-panel,.attachment-card,
- .settings-section,.setting-row,.workspace-window,.agent-card,
- [role="dialog"],[role="menu"],[role="listbox"],
- button,[role="button"],input,textarea,select,summary
-)){
+){
  color:var(--text-primary,#f5f5f7)!important;
- border:1px solid transparent!important;
- background:linear-gradient(#000,#000) padding-box,var(--rp-spectrum) border-box!important;
- box-shadow:0 0 7px rgba(255,255,255,.045)!important;
+ background:#000!important;
+ background-image:none!important;
+ border-color:#292929!important;
+ box-shadow:none!important;
 }
 html[data-theme="prism"] :is(button,[role="button"],.btn-primary,.primary-button,.send-button){
  color:#fff!important;
 }
 html[data-theme="prism"] :is(button,[role="button"]):hover{
- box-shadow:0 0 9px rgba(255,255,255,.10)!important;
+ background:#000!important;
+ box-shadow:none!important;
 }
 html[data-theme="prism"] :is(input,textarea,select)::placeholder{color:#858585!important}
-html[data-theme="prism"] :focus-visible{outline:2px solid #27e5df!important;outline-offset:2px}
+html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline-offset:2px}
 html[data-theme="prism"] :is(pre,code,.code-block,.markdown-body pre){
  background:#000!important;color:var(--text-primary,#f5f5f7)!important;
+ box-shadow:none!important;
 }
 html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assistant-avatar,.rainbow-avatar-preview){
- border:2px solid transparent!important;
- background:linear-gradient(#000,#000) padding-box,var(--rp-spectrum) border-box!important;
- box-shadow:0 0 7px rgba(255,255,255,.07)!important;
+ border:1px solid #333!important;
+ background:#000!important;
+ background-image:none!important;
+ box-shadow:none!important;
 }
 </style>
 </body></html>`;pre.parentElement.appendChild(frame);button.disabled=true;button.textContent="Diagram preview";});pre.parentElement.insertBefore(button,pre);});
