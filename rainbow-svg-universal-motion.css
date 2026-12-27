@@ -547,3 +547,22 @@ svg[data-rw-motion="generic"] [data-rw-part] {
   stroke-dasharray: none !important;
   stroke-dashoffset: 0 !important;
 }
+
+
+/* Universal restrained spectrum halo for the existing semantic SVG motion system. */
+svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]),
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] {
+  filter:
+    drop-shadow(0 0 1px rgba(255,82,107,.22))
+    drop-shadow(0 0 2px rgba(255,173,69,.12))
+    drop-shadow(0 0 2px rgba(85,220,145,.12))
+    drop-shadow(0 0 2px rgba(67,201,237,.14))
+    drop-shadow(0 0 2px rgba(113,133,255,.16))
+    drop-shadow(0 0 2px rgba(194,122,255,.14));
+}
+@media (prefers-reduced-motion: reduce), [data-reduced-motion="true"] {
+  svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]),
+  :is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] {
+    filter: none !important;
+  }
+}
