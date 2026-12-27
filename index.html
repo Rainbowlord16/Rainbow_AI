@@ -10240,3 +10240,28 @@ body { overflow: hidden; }
 #appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{display:block!important;width:52px!important;height:52px!important;object-fit:contain!important}
 .welcome-prism-badge>.welcome-logo-image{display:block!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;object-fit:contain!important}
 </style>
+
+
+<style id="rainbow-pro-composer-glowline-v1">
+/* Subtle spectrum glow belongs to the full message composer shell, not its textarea. */
+html[data-theme="prism"] #appShell .composer-box {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(#080808, #080808) padding-box,
+    linear-gradient(105deg,
+      #ff526b 0%,
+      #ffad45 16%,
+      #f5e95a 32%,
+      #55dc91 48%,
+      #43c9ed 64%,
+      #7185ff 80%,
+      #c27aff 100%) border-box !important;
+  box-shadow:
+    0 0 5px rgba(255, 82, 107, .10),
+    0 0 7px rgba(85, 220, 145, .08),
+    0 0 9px rgba(113, 133, 255, .08) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="prism"] #appShell .composer-box { transition: none !important; }
+}
+</style>
