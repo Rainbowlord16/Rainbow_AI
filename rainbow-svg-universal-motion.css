@@ -549,20 +549,21 @@ svg[data-rw-motion="generic"] [data-rw-part] {
 }
 
 
-/* Universal restrained spectrum halo for the existing semantic SVG motion system. */
+/* Visible, restrained spectrum halo on every authored SVG interaction. */
 svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]),
-:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] {
+:is(button,a,[role="button"],label):is(:hover,:focus-visible,:active,:focus-within) svg[data-rw-motion-ready="1"] {
   filter:
-    drop-shadow(0 0 1px rgba(255,82,107,.22))
-    drop-shadow(0 0 2px rgba(255,173,69,.12))
-    drop-shadow(0 0 2px rgba(85,220,145,.12))
-    drop-shadow(0 0 2px rgba(67,201,237,.14))
-    drop-shadow(0 0 2px rgba(113,133,255,.16))
-    drop-shadow(0 0 2px rgba(194,122,255,.14));
+    drop-shadow(0 0 2px rgba(255,82,107,.38))
+    drop-shadow(0 0 3px rgba(255,173,69,.26))
+    drop-shadow(0 0 3px rgba(245,233,90,.20))
+    drop-shadow(0 0 3px rgba(85,220,145,.28))
+    drop-shadow(0 0 3px rgba(67,201,237,.32))
+    drop-shadow(0 0 3px rgba(113,133,255,.34))
+    drop-shadow(0 0 3px rgba(194,122,255,.30)) !important;
 }
 @media (prefers-reduced-motion: reduce), [data-reduced-motion="true"] {
   svg[data-rw-motion-ready="1"]:is(:hover,[data-rw-active="1"]),
-  :is(button,a,[role="button"],label):is(:hover,:focus-visible,:active) svg[data-rw-motion-ready="1"] {
+  :is(button,a,[role="button"],label):is(:hover,:focus-visible,:active,:focus-within) svg[data-rw-motion-ready="1"] {
     filter: none !important;
   }
 }
