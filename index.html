@@ -10265,3 +10265,28 @@ html[data-theme="prism"] #appShell .composer-box {
   html[data-theme="prism"] #appShell .composer-box { transition: none !important; }
 }
 </style>
+
+
+<style id="rainbow-pro-sidebar-microglow-v1">
+/* Ultra-low-intensity spectrum edge on the sidebar and its controls. */
+html[data-theme="prism"] #appShell .sidebar {
+  border-right-color: rgba(130, 125, 180, .10) !important;
+  box-shadow: inset -1px 0 0 rgba(105, 145, 255, .035),
+              1px 0 5px rgba(125, 105, 210, .018) !important;
+}
+html[data-theme="prism"] #appShell .sidebar :is(
+  .new-chat-btn, .sidebar-nav-btn, .sidebar-explore-btn,
+  .icon-btn, .conversation-item, .chat-item
+) {
+  border-color: rgba(150, 145, 190, .045) !important;
+  box-shadow: inset 0 0 0 1px rgba(105, 145, 255, .012) !important;
+}
+html[data-theme="prism"] #appShell .sidebar :is(
+  .new-chat-btn, .sidebar-nav-btn, .sidebar-explore-btn,
+  .icon-btn, .conversation-item, .chat-item
+):hover {
+  border-color: rgba(160, 145, 205, .10) !important;
+  box-shadow: inset 0 0 0 1px rgba(105, 145, 255, .025),
+              0 0 4px rgba(150, 105, 210, .025) !important;
+}
+</style>
