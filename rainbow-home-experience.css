@@ -264,3 +264,50 @@
   }
   .rw-mobile-tabbar button { background: transparent !important; }
 }
+
+/* Unified squircle system and full-height welcome particle field. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  #appShell .workspace-main { min-height:0 !important; overflow:visible !important; }
+  #appShell .workspace-header {
+    box-sizing:border-box !important; width:calc(100% - 16px) !important;
+    margin:6px 8px 0 !important; border-radius:22px !important;
+    overflow:hidden !important; isolation:isolate;
+    background:var(--bg-surface-1,#08090d) !important;
+    border:1px solid color-mix(in srgb,var(--border-default,#34343c) 78%,transparent) !important;
+  }
+  #appShell #chatScrollContainer:has(#welcomeScreen) {
+    display:flex !important; flex:1 1 auto !important; min-height:0 !important; align-items:stretch !important;
+  }
+  #appShell #chatStreamInner:has(> #welcomeScreen) {
+    display:flex !important; flex:1 0 100% !important; flex-direction:column !important;
+    align-items:stretch !important; min-height:100% !important; width:100% !important;
+  }
+  #appShell #welcomeScreen {
+    position:relative !important; display:flex !important; flex:1 0 100% !important;
+    align-self:stretch !important; width:100% !important; max-width:none !important;
+    min-height:100% !important; height:auto !important; box-sizing:border-box !important;
+    margin:0 !important; border-radius:0 !important;
+    background:
+      radial-gradient(ellipse at 16% 30%,rgba(255,65,150,.075),transparent 44%),
+      radial-gradient(ellipse at 82% 26%,rgba(50,125,255,.085),transparent 46%),
+      radial-gradient(ellipse at 52% 82%,rgba(145,65,255,.065),transparent 48%),
+      #030306 !important;
+  }
+  #appShell #welcomeScreen > .rainbow-nano-particles {
+    position:absolute !important; inset:0 !important; width:100% !important;
+    height:100% !important; min-height:100% !important;
+  }
+  #appShell :where(
+    button,input,textarea,select,[role="button"],[role="tab"],
+    .workspace-header,.composer-box,.welcome-navigator,.welcome-navigator-results,
+    .welcome-navigator-result,.sidebar-nav-btn,.chat-item,.starter-card,.capability-chip,
+    .msg-action-btn,.composer-tool-btn,.icon-btn,.mode-toggle-btn,
+    .modal-dialog,.modal-panel,.dropdown-menu,.popover,.control-pill-select,
+    .filter-pill,.prompt-template-card,.rw-mobile-tabbar
+  ) { border-radius:16px !important; }
+  #appShell .workspace-header,#appShell .composer-box,#appShell .modal-dialog,
+  #appShell .modal-panel,.rw-mobile-tabbar { border-radius:22px !important; }
+  #appShell .welcome-navigator { border-radius:19px !important; }
+  #appShell .welcome-navigator-results { border-radius:18px !important; }
+  #appShell .welcome-navigator-result { border-radius:12px !important; }
+}
