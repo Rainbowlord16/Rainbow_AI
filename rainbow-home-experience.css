@@ -127,8 +127,9 @@
   #appShell .welcome-navigator input { height: 46px; font-size: .9rem; }
   #appShell .welcome-navigator kbd { display: none; }
   #appShell .welcome-navigator-results { max-height: 44vh; }
-  #appShell .welcome-capabilities,
-  #appShell .starter-prompts-section { display: none !important; }
+  /* Keep the welcome capabilities and starter prompts visible on touch devices. */
+  #appShell .welcome-capabilities { display: grid !important; }
+  #appShell .starter-prompts-section { display: block !important; }
 }
 @media (max-width: 380px) {
   #appShell .workspace-header { padding-inline: 7px !important; }
