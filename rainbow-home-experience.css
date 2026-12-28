@@ -351,3 +351,19 @@
   }
   .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
 }
+
+
+/* Restore the ambient Rainbow colour blooms behind the full-height particles. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  #appShell #chatScrollContainer {
+    background-color: #030306 !important;
+    background-image:
+      radial-gradient(ellipse 78% 48% at 8% 24%, rgba(171,55,255,.19) 0%, rgba(171,55,255,.075) 42%, transparent 76%),
+      radial-gradient(ellipse 76% 50% at 92% 30%, rgba(38,112,255,.18) 0%, rgba(38,112,255,.07) 44%, transparent 78%),
+      radial-gradient(ellipse 82% 48% at 52% 82%, rgba(25,220,153,.13) 0%, rgba(25,220,153,.045) 45%, transparent 78%),
+      radial-gradient(ellipse 70% 44% at 48% 55%, rgba(139,62,255,.09) 0%, transparent 76%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+  }
+  #appShell #welcomeScreen { background: transparent !important; }
+}
