@@ -6779,6 +6779,59 @@ html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assis
 }
 </style>
 
+<style id="rainbow-mobile-welcome-horizontal-centering-v5">
+@media (max-width: 1024px) and (pointer: coarse) {
+  /* Make the scroll viewport and stream share the same full-width origin. */
+  #chatScrollContainer {
+    width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+    padding-left:10px !important;
+    padding-right:10px !important;
+    overflow-x:hidden !important;
+  }
+  #chatStreamInner {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    box-sizing:border-box !important;
+  }
+  #welcomeScreen:not(.hidden) {
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    transform:none !important;
+    float:none !important;
+    align-self:center !important;
+    width:min(100%,560px) !important;
+    max-width:560px !important;
+    min-width:0 !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    padding-left:10px !important;
+    padding-right:10px !important;
+    box-sizing:border-box !important;
+  }
+  #welcomeScreen > .welcome-hero,
+  #welcomeScreen > .welcome-details {
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+  #welcomeScreen .welcome-navigator {
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+}
+</style>
 
 <style id="rainbow-mobile-welcome-clean-final-v4">
 /* Keep the mobile welcome screen minimal. Prompt and capability panels are
