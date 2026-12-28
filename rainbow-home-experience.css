@@ -59,6 +59,18 @@
 .welcome-navigator-result { justify-content: space-between; gap: 12px; }
 .welcome-navigator { width: min(100%, 620px); }
 @media (max-width: 767px), (pointer: coarse) {
+ .welcome-screen { min-height: min(760px, calc(100dvh - 86px)); justify-content: center; padding-top: clamp(18px, 5vh, 42px); padding-bottom: clamp(18px, 5vh, 42px); }
+ .welcome-navigator { width: 100%; max-width: 620px; }
+ .welcome-navigator-results { max-height: 48vh; }
+}
+.welcome-navigator-results { max-height: min(54vh, 390px); overflow-y: auto; }
+.spearch-result-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.spearch-result-copy strong { font-size: .88rem; font-weight: 650; }
+.spearch-result-copy small { color: var(--text-muted); font-size: .74rem; line-height: 1.35; }
+.spearch-result-arrow { color: var(--text-muted); padding-left: 10px; }
+.welcome-navigator-result { justify-content: space-between; gap: 12px; }
+.welcome-navigator { width: min(100%, 620px); }
+@media (max-width: 767px), (pointer: coarse) {
   .welcome-screen { min-height: min(760px, calc(100dvh - 86px)); justify-content: center; padding-top: clamp(18px, 5vh, 42px); padding-bottom: clamp(18px, 5vh, 42px); }
   .welcome-navigator { width: 100%; max-width: 620px; }
   .welcome-navigator-results { max-height: 48vh; }
