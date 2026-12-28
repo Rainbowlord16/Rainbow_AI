@@ -147,3 +147,87 @@
 @media (prefers-reduced-motion: reduce) {
   .welcome-navigator, .welcome-navigator-result { transition: none !important; }
 }
+
+/* Final touch-device tuning: compact controls, preserve every tool, reclaim chat height. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  #appShell .rainbow-power-tools {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    gap: 7px;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 1px 5px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #appShell .rainbow-power-tools::-webkit-scrollbar { display: none; }
+  #appShell .rainbow-power-tools > .form-help {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: .72rem;
+  }
+  #appShell .rainbow-power-tools #rainbowOutputMode {
+    width: auto !important;
+    min-width: 112px;
+    max-width: 138px;
+    min-height: 34px;
+    padding: 5px 26px 5px 9px;
+    font-size: .78rem;
+  }
+  #appShell .rainbow-power-tools .composer-tool-btn {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 5px 9px !important;
+    font-size: .72rem !important;
+    white-space: nowrap;
+  }
+  #appShell .composer-region {
+    padding-top: 3px !important;
+    padding-bottom: max(5px, env(safe-area-inset-bottom)) !important;
+  }
+  #appShell .composer-container { gap: 2px !important; }
+  #appShell .composer-box { gap: 3px; }
+  #appShell .composer-textarea {
+    min-height: 36px !important;
+    max-height: 104px !important;
+  }
+  .rw-mobile-tabbar {
+    min-height: 68px !important;
+    height: auto !important;
+    padding: 5px 10px max(5px, env(safe-area-inset-bottom)) !important;
+    gap: 3px !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(22px) saturate(1.25);
+    -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  }
+  .rw-mobile-tabbar button {
+    min-width: 0 !important;
+    min-height: 54px !important;
+    gap: 3px !important;
+    padding: 3px 2px !important;
+  }
+  .rw-mobile-tabbar button svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+  .rw-mobile-tabbar button span {
+    font-size: .7rem !important;
+    line-height: 1.1;
+  }
+}
+@media (max-width: 1024px) and (pointer: coarse) and (max-height: 760px) {
+  #appShell .welcome-screen {
+    min-height: 0 !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    gap: 10px !important;
+  }
+  #appShell .welcome-prism-badge { width: 46px; height: 46px; }
+  #appShell .welcome-prism-badge img { max-width: 31px; max-height: 31px; }
+  #appShell .welcome-heading { font-size: clamp(1.25rem, 4.5vw, 1.55rem); }
+}
