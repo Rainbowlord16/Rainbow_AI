@@ -5,14 +5,15 @@
   "use strict";
   const boot = () => {
     const welcome = document.getElementById("welcomeScreen");
-    if (!welcome || welcome.dataset.nanoParticlesReady === "1") return;
-    welcome.dataset.nanoParticlesReady = "1";
+    const surface = document.getElementById("chatScrollContainer");
+    if (!welcome || !surface || surface.dataset.nanoParticlesReady === "1") return;
+    surface.dataset.nanoParticlesReady = "1";
 
     const canvas = document.createElement("canvas");
     canvas.className = "rainbow-nano-particles";
     canvas.setAttribute("aria-hidden", "true");
     canvas.setAttribute("role", "presentation");
-    welcome.prepend(canvas);
+    surface.prepend(canvas);
 
     const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     if (!ctx) return;
@@ -36,7 +37,7 @@
     });
 
     const resize = () => {
-      const rect = welcome.getBoundingClientRect();
+      const rect = surface.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       dpr = Math.min(window.devicePixelRatio || 1, 1.6);
@@ -116,7 +117,7 @@
 
     resize();
     if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(resize).observe(welcome);
+      new ResizeObserver(resize).observe(surface);
     } else {
       window.addEventListener("resize", resize, { passive: true });
     }
