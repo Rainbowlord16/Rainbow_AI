@@ -311,3 +311,43 @@
   #appShell .welcome-navigator-results { border-radius:18px !important; }
   #appShell .welcome-navigator-result { border-radius:12px !important; }
 }
+
+
+/* Correct the particle canvas anchor: cover the entire chat viewport, not just welcome copy. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  #appShell #chatScrollContainer {
+    position: relative !important;
+    isolation: isolate !important;
+    background:
+      radial-gradient(ellipse at 16% 30%,rgba(255,65,150,.075),transparent 44%),
+      radial-gradient(ellipse at 82% 26%,rgba(50,125,255,.085),transparent 46%),
+      radial-gradient(ellipse at 52% 82%,rgba(145,65,255,.065),transparent 48%),
+      #030306 !important;
+  }
+  #appShell #chatScrollContainer > .rainbow-nano-particles {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+  }
+  #appShell #chatStreamInner { position: relative !important; z-index: 1 !important; }
+  #appShell #welcomeScreen { background: transparent !important; }
+  #appShell :where(button,a,[role="button"],[role="tab"],input,textarea,select,
+    .composer-box,.welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
+    .sidebar-nav-btn,.chat-item,.starter-card,.capability-chip,.msg-action-btn,
+    .composer-tool-btn,.icon-btn,.mode-toggle-btn,.modal-dialog,.modal-panel,
+    .dropdown-menu,.popover,.control-pill-select,.filter-pill,.prompt-template-card) {
+    border-radius: 16px !important;
+  }
+  #appShell :where(.workspace-header,.composer-box,.modal-dialog,.modal-panel) {
+    border-radius: 22px !important;
+  }
+  .rw-mobile-tabbar,
+  .rw-mobile-tabbar button {
+    border-radius: 16px !important;
+  }
+  .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
+}
