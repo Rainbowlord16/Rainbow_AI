@@ -125,7 +125,7 @@
       new IntersectionObserver(entries => {
         if (entries[0] && entries[0].isIntersecting) start();
         else stop();
-      }, { threshold: 0.01 }).observe(welcome);
+      }, { threshold: 0.01 }).observe(surface);
     } else {
       start();
     }
