@@ -77,7 +77,8 @@
 <script src="./rainbow-app-updates.bundle.js" defer></script>
 <script src="./rainbow-touch-compat.js" defer></script>
 <script src="./pwa-register.js" defer></script>
-<script src="./rainbow-nano-particles.js?v=1" defer></script>
+<script src="./rainbow-nano-particles.js?v=2" defer></script>
+<script src="./rainbow-home-navigator.js?v=1" defer></script>
 <script src="./rainbow-mobile-navigation.js?v=31" defer></script>
 
 
@@ -4601,6 +4602,12 @@ html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline
                     <p class="welcome-subtext">
                       Your helpful AI workspace for writing, learning, coding, and exploring ideas.
                     </p>
+                    <div class="welcome-navigator" role="search">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                      <input id="welcomeNavigatorInput" type="search" placeholder="Where would you like to go?" aria-label="Search Rainbow AI features" autocomplete="off" />
+                      <kbd>Search</kbd>
+                      <div id="welcomeNavigatorResults" class="welcome-navigator-results" role="listbox" aria-label="Rainbow AI destinations" hidden></div>
+                    </div>
                   <div class="welcome-capabilities">
                     <button
                       type="button"
