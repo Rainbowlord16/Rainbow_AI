@@ -6804,14 +6804,20 @@ html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assis
     -webkit-backdrop-filter: blur(18px) saturate(1.18) !important;
     backdrop-filter: blur(18px) saturate(1.18) !important;
   }
+  /* Keep the shared colour field seamless: no visible outlines around the glass surfaces. */
   html[data-theme="prism"] #appShell :is(
-    .workspace-header,.composer-box,.sidebar,.sidebar-nav-btn,.chat-item,
-    .chat-item-actions,.rw-mobile-tabbar,.welcome-navigator,.welcome-navigator-results,
-    .welcome-navigator-result,.starter-card,.capability-chip,.msg-action-btn,
-    .composer-tool-btn,.icon-btn,.mode-toggle-btn,.dropdown-menu,.popover,
-    .modal-dialog,.modal-panel
+    .workspace-header,.composer-region,.composer-box,.composer,.chat-composer,
+    .message-composer,.sidebar,.sidebar-header,.sidebar-footer,.sidebar-nav-btn,
+    .chat-item,.chat-item-actions,.rw-mobile-tabbar,.rw-mobile-tabbar button,
+    .msg-action-btn,.composer-tool-btn,.icon-btn,.mode-toggle-btn,
+    .welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
+    .starter-card,.capability-chip,.dropdown-menu,.popover,.modal-dialog,.modal-panel,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),textarea,select,
+    button,[role="button"],[role="tab"]
   ) {
-    border-color: rgba(150, 135, 190, .20) !important;
+    border-color: transparent !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
   }
 }
 </style>
