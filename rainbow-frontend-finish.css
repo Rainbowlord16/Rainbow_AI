@@ -40,7 +40,22 @@
     letter-spacing: -.045em;
     text-wrap: balance;
   }
-  #appShell #welcomeScreen .welcome-details { display: none !important; }
+  /* Keep the full welcome experience available on phones too. Spearch lives inside
+     .welcome-details, so hiding this wrapper removes the whole welcome interface. */
+  #appShell #welcomeScreen .welcome-details {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+  }
+  #appShell #welcomeScreen .welcome-navigator,
+  #appShell #welcomeScreen .welcome-capabilities,
+  #appShell #welcomeScreen .starter-prompts-section {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #appShell #welcomeScreen .welcome-capabilities { display: grid !important; }
   #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .7; }
 }
 
