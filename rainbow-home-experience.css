@@ -1,31 +1,21 @@
-/* Rainbow AI home: visible ambient particles and a calmer touch layout. */
+/* Rainbow AI home and touch-first workspace polish. */
 #welcomeScreen { position: relative; isolation: isolate; overflow: hidden; }
 #welcomeScreen > .rainbow-nano-particles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 1;
+  position: absolute; inset: 0; z-index: 0; display: block;
+  width: 100%; height: 100%; pointer-events: none; opacity: 1;
 }
 #welcomeScreen > :not(.rainbow-nano-particles) { position: relative; z-index: 1; }
+
+/* Spearch: a single, calm entry point to the whole workspace. */
 .welcome-navigator {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: min(100%, 560px);
-  min-height: 54px;
-  margin: 8px auto 2px;
+  position: relative; display: flex; align-items: center; gap: 11px;
+  width: min(100%, 620px); min-height: 54px; margin: 8px auto 2px;
   padding: 0 14px;
   border: 1px solid color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 32%, var(--border-default));
   border-radius: 17px;
   background: color-mix(in srgb, var(--bg-surface-1) 88%, transparent);
   box-shadow: 0 8px 30px rgba(0,0,0,.16), 0 0 24px color-mix(in srgb, var(--rainbow-violet, #c27aff) 9%, transparent);
-  text-align: left;
-  backdrop-filter: blur(14px);
+  text-align: left; backdrop-filter: blur(14px);
 }
 .welcome-navigator > svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--text-muted); }
 .welcome-navigator input {
@@ -40,65 +30,119 @@
 }
 .welcome-navigator-results {
   position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; right: 0;
-  display: grid; gap: 4px; padding: 7px; border: 1px solid var(--border-default);
-  border-radius: 14px; background: var(--bg-surface-1); box-shadow: 0 16px 42px rgba(0,0,0,.3);
+  display: grid; gap: 4px; max-height: min(54vh, 390px); overflow-y: auto;
+  padding: 7px; border: 1px solid var(--border-default); border-radius: 14px;
+  background: var(--bg-surface-1); box-shadow: 0 16px 42px rgba(0,0,0,.3);
 }
 .welcome-navigator-results[hidden] { display: none; }
 .welcome-navigator-result {
-  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 9px 11px;
-  border: 0; border-radius: 9px; background: transparent; color: var(--text-primary);
-  text-align: left; font: inherit; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; padding: 9px 11px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--text-primary); text-align: left; font: inherit; cursor: pointer;
 }
-.welcome-navigator-result:hover, .welcome-navigator-result:focus-visible { background: var(--bg-surface-2); outline: none; }
+.welcome-navigator-result:hover, .welcome-navigator-result:focus-visible {
+  background: var(--bg-surface-2); outline: none;
+}
+.spearch-result-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.spearch-result-copy strong { font-size: .88rem; font-weight: 650; }
+.spearch-result-copy small { color: var(--text-muted); font-size: .74rem; line-height: 1.35; }
+.spearch-result-arrow { padding-left: 10px; color: var(--text-muted); }
 .welcome-navigator-empty { padding: 12px; color: var(--text-muted); font-size: .86rem; }
-.welcome-navigator-results { max-height: min(54vh, 390px); overflow-y: auto; }
-.spearch-result-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
-.spearch-result-copy strong { font-size: .88rem; font-weight: 650; }
-.spearch-result-copy small { color: var(--text-muted); font-size: .74rem; line-height: 1.35; }
-.spearch-result-arrow { color: var(--text-muted); padding-left: 10px; }
-.welcome-navigator-result { justify-content: space-between; gap: 12px; }
-.welcome-navigator { width: min(100%, 620px); }
+
 @media (max-width: 767px), (pointer: coarse) {
- .welcome-screen { min-height: min(760px, calc(100dvh - 86px)); justify-content: center; padding-top: clamp(18px, 5vh, 42px); padding-bottom: clamp(18px, 5vh, 42px); }
- .welcome-navigator { width: 100%; max-width: 620px; }
- .welcome-navigator-results { max-height: 48vh; }
-}
-.welcome-navigator-results { max-height: min(54vh, 390px); overflow-y: auto; }
-.spearch-result-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
-.spearch-result-copy strong { font-size: .88rem; font-weight: 650; }
-.spearch-result-copy small { color: var(--text-muted); font-size: .74rem; line-height: 1.35; }
-.spearch-result-arrow { color: var(--text-muted); padding-left: 10px; }
-.welcome-navigator-result { justify-content: space-between; gap: 12px; }
-.welcome-navigator { width: min(100%, 620px); }
-@media (max-width: 767px), (pointer: coarse) {
-  .welcome-screen { min-height: min(760px, calc(100dvh - 86px)); justify-content: center; padding-top: clamp(18px, 5vh, 42px); padding-bottom: clamp(18px, 5vh, 42px); }
-  .welcome-navigator { width: 100%; max-width: 620px; }
-  .welcome-navigator-results { max-height: 48vh; }
-}
-@media (max-width: 767px), (pointer: coarse) {
-  .welcome-screen { width: 100%; max-width: 560px; padding: 20px 12px 16px; gap: 15px; }
-  .welcome-hero { gap: 12px; }
-  .welcome-heading { font-size: clamp(1.35rem, 6vw, 1.75rem); }
-  .welcome-subtext { max-width: 330px; font-size: .88rem; line-height: 1.5; }
-  .welcome-capabilities { display: none !important; }
-  .starter-prompts-section { display: none !important; }
-  .welcome-navigator { min-height: 52px; margin-top: 5px; }
-  .welcome-navigator input { height: 48px; font-size: .9rem; }
-  .welcome-navigator kbd { display: none; }
-  .workspace-header .header-center,
-  .workspace-header #openNovaBtn,
-  .workspace-header #studyModeToggleBtn,
-  .workspace-header #canvasToggleBtn,
-  .workspace-header #pinCurrentChatBtn,
-  .workspace-header #exportCurrentChatBtn,
-  .workspace-header #renameActiveChatBtn { display: none !important; }
-  .workspace-header { min-height: 54px; padding: 7px 10px !important; gap: 6px !important; }
-  .header-left { flex: 1; min-width: 0; }
-  .header-chat-title { max-width: min(62vw, 260px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* A native-app rhythm: one compact toolbar row, then the conversation. */
+  #appShell .workspace-header {
+    display: flex !important; align-items: center !important; justify-content: space-between;
+    height: 54px !important; min-height: 54px !important; padding: 5px 10px !important;
+    gap: 6px !important;
+  }
+  #appShell .header-left { flex: 1 1 auto; min-width: 0; }
+  #appShell .header-center,
+  #appShell .workspace-header #openNovaBtn,
+  #appShell .workspace-header #studyModeToggleBtn,
+  #appShell .workspace-header #canvasToggleBtn,
+  #appShell .workspace-header #pinCurrentChatBtn,
+  #appShell .workspace-header #exportCurrentChatBtn,
+  #appShell .workspace-header #renameActiveChatBtn { display: none !important; }
+  #appShell .header-right { display: flex; flex: 0 0 auto; width: auto; max-width: none; gap: 4px !important; }
+  #appShell .header-right .icon-btn,
+  #appShell .mobile-menu-trigger { width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
+  #appShell .header-chat-title {
+    max-width: min(54vw, 250px); overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; font-size: .9rem;
+  }
+  #appShell .chat-scroll-container {
+    padding: 8px 12px 14px !important; scroll-padding-block: 12px;
+  }
+  #appShell .chat-stream-inner { gap: 12px !important; }
+  #appShell .message-row { gap: 6px; }
+  #appShell .message-content { font-size: .94rem; line-height: 1.62; }
+  #appShell .message-content :is(p,ul,ol,blockquote,pre,table) { margin-block: .58em; }
+
+  /* The composer stays close to the keyboard, without swallowing the chat. */
+  #appShell .composer-region {
+    padding: 5px 9px max(8px, env(safe-area-inset-bottom)) !important;
+    background: linear-gradient(180deg, transparent, var(--bg-app) 12%) !important;
+  }
+  #appShell .composer-container { gap: 3px !important; }
+  #appShell .composer-box {
+    padding: 6px 8px !important; border-radius: 17px !important;
+  }
+  #appShell .composer-textarea {
+    min-height: 38px !important; max-height: 112px !important;
+    line-height: 1.45; font-size: 16px;
+  }
+  #appShell .composer-toolbar { flex-wrap: nowrap !important; gap: 4px !important; }
+  #appShell .composer-tools-left { flex: 1 1 auto; flex-wrap: nowrap !important; gap: 3px !important; }
+  #appShell .composer-tools-right { flex: 0 0 auto; margin-left: auto; }
+  #appShell .composer-tool-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 38px; min-height: 38px; padding: 6px !important;
+    border-radius: 11px; font-size: 0 !important;
+  }
+  #appShell .composer-tool-btn svg { width: 18px; height: 18px; }
+  #appShell .composer-tool-btn span { display: none !important; }
+  #appShell .send-btn, #appShell .stop-btn {
+    min-width: 42px; min-height: 40px; padding-inline: 11px;
+    border-radius: 12px;
+  }
+  #appShell .composer-footnote,
+  #appShell .ai-accuracy-notice { display: none !important; }
+  #appShell .message-actions { gap: 4px; }
+  #appShell .msg-action-btn { min-height: 36px; }
+
+  /* Welcome screen keeps its colour and particles, but no longer crowds the viewport. */
+  #appShell .welcome-screen {
+    width: 100%; max-width: 560px; min-height: min(680px, calc(100dvh - 76px));
+    padding: 16px 10px 12px !important; gap: 12px !important;
+    justify-content: center;
+  }
+  #appShell .welcome-hero { gap: 9px !important; }
+  #appShell .welcome-prism-badge { width: 54px; height: 54px; }
+  #appShell .welcome-prism-badge img { max-width: 36px; max-height: 36px; }
+  #appShell .welcome-heading { font-size: clamp(1.35rem, 5.8vw, 1.7rem); line-height: 1.2; }
+  #appShell .welcome-subtext { max-width: 330px; padding-inline: 4px; font-size: .86rem; line-height: 1.45; }
+  #appShell .welcome-details { gap: 10px; }
+  #appShell .welcome-navigator { width: 100%; min-height: 50px; margin: 2px auto 0; padding-inline: 12px; border-radius: 15px; }
+  #appShell .welcome-navigator input { height: 46px; font-size: .9rem; }
+  #appShell .welcome-navigator kbd { display: none; }
+  #appShell .welcome-navigator-results { max-height: 44vh; }
+  #appShell .welcome-capabilities,
+  #appShell .starter-prompts-section { display: none !important; }
 }
 @media (max-width: 380px) {
-  .welcome-screen { padding-inline: 9px; }
-  .welcome-navigator { gap: 8px; padding-inline: 11px; }
+  #appShell .workspace-header { padding-inline: 7px !important; }
+  #appShell .header-chat-title { max-width: 46vw; font-size: .84rem; }
+  #appShell .chat-scroll-container { padding-inline: 9px !important; }
+  #appShell .composer-region { padding-inline: 7px !important; }
+  #appShell .welcome-screen { padding-inline: 8px !important; }
+  #appShell .welcome-navigator { gap: 8px; }
+}
+@media (max-height: 680px) and (max-width: 767px) {
+  #appShell .welcome-screen { min-height: 0; padding-block: 8px !important; gap: 8px !important; }
+  #appShell .welcome-prism-badge { width: 44px; height: 44px; }
+  #appShell .welcome-prism-badge img { max-width: 30px; max-height: 30px; }
+  #appShell .welcome-heading { font-size: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome-navigator, .welcome-navigator-result { transition: none !important; }
