@@ -315,7 +315,7 @@
 
 /* Mobile chat ambience: keep the colour field on the viewport, beneath transparent chat content. */
 @media (max-width: 1024px) and (pointer: coarse) {
-  #appShell #chatScrollContainer {
+  html[data-theme="prism"] #appShell #chatScrollContainer {
     position: relative !important;
     isolation: isolate !important;
     background-color: #030306 !important;
@@ -327,7 +327,7 @@
     background-repeat: no-repeat !important;
     background-size: 100% 100% !important;
   }
-  #appShell #chatScrollContainer > .rainbow-nano-particles {
+  html[data-theme="prism"] #appShell #chatScrollContainer > .rainbow-nano-particles {
     position: absolute !important;
     inset: 0 !important;
     z-index: 0 !important;
@@ -336,35 +336,35 @@
     height: 100% !important;
     pointer-events: none !important;
   }
-  #appShell #chatStreamInner {
+  html[data-theme="prism"] #appShell #chatStreamInner {
     position: relative !important;
     z-index: 1 !important;
     background: transparent !important;
   }
-  #appShell #welcomeScreen {
+  html[data-theme="prism"] #appShell #welcomeScreen {
     position: relative !important;
     z-index: 1 !important;
     background: transparent !important;
   }
-  #appShell :where(button,a,[role="button"],[role="tab"],input,textarea,select,
+  html[data-theme="prism"] #appShell :where(button,a,[role="button"],[role="tab"],input,textarea,select,
     .composer-box,.welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
     .sidebar-nav-btn,.chat-item,.starter-card,.capability-chip,.msg-action-btn,
     .composer-tool-btn,.icon-btn,.mode-toggle-btn,.modal-dialog,.modal-panel,
     .dropdown-menu,.popover,.control-pill-select,.filter-pill,.prompt-template-card) {
     border-radius: 16px !important;
   }
-  #appShell :where(.workspace-header,.composer-box,.modal-dialog,.modal-panel) {
+  html[data-theme="prism"] #appShell :where(.workspace-header,.composer-box,.modal-dialog,.modal-panel) {
     border-radius: 22px !important;
   }
-  .rw-mobile-tabbar,
-  .rw-mobile-tabbar button { border-radius: 16px !important; }
-  .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
+  html[data-theme="prism"] .rw-mobile-tabbar,
+  html[data-theme="prism"] .rw-mobile-tabbar button { border-radius: 16px !important; }
+  html[data-theme="prism"] .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
 }
 
 
 /* Touch-device glass surfaces: let the ambient spectrum remain visible through UI chrome. */
 @media (max-width: 1024px) and (pointer: coarse) {
-  #appShell #sidebar.sidebar {
+  html[data-theme="prism"] #appShell #sidebar.sidebar {
     background:
       radial-gradient(ellipse at 8% 18%, rgba(174, 62, 255, .13), transparent 52%),
       radial-gradient(ellipse at 92% 42%, rgba(48, 119, 255, .11), transparent 54%),
@@ -379,11 +379,11 @@
     backdrop-filter: blur(22px) saturate(1.2) !important;
   }
 
-  #appShell .sidebar-header,
-  #appShell .sidebar-footer,
-  #appShell .sidebar-nav-btn,
-  #appShell .chat-item,
-  #appShell .chat-item-actions {
+  html[data-theme="prism"] #appShell .sidebar-header,
+  html[data-theme="prism"] #appShell .sidebar-footer,
+  html[data-theme="prism"] #appShell .sidebar-nav-btn,
+  html[data-theme="prism"] #appShell .chat-item,
+  html[data-theme="prism"] #appShell .chat-item-actions {
     background-color: rgba(5, 5, 11, .48) !important;
     background-image: linear-gradient(115deg,
       rgba(171, 62, 255, .055),
@@ -393,10 +393,10 @@
     backdrop-filter: blur(12px) !important;
   }
 
-  #appShell .workspace-header,
-  #appShell .composer-region,
-  #appShell .composer-box,
-  .rw-mobile-tabbar {
+  html[data-theme="prism"] #appShell .workspace-header,
+  html[data-theme="prism"] #appShell .composer-region,
+  html[data-theme="prism"] #appShell .composer-box,
+  html[data-theme="prism"] .rw-mobile-tabbar {
     background-color: rgba(4, 4, 9, .72) !important;
     background-image:
       radial-gradient(ellipse at 8% 50%, rgba(171, 62, 255, .12), transparent 62%),
@@ -406,25 +406,25 @@
     backdrop-filter: blur(20px) saturate(1.22) !important;
   }
 
-  #appShell .composer-region {
+  html[data-theme="prism"] #appShell .composer-region {
     background-color: rgba(3, 3, 7, .42) !important;
   }
 
-  #appShell .composer-box {
+  html[data-theme="prism"] #appShell .composer-box {
     background-color: rgba(5, 5, 11, .70) !important;
     border-color: rgba(150, 135, 190, .22) !important;
   }
 
-  #appShell .chat-item.active,
-  #appShell .sidebar-nav-btn.active,
-  #appShell .sidebar-nav-btn[aria-current="page"] {
+  html[data-theme="prism"] #appShell .chat-item.active,
+  html[data-theme="prism"] #appShell .sidebar-nav-btn.active,
+  html[data-theme="prism"] #appShell .sidebar-nav-btn[aria-current="page"] {
     background-color: rgba(92, 72, 150, .18) !important;
     background-image: linear-gradient(110deg,
       rgba(171, 62, 255, .10), rgba(55, 112, 255, .075),
       rgba(30, 222, 160, .055)) !important;
   }
 
-  #appShell .chat-item-actions {
+  html[data-theme="prism"] #appShell .chat-item-actions {
     border-radius: 12px !important;
   }
 }
