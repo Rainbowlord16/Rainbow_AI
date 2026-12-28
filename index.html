@@ -10297,6 +10297,73 @@ body { overflow: hidden; }
 })();
 </script>
 
+
+<style id="rainbow-compact-welcome-recovery-v3">
+/* Final mobile welcome layout: restore the hero and Spearch, retain the user's
+   intentionally minimal screen, and never show the starter/capability panels. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  #welcomeScreen {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 14px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #welcomeScreen > .welcome-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 10px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #welcomeScreen .welcome-prism-badge,
+  #welcomeScreen .welcome-heading {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #welcomeScreen .welcome-heading {
+    display: block !important;
+    margin: 0 !important;
+  }
+  #welcomeScreen > .welcome-details {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: min(100%, 560px) !important;
+    gap: 10px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #welcomeScreen .welcome-subtext {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #welcomeScreen .welcome-navigator {
+    display: flex !important;
+    width: 100% !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #welcomeScreen .welcome-capabilities,
+  #welcomeScreen .starter-prompts-section,
+  #welcomeScreen #starterPromptsGrid,
+  #welcomeScreen #shuffleStartersBtn {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+</style>
+<!-- RAINBOW_COMPACT_WELCOME_RECOVERY_V3 -->
 </body>
 </html>
 
