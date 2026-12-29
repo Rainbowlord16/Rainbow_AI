@@ -6930,6 +6930,62 @@ html[data-theme="prism"] #appShell .composer-box {
 html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !important; }
 </style>
 
+<style id="rainbow-pro-unified-atmosphere-v3">
+/* Rainbow Pro: one continuous colour field across every workspace surface.
+   Keep OLED black as the base; let the same balanced spectrum show through
+   the header, chat, welcome, composer, sidebar and mobile dock. */
+html[data-theme="prism"] #appShell {
+  background-color:#000 !important;
+  background-image:
+    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.17),transparent 76%),
+    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.15),transparent 78%),
+    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.11),transparent 78%),
+    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.10),transparent 76%) !important;
+}
+html[data-theme="prism"] #appShell :is(
+  .sidebar,.sidebar-header,.sidebar-footer,.workspace-header,
+  .workspace-main,.workspace-body,.chat-column,.chat-scroll-container,
+  .composer-region,.composer-box
+) {
+  background-color:rgba(0,0,0,.58) !important;
+  background-image:
+    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.15),transparent 76%),
+    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.13),transparent 78%),
+    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.095),transparent 78%),
+    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.09),transparent 76%) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.18) !important;
+  backdrop-filter:blur(18px) saturate(1.18) !important;
+}
+html[data-theme="prism"] #appShell .workspace-main,
+html[data-theme="prism"] #appShell .workspace-body,
+html[data-theme="prism"] #appShell .chat-column {
+  background-color:transparent !important;
+}
+html[data-theme="prism"] #appShell #welcomeScreen::before {
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(176,58,255,.17),transparent 42%),
+    radial-gradient(ellipse at 78% 22%,rgba(48,119,255,.15),transparent 44%),
+    radial-gradient(ellipse at 54% 82%,rgba(30,222,160,.11),transparent 46%) !important;
+}
+html[data-theme="prism"] #appShell .welcome-navigator {
+  border:1px solid transparent !important;
+  background:
+    linear-gradient(rgba(3,3,8,.78),rgba(3,3,8,.78)) padding-box,
+    linear-gradient(110deg,rgba(176,58,255,.58),rgba(48,119,255,.52),rgba(30,222,160,.46),rgba(255,85,174,.42)) border-box !important;
+  box-shadow:0 8px 30px rgba(105,70,255,.08) !important;
+}
+html[data-theme="prism"] body > nav.rw-mobile-tabbar {
+  background-color:rgba(0,0,0,.62) !important;
+  background-image:
+    radial-gradient(ellipse at 0% 50%,rgba(176,58,255,.16),transparent 68%),
+    radial-gradient(ellipse at 100% 50%,rgba(48,119,255,.14),transparent 70%),
+    linear-gradient(110deg,rgba(30,222,160,.08),transparent 52%) !important;
+  border-color:rgba(143,125,255,.2) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.2) !important;
+  backdrop-filter:blur(22px) saturate(1.2) !important;
+}
+</style>
+
 </body></html>`;pre.parentElement.appendChild(frame);button.disabled=true;button.textContent="Diagram preview";});pre.parentElement.insertBefore(button,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.copyReady)return;pre.parentElement.dataset.copyReady="1";const copyCode=document.createElement("button");copyCode.type="button";copyCode.className="message-action-btn";copyCode.textContent="Copy code";copyCode.title="Copy this code block";copyCode.setAttribute("aria-label","Copy code block");copyCode.addEventListener("click",async()=>{try{await copyTextToClipboard(code.textContent||"");copyCode.textContent="Copied";notify("Code copied.");setTimeout(()=>{if(copyCode.isConnected)copyCode.textContent="Copy code";},1600);}catch{notify("Clipboard access was blocked. Check your browser permissions and try again.");}});pre.parentElement.insertBefore(copyCode,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const cls=code.className||"",match=cls.match(/language-([a-z0-9_+-]+)/i),lang=(match?.[1]||"").toLowerCase();if(!["html","javascript","js"].includes(lang))return;const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.labReady)return;pre.parentElement.dataset.labReady="1";const run=document.createElement("button");run.type="button";run.className="message-action-btn";run.textContent="Run in sandbox";run.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Sandboxed code preview";frame.setAttribute("sandbox","allow-scripts");frame.style.cssText="width:100%;height:280px;border:1px solid var(--border-default);border-radius:10px;background:white;margin-top:8px";const source=code.textContent||"";frame.srcdoc=lang==="html"?source:"<!doctype html><html><body><pre id='out'></pre><script>const old=console.log;console.log=(...a)=>{document.getElementById('out').textContent+=a.join(' ')+String.fromCharCode(10);old(...a)};</scr"+"ipt><script>"+source.split("<"+"/"+"script").join("<"+String.fromCharCode(92)+"/script")+"</scr"+"ipt></body></html>";pre.parentElement.appendChild(frame);run.disabled=true;run.textContent="Preview running";});pre.parentElement.insertBefore(run,pre);});
