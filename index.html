@@ -6930,59 +6930,63 @@ html[data-theme="prism"] #appShell .composer-box {
 html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !important; }
 </style>
 
-<style id="rainbow-pro-unified-atmosphere-v3">
-/* Rainbow Pro: one continuous colour field across every workspace surface.
-   Keep OLED black as the base; let the same balanced spectrum show through
-   the header, chat, welcome, composer, sidebar and mobile dock. */
+<style id="rainbow-pro-unified-atmosphere-v4">
+/* Rainbow Pro: preserve the shared spectrum while allowing animated particles
+   to remain crisp and visible through the complete workspace. */
 html[data-theme="prism"] #appShell {
   background-color:#000 !important;
   background-image:
-    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.17),transparent 76%),
-    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.15),transparent 78%),
-    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.11),transparent 78%),
-    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.10),transparent 76%) !important;
+    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.13),transparent 76%),
+    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.12),transparent 78%),
+    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.085),transparent 78%),
+    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.075),transparent 76%) !important;
+}
+html[data-theme="prism"] #appShell > canvas.rainbow-nano-particles {
+  position:fixed !important; inset:0 !important; z-index:0 !important;
+  display:block !important; visibility:visible !important; opacity:.92 !important;
+  width:100vw !important; height:100dvh !important; pointer-events:none !important;
 }
 html[data-theme="prism"] #appShell :is(
   .sidebar,.sidebar-header,.sidebar-footer,.workspace-header,
-  .workspace-main,.workspace-body,.chat-column,.chat-scroll-container,
   .composer-region,.composer-box
 ) {
-  background-color:rgba(0,0,0,.58) !important;
+  background-color:rgba(0,0,0,.30) !important;
   background-image:
-    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.15),transparent 76%),
-    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.13),transparent 78%),
-    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.095),transparent 78%),
-    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.09),transparent 76%) !important;
-  -webkit-backdrop-filter:blur(18px) saturate(1.18) !important;
-  backdrop-filter:blur(18px) saturate(1.18) !important;
+    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.10),transparent 76%),
+    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.09),transparent 78%),
+    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.065),transparent 78%) !important;
+  -webkit-backdrop-filter:blur(4px) saturate(1.12) !important;
+  backdrop-filter:blur(4px) saturate(1.12) !important;
 }
-html[data-theme="prism"] #appShell .workspace-main,
-html[data-theme="prism"] #appShell .workspace-body,
-html[data-theme="prism"] #appShell .chat-column {
+html[data-theme="prism"] #appShell :is(
+  .workspace-main,.workspace-body,.chat-column,.chat-scroll-container
+) {
+  background:transparent !important;
   background-color:transparent !important;
+  background-image:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
 }
-html[data-theme="prism"] #appShell #welcomeScreen::before {
-  background:
-    radial-gradient(ellipse at 18% 28%,rgba(176,58,255,.17),transparent 42%),
-    radial-gradient(ellipse at 78% 22%,rgba(48,119,255,.15),transparent 44%),
-    radial-gradient(ellipse at 54% 82%,rgba(30,222,160,.11),transparent 46%) !important;
+html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) {
+  background:transparent !important;
+  background-color:transparent !important;
 }
 html[data-theme="prism"] #appShell .welcome-navigator {
   border:1px solid transparent !important;
   background:
-    linear-gradient(rgba(3,3,8,.78),rgba(3,3,8,.78)) padding-box,
+    linear-gradient(rgba(3,3,8,.62),rgba(3,3,8,.62)) padding-box,
     linear-gradient(110deg,rgba(176,58,255,.58),rgba(48,119,255,.52),rgba(30,222,160,.46),rgba(255,85,174,.42)) border-box !important;
   box-shadow:0 8px 30px rgba(105,70,255,.08) !important;
 }
 html[data-theme="prism"] body > nav.rw-mobile-tabbar {
-  background-color:rgba(0,0,0,.62) !important;
+  background-color:rgba(0,0,0,.34) !important;
   background-image:
-    radial-gradient(ellipse at 0% 50%,rgba(176,58,255,.16),transparent 68%),
-    radial-gradient(ellipse at 100% 50%,rgba(48,119,255,.14),transparent 70%),
-    linear-gradient(110deg,rgba(30,222,160,.08),transparent 52%) !important;
+    radial-gradient(ellipse at 0% 50%,rgba(176,58,255,.12),transparent 68%),
+    radial-gradient(ellipse at 100% 50%,rgba(48,119,255,.11),transparent 70%),
+    linear-gradient(110deg,rgba(30,222,160,.06),transparent 52%) !important;
   border-color:rgba(143,125,255,.2) !important;
-  -webkit-backdrop-filter:blur(22px) saturate(1.2) !important;
-  backdrop-filter:blur(22px) saturate(1.2) !important;
+  -webkit-backdrop-filter:blur(5px) saturate(1.12) !important;
+  backdrop-filter:blur(5px) saturate(1.12) !important;
 }
 </style>
 
