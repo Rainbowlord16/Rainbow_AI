@@ -60,6 +60,20 @@
   #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .7; }
 }
 
+/* Safety guard: the drawer backdrop must never cover the workspace after the
+   mobile drawer has closed (including browser/tab restore edge cases). */
+#appShell:not(.mobile-sidebar-open) > #sidebarBackdrop,
+#appShell:not(.mobile-sidebar-open) > #sidebarBackdrop.visible {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#appShell.mobile-sidebar-open > #sidebarBackdrop.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
 /* 320px phones: prevent header and composer controls from pushing the canvas
    sideways. Text labels yield before controls become inaccessible. */
 @media (max-width: 380px) {
