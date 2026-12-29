@@ -494,6 +494,10 @@ html, body, #appShell {
     radial-gradient(ellipse at 54% 82%, rgba(172, 86, 255, .10), transparent 42%);
   opacity: .95;
 }
+html[data-theme="prism"] #appShell #welcomeScreen::before {
+  content:none !important;
+  display:none !important;
+}
 #appShell #welcomeScreen > canvas.rainbow-nano-particles {
   position: absolute;
   inset: 0;
