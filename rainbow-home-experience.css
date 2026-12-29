@@ -241,24 +241,21 @@
     border-radius: 20px !important;
     overflow: hidden !important;
     isolation: isolate;
-    background: var(--bg-surface-1, #08090d) !important;
-    border: 1px solid color-mix(in srgb, var(--border-default, #34343c) 78%, transparent) !important;
-    box-shadow: 0 5px 18px rgba(0,0,0,.18) !important;
+    background: transparent !important;
+    border: 1px solid color-mix(in srgb, var(--border-default, #34343c) 42%, transparent) !important;
+    box-shadow: none !important;
   }
-  #appShell .composer-region {
-    background: var(--bg-app, #050609) !important;
-    background-image: none !important;
-  }
-  #appShell .composer-box {
-    border-radius: 20px !important;
-    overflow: hidden;
-    background: var(--bg-surface-1, #08090d) !important;
-  }
+  #appShell .composer-region,
+  #appShell .composer-box,
   .rw-mobile-tabbar {
-    background: var(--bg-surface-1, #08090d) !important;
+    background: transparent !important;
+    background-color: transparent !important;
     background-image: none !important;
-    border: 1px solid color-mix(in srgb, var(--border-default, #34343c) 78%, transparent) !important;
-    box-shadow: 0 -4px 22px rgba(0,0,0,.18) !important;
+    box-shadow: none !important;
+  }
+  #appShell .composer-box { border-radius: 20px !important; overflow: hidden; }
+  .rw-mobile-tabbar {
+    border: 1px solid color-mix(in srgb, var(--border-default, #34343c) 42%, transparent) !important;
   }
   .rw-mobile-tabbar button { background: transparent !important; }
 }
@@ -366,25 +363,19 @@
     backdrop-filter: blur(12px) !important;
   }
 
+  /* Rainbow Pro chrome is transparent so the shell atmosphere remains continuous. */
   html[data-theme="prism"] #appShell .workspace-header,
   html[data-theme="prism"] #appShell .composer-region,
   html[data-theme="prism"] #appShell .composer-box,
   html[data-theme="prism"] .rw-mobile-tabbar {
-    background-color: rgba(4, 4, 9, .72) !important;
-    background-image:
-      radial-gradient(ellipse at 8% 50%, rgba(171, 62, 255, .12), transparent 62%),
-      radial-gradient(ellipse at 92% 48%, rgba(55, 112, 255, .11), transparent 64%),
-      linear-gradient(110deg, rgba(30, 222, 160, .035), transparent 48%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(1.22) !important;
-    backdrop-filter: blur(20px) saturate(1.22) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
   }
-
-  html[data-theme="prism"] #appShell .composer-region {
-    background-color: rgba(3, 3, 7, .42) !important;
-  }
-
   html[data-theme="prism"] #appShell .composer-box {
-    background-color: rgba(5, 5, 11, .70) !important;
     border-color: rgba(150, 135, 190, .22) !important;
   }
 
@@ -408,13 +399,11 @@ html[data-theme="prism"] #appShell :is(
   .composer-box,.chat-item,.sidebar-nav-btn,.rw-mobile-tabbar,
   .chat-item-actions
 ) {
-  background-color: rgba(4, 4, 9, .72) !important;
-  background-image:
-    radial-gradient(ellipse at 8% 48%, rgba(171, 62, 255, .11), transparent 64%),
-    radial-gradient(ellipse at 92% 48%, rgba(55, 112, 255, .10), transparent 66%),
-    linear-gradient(110deg, rgba(30, 222, 160, .03), transparent 52%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.18) !important;
-  backdrop-filter: blur(18px) saturate(1.18) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
 /* Compact welcome repair: keep the hero and Spearch, hide only the clutter the
