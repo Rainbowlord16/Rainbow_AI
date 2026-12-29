@@ -6779,99 +6779,7 @@ html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assis
 }
 </style>
 
-<style id="rainbow-mobile-welcome-horizontal-centering-v5">
-@media (max-width: 1024px) and (pointer: coarse) {
-  /* Make the scroll viewport and stream share the same full-width origin. */
-  #chatScrollContainer {
-    width:100% !important;
-    min-width:0 !important;
-    box-sizing:border-box !important;
-    padding-left:10px !important;
-    padding-right:10px !important;
-    overflow-x:hidden !important;
-  }
-  #chatStreamInner {
-    display:flex !important;
-    flex-direction:column !important;
-    align-items:stretch !important;
-    width:100% !important;
-    max-width:100% !important;
-    min-width:0 !important;
-    margin-left:0 !important;
-    margin-right:0 !important;
-    box-sizing:border-box !important;
-  }
-  #welcomeScreen:not(.hidden) {
-    position:relative !important;
-    left:auto !important;
-    right:auto !important;
-    transform:none !important;
-    float:none !important;
-    align-self:center !important;
-    width:min(100%,560px) !important;
-    max-width:560px !important;
-    min-width:0 !important;
-    margin-left:auto !important;
-    margin-right:auto !important;
-    padding-left:10px !important;
-    padding-right:10px !important;
-    box-sizing:border-box !important;
-  }
-  #welcomeScreen > .welcome-hero,
-  #welcomeScreen > .welcome-details {
-    width:100% !important;
-    max-width:100% !important;
-    min-width:0 !important;
-    box-sizing:border-box !important;
-  }
-  #welcomeScreen .welcome-navigator {
-    width:100% !important;
-    max-width:100% !important;
-    min-width:0 !important;
-    box-sizing:border-box !important;
-  }
-}
-</style>
 
-<style id="rainbow-mobile-welcome-clean-final-v4">
-/* Keep the mobile welcome screen minimal. Prompt and capability panels are
-   removed from the welcome DOM; Prompt Studio remains available elsewhere. */
-@media (max-width: 1024px) and (pointer: coarse) {
-  #welcomeScreen:not(.hidden) {
-    display:flex !important; flex-direction:column !important;
-    align-items:center !important; justify-content:center !important;
-    width:100% !important; min-width:0 !important; text-align:center !important;
-    visibility:visible !important; opacity:1 !important;
-  }
-  #welcomeScreen.hidden { display:none !important; }
-  #welcomeScreen > .welcome-hero,
-  #welcomeScreen > .welcome-details {
-    display:flex !important; flex-direction:column !important;
-    align-items:center !important; justify-content:center !important;
-    width:min(100%,560px) !important; min-width:0 !important;
-    visibility:visible !important; opacity:1 !important;
-  }
-  #welcomeScreen .welcome-prism-badge,
-  #welcomeScreen .welcome-logo-image,
-  #welcomeScreen .welcome-heading,
-  #welcomeScreen .welcome-subtext,
-  #welcomeScreen .welcome-navigator {
-    visibility:visible !important; opacity:1 !important;
-  }
-  #welcomeScreen .welcome-prism-badge { display:flex !important; }
-  #welcomeScreen .welcome-logo-image { display:block !important; }
-  #welcomeScreen .welcome-heading { display:block !important; margin:0 !important; }
-  #welcomeScreen .welcome-subtext { display:block !important; }
-  #welcomeScreen .welcome-navigator { display:flex !important; width:100% !important; }
-  #welcomeScreen .welcome-capabilities,
-  #welcomeScreen .capability-chip,
-  #welcomeScreen .starter-prompts-section,
-  #welcomeScreen .starter-prompts-header,
-  #welcomeScreen .starter-prompts-title,
-  #welcomeScreen #starterPromptsGrid,
-  #welcomeScreen #shuffleStartersBtn { display:none !important; visibility:hidden !important; }
-}
-</style>
 </body></html>`;pre.parentElement.appendChild(frame);button.disabled=true;button.textContent="Diagram preview";});pre.parentElement.insertBefore(button,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.copyReady)return;pre.parentElement.dataset.copyReady="1";const copyCode=document.createElement("button");copyCode.type="button";copyCode.className="message-action-btn";copyCode.textContent="Copy code";copyCode.title="Copy this code block";copyCode.setAttribute("aria-label","Copy code block");copyCode.addEventListener("click",async()=>{try{await copyTextToClipboard(code.textContent||"");copyCode.textContent="Copied";notify("Code copied.");setTimeout(()=>{if(copyCode.isConnected)copyCode.textContent="Copy code";},1600);}catch{notify("Clipboard access was blocked. Check your browser permissions and try again.");}});pre.parentElement.insertBefore(copyCode,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const cls=code.className||"",match=cls.match(/language-([a-z0-9_+-]+)/i),lang=(match?.[1]||"").toLowerCase();if(!["html","javascript","js"].includes(lang))return;const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.labReady)return;pre.parentElement.dataset.labReady="1";const run=document.createElement("button");run.type="button";run.className="message-action-btn";run.textContent="Run in sandbox";run.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Sandboxed code preview";frame.setAttribute("sandbox","allow-scripts");frame.style.cssText="width:100%;height:280px;border:1px solid var(--border-default);border-radius:10px;background:white;margin-top:8px";const source=code.textContent||"";frame.srcdoc=lang==="html"?source:"<!doctype html><html><body><pre id='out'></pre><script>const old=console.log;console.log=(...a)=>{document.getElementById('out').textContent+=a.join(' ')+String.fromCharCode(10);old(...a)};</scr"+"ipt><script>"+source.split("<"+"/"+"script").join("<"+String.fromCharCode(92)+"/script")+"</scr"+"ipt></body></html>";pre.parentElement.appendChild(frame);run.disabled=true;run.textContent="Preview running";});pre.parentElement.insertBefore(run,pre);});
@@ -10349,9 +10257,6 @@ body { overflow: hidden; }
 
 
 
-</body>
-</html>
-
 <style id="rainbow-two-image-branding">
 /* Two straightforward raster assets: full lockup when expanded, symbol when compact. */
 #appShell .sidebar-header .brand-icon{width:100%!important;height:64px!important;min-width:0!important;flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
@@ -10362,7 +10267,6 @@ body { overflow: hidden; }
 #appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{display:block!important;width:52px!important;height:52px!important;object-fit:contain!important}
 .welcome-prism-badge>.welcome-logo-image{display:block!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;object-fit:contain!important}
 </style>
-
 
 <style id="rainbow-pro-composer-glowline-v1">
 /* Subtle spectrum glow belongs to the full message composer shell, not its textarea. */
@@ -10388,5 +10292,102 @@ html[data-theme="prism"] #appShell .composer-box {
 }
 </style>
 
-
-
+<style id="rainbow-core-touch-welcome-layout-v6">
+/* One authoritative touch-layout contract.
+   Keep the welcome hero and Spearch centered without changing theme surfaces. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  #appShell #chatScrollContainer:has(#welcomeScreen) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-inline: 10px !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #appShell #chatStreamInner:has(> #welcomeScreen) {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #appShell #welcomeScreen:not(.hidden) {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    align-self: center !important;
+    width: min(100%, 560px) !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: auto !important;
+    padding: 12px 10px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  #appShell #welcomeScreen > .welcome-hero,
+  #appShell #welcomeScreen > .welcome-details {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #appShell #welcomeScreen .welcome-heading,
+  #appShell #welcomeScreen .welcome-subtext {
+    width: auto !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  #appShell #welcomeScreen .welcome-navigator {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  #appShell #welcomeScreen .welcome-capabilities,
+  #appShell #welcomeScreen .starter-prompts-section {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+@media (max-width: 1024px) and (pointer: coarse) and (max-height: 700px) {
+  #appShell #welcomeScreen:not(.hidden) {
+    padding-block: 6px !important;
+    gap: 8px !important;
+  }
+  #appShell #welcomeScreen > .welcome-hero { gap: 8px !important; }
+  #appShell #welcomeScreen .welcome-prism-badge {
+    width: 46px !important;
+    height: 46px !important;
+    flex-basis: 46px !important;
+  }
+  #appShell #welcomeScreen .welcome-heading {
+    font-size: clamp(1.3rem, 3.5vw, 1.7rem) !important;
+    line-height: 1.18 !important;
+  }
+  #appShell #welcomeScreen .welcome-details { gap: 8px !important; }
+  #appShell #welcomeScreen .welcome-subtext {
+    font-size: .85rem !important;
+    line-height: 1.4 !important;
+  }
+}
+</style>
+</body>
+</html>
