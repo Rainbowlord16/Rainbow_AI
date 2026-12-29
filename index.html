@@ -6807,10 +6807,7 @@ html[data-theme] #appShell .workspace-header {
 html[data-theme] #appShell .workspace-main,
 html[data-theme] #appShell .workspace-body,
 html[data-theme] #appShell .chat-column { background:transparent !important; }
-html[data-theme] #appShell .chat-scroll-container {
-  background-color:color-mix(in srgb,var(--bg-app) 68%,transparent) !important;
-  background-image:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--bg-surface-2) 34%,transparent),transparent 76%) !important;
-}
+/* Removed legacy bounded chat-surface background 1; ambient colour is owned by #appShell. */
 html[data-theme] #appShell .composer-region {
   background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg-app) 88%,transparent) 32%) !important;
 }
@@ -6848,14 +6845,7 @@ html[data-theme="prism"] #appShell .composer-box {
     radial-gradient(ellipse at 92% 48%,rgba(55,112,255,.12),transparent 66%),
     linear-gradient(110deg,rgba(30,222,160,.04),transparent 52%) !important;
 }
-html[data-theme="prism"] #appShell .chat-scroll-container {
-  background-color:rgba(0,0,0,.70) !important;
-  background-image:
-    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.20),transparent 76%),
-    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.18),transparent 78%),
-    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.13),transparent 78%),
-    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.12),transparent 76%) !important;
-}
+/* Removed legacy bounded chat-surface background 2; ambient colour is owned by #appShell. */
 html[data-theme="prism"] #appShell .composer-box {
   background-color:rgba(3,3,8,.84) !important;
 }
@@ -6907,13 +6897,7 @@ html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) :is(
   visibility:visible !important;
   opacity:1 !important;
 }
-html[data-theme="prism"] #appShell .chat-scroll-container,
-html[data-theme="prism"] #appShell #chatScrollContainer {
-  background-image:
-    radial-gradient(ellipse 110% 75% at 0% 45%,rgba(176,58,255,.13),transparent 76%),
-    radial-gradient(ellipse 110% 75% at 100% 45%,rgba(48,119,255,.12),transparent 78%),
-    radial-gradient(ellipse 100% 70% at 50% 100%,rgba(30,222,160,.08),transparent 78%) !important;
-}
+/* Removed legacy bounded chat-surface background 3; ambient colour is owned by #appShell. */
 html[data-theme="prism"] #appShell .sidebar,
 html[data-theme="prism"] #appShell .workspace-header,
 html[data-theme="prism"] #appShell .composer-region,
