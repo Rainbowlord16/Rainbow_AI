@@ -291,17 +291,14 @@
 
 /* Mobile chat ambience: keep the colour field on the viewport, beneath transparent chat content. */
 @media (max-width: 1024px) and (pointer: coarse) {
+  /* The old bounded chat-viewport colour panel is removed.
+     Ambient colour now belongs to the full app shell, not a scroll-sized box. */
   html[data-theme="prism"] #appShell #chatScrollContainer {
     position: relative !important;
     isolation: isolate !important;
-    background-color: #030306 !important;
-    background-image:
-      radial-gradient(ellipse 115% 78% at 0% 48%, rgba(176, 58, 255, .28) 0%, rgba(176, 58, 255, .13) 38%, transparent 76%),
-      radial-gradient(ellipse 112% 78% at 100% 46%, rgba(48, 119, 255, .25) 0%, rgba(48, 119, 255, .12) 40%, transparent 78%),
-      radial-gradient(ellipse 105% 72% at 50% 100%, rgba(30, 222, 160, .19) 0%, rgba(30, 222, 160, .08) 42%, transparent 78%),
-      radial-gradient(ellipse 90% 68% at 50% 50%, rgba(143, 67, 255, .16) 0%, transparent 76%) !important;
-    background-repeat: no-repeat !important;
-    background-size: 100% 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
   }
   html[data-theme="prism"] #appShell #chatScrollContainer > .rainbow-nano-particles {
     position: absolute !important;
