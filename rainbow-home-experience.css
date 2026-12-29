@@ -267,7 +267,7 @@
     box-sizing:border-box !important; width:calc(100% - 16px) !important;
     margin:6px 8px 0 !important; border-radius:22px !important;
     overflow:hidden !important; isolation:isolate;
-    background:var(--bg-surface-1,#08090d) !important;
+    background:transparent !important;
     border:1px solid color-mix(in srgb,var(--border-default,#34343c) 78%,transparent) !important;
   }
   #appShell :where(
@@ -331,67 +331,6 @@
   html[data-theme="prism"] .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
 }
 
-
-/* Touch-device glass surfaces: let the ambient spectrum remain visible through UI chrome. */
-@media (max-width: 1024px) and (pointer: coarse) {
-  html[data-theme="prism"] #appShell #sidebar.sidebar {
-    background:
-      radial-gradient(ellipse at 8% 18%, rgba(174, 62, 255, .13), transparent 52%),
-      radial-gradient(ellipse at 92% 42%, rgba(48, 119, 255, .11), transparent 54%),
-      radial-gradient(ellipse at 42% 100%, rgba(30, 222, 160, .08), transparent 56%),
-      rgba(3, 3, 8, .84) !important;
-    background-color: rgba(3, 3, 8, .84) !important;
-    background-image:
-      radial-gradient(ellipse at 8% 18%, rgba(174, 62, 255, .13), transparent 52%),
-      radial-gradient(ellipse at 92% 42%, rgba(48, 119, 255, .11), transparent 54%),
-      radial-gradient(ellipse at 42% 100%, rgba(30, 222, 160, .08), transparent 56%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
-    backdrop-filter: blur(22px) saturate(1.2) !important;
-  }
-
-  html[data-theme="prism"] #appShell .sidebar-header,
-  html[data-theme="prism"] #appShell .sidebar-footer,
-  html[data-theme="prism"] #appShell .sidebar-nav-btn,
-  html[data-theme="prism"] #appShell .chat-item,
-  html[data-theme="prism"] #appShell .chat-item-actions {
-    background-color: rgba(5, 5, 11, .48) !important;
-    background-image: linear-gradient(115deg,
-      rgba(171, 62, 255, .055),
-      rgba(55, 112, 255, .045) 55%,
-      rgba(30, 222, 160, .035)) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    backdrop-filter: blur(12px) !important;
-  }
-
-  /* Rainbow Pro chrome is transparent so the shell atmosphere remains continuous. */
-  html[data-theme="prism"] #appShell .workspace-header,
-  html[data-theme="prism"] #appShell .composer-region,
-  html[data-theme="prism"] #appShell .composer-box,
-  html[data-theme="prism"] .rw-mobile-tabbar {
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-  }
-  html[data-theme="prism"] #appShell .composer-box {
-    border-color: rgba(150, 135, 190, .22) !important;
-  }
-
-  html[data-theme="prism"] #appShell .chat-item.active,
-  html[data-theme="prism"] #appShell .sidebar-nav-btn.active,
-  html[data-theme="prism"] #appShell .sidebar-nav-btn[aria-current="page"] {
-    background-color: rgba(92, 72, 150, .18) !important;
-    background-image: linear-gradient(110deg,
-      rgba(171, 62, 255, .10), rgba(55, 112, 255, .075),
-      rgba(30, 222, 160, .055)) !important;
-  }
-
-  html[data-theme="prism"] #appShell .chat-item-actions {
-    border-radius: 12px !important;
-  }
-}
 
 /* Prism is the OLED theme, not a rule to erase all ambient colour from every component. */
 html[data-theme="prism"] #appShell :is(
