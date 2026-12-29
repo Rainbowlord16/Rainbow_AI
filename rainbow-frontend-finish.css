@@ -6,9 +6,9 @@
   --rw-finish-focus: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--accent-primary);
 }
 
-/* PHONE WELCOME: keep the first impression quiet and centered. The full
-   capability and starter content remains available on larger screens. */
-@media (max-width: 600px) {
+/* TOUCH WELCOME: keep the first impression quiet and centered on phones
+   and tablets. Spearch stays visible; bulky shortcuts and starter cards stay hidden. */
+@media (max-width: 1024px) and (pointer: coarse) {
   #appShell #chatScrollContainer { scroll-padding-block: 18px 24px; }
   #appShell #welcomeScreen {
     width: 100%;
@@ -48,14 +48,15 @@
     opacity: 1 !important;
     width: 100% !important;
   }
-  #appShell #welcomeScreen .welcome-navigator,
-  #appShell #welcomeScreen .welcome-capabilities,
-  #appShell #welcomeScreen .starter-prompts-section {
+  #appShell #welcomeScreen .welcome-navigator {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
   }
-  #appShell #welcomeScreen .welcome-capabilities { display: grid !important; }
+  #appShell #welcomeScreen .welcome-capabilities,
+  #appShell #welcomeScreen .starter-prompts-section {
+    display: none !important;
+  }
   #appShell #welcomeScreen > canvas.rainbow-nano-particles { opacity: .7; }
 }
 
