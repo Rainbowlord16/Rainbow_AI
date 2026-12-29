@@ -10442,36 +10442,39 @@ html[data-theme="prism"] #appShell .composer-box {
 }
 </style>
 
-<style id="rainbow-core-touch-welcome-layout-v6">
-/* One authoritative touch-layout contract.
-   Keep the welcome hero and Spearch centered without changing theme surfaces. */
+<style id="rainbow-core-touch-welcome-layout-v7">
+/* Touch layout: centre compact welcome content, but never clip a taller screen.
+   Auto margins centre only when spare space exists; overflow remains scrollable from the top. */
 @media (max-width: 1024px) and (pointer: coarse) {
   #appShell #chatScrollContainer:has(#welcomeScreen) {
     display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
     width: 100% !important;
     min-width: 0 !important;
+    min-height: 0 !important;
     padding-inline: 10px !important;
     overflow-x: hidden !important;
+    overflow-y: auto !important;
     box-sizing: border-box !important;
   }
   #appShell #chatStreamInner:has(> #welcomeScreen) {
     display: flex !important;
-    flex: 1 1 auto !important;
+    flex: 1 0 auto !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     min-height: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     box-sizing: border-box !important;
   }
   #appShell #welcomeScreen:not(.hidden) {
     display: flex !important;
-    flex: 0 1 auto !important;
+    flex: 0 0 auto !important;
     align-self: center !important;
     width: min(100%, 560px) !important;
     max-width: 560px !important;
@@ -10486,10 +10489,10 @@ html[data-theme="prism"] #appShell .composer-box {
   #appShell #welcomeScreen > .welcome-hero,
   #appShell #welcomeScreen > .welcome-details {
     display: flex !important;
-    flex: 0 1 auto !important;
+    flex: 0 0 auto !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -10510,11 +10513,6 @@ html[data-theme="prism"] #appShell .composer-box {
     min-width: 0 !important;
     margin-inline: auto !important;
     box-sizing: border-box !important;
-  }
-  #appShell #welcomeScreen .welcome-capabilities,
-  #appShell #welcomeScreen .starter-prompts-section {
-    display: none !important;
-    visibility: hidden !important;
   }
 }
 @media (max-width: 1024px) and (pointer: coarse) and (max-height: 700px) {
