@@ -9,6 +9,24 @@
   --rw-device-content-max: 980px;
 }
 
+/* The nano-particle canvas is a background layer, never a flex child.
+   rainbow-nano-particles.js mounts it directly inside #appShell. Without this
+   rule its intrinsic 300x150 canvas participates in the shell's flex layout. */
+#appShell > canvas.rainbow-nano-particles {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  pointer-events: none !important;
+}
+#appShell > .workspace-main {
+  position: relative;
+  z-index: 1;
+}
+
 /* Shared resilience across every workspace module and overlay. */
 html, body, #appShell {
   width: 100%;
