@@ -5,7 +5,7 @@
   "use strict";
   const boot = () => {
     const welcome = document.getElementById("welcomeScreen");
-    const surface = document.getElementById("chatScrollContainer");
+    const surface = document.getElementById("appShell");
     if (!welcome || !surface || surface.dataset.nanoParticlesReady === "1") return;
     surface.dataset.nanoParticlesReady = "1";
 
@@ -67,7 +67,18 @@
           if (p.y > height + 8) p.y = -8;
         }
         const shimmer = 0.78 + Math.sin(p.phase + pulse * 7) * 0.22;
-        const hue = (p.hue + (reduced ? 0 : pulse * 42)) % 360;
+        const theme = document.documentElement.dataset.theme || "dark";
+        const bands = {
+          dark: [218, 82], midnight: [205, 62], light: [222, 58],
+          aurora: [145, 68], nebula: [267, 72], sakura: [326, 48],
+          forest: [96, 58], ember: [14, 48], arctic: [188, 58]
+        };
+        const band = bands[theme];
+        const hue = theme === "prism"
+          ? (p.hue + (reduced ? 0 : pulse * 42)) % 360
+          : band
+            ? (band[0] + (p.hue / 360) * band[1] + (reduced ? 0 : pulse * 3)) % 360
+            : (p.hue + (reduced ? 0 : pulse * 8)) % 360;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius * shimmer, 0, Math.PI * 2);
         ctx.fillStyle = "hsla(" + hue + ", 96%, 68%, " + (p.alpha * shimmer) + ")";
