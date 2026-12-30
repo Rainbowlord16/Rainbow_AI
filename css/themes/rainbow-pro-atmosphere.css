@@ -45,8 +45,19 @@ html[data-theme="prism"] #appShell > .workspace-main {
 /* The large shell surfaces reveal the same atmosphere across every workspace view. */
 html[data-theme="prism"] #appShell #sidebar.sidebar {
   --sidebar-spectrum-fill: #000;
-  background-color: #000 !important;
-  background-image: none !important;
+  /* Keep the panel opaque while restoring its separate spectrum border layer.
+     This late theme rule must retain both background layers from the component. */
+  background:
+    linear-gradient(#000,#000) padding-box,
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--rainbow-red, #ff526b) 72%, transparent) 0%,
+      color-mix(in srgb, var(--rainbow-orange, #ffad45) 72%, transparent) 18%,
+      color-mix(in srgb, var(--rainbow-yellow, #f5e95a) 72%, transparent) 36%,
+      color-mix(in srgb, var(--rainbow-green, #55dc91) 72%, transparent) 54%,
+      color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 72%, transparent) 72%,
+      color-mix(in srgb, var(--rainbow-blue, #7185ff) 72%, transparent) 88%,
+      color-mix(in srgb, var(--rainbow-violet, #c27aff) 72%, transparent) 100%) border-box !important;
+  border: 1px solid transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
