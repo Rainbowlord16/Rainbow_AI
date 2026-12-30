@@ -91,6 +91,40 @@ test("detects Android phone separately from tablet", () => {
   assert.equal(result.profile.device, "phone");
 });
 
+test("identifies Samsung Internet on Android tablets", () => {
+  const result = detect({
+    ua: "Mozilla/5.0 (Linux; Android 14; SM-X200) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36 SamsungBrowser/27.0",
+    platform: "Linux armv8l",
+    touchPoints: 10
+  });
+  assert.equal(result.profile.os, "android");
+  assert.equal(result.profile.device, "tablet");
+  assert.equal(result.profile.browser, "samsung-internet");
+});
+
+test("identifies Android WebView separately from Chrome", () => {
+  const result = detect({
+    ua: "Mozilla/5.0 (Linux; Android 14; SM-X200 Build/UP1A) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.0.0 Safari/537.36; wv)",
+    platform: "Linux armv8l",
+    touchPoints: 10
+  });
+  assert.equal(result.profile.os, "android");
+  assert.equal(result.profile.browser, "android-webview");
+});
+
+test("identifies Edge, Opera and Firefox Android browser families", () => {
+  const cases = [
+    ["Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 EdgA/131.0.0.0", "edge-android"],
+    ["Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 OPR/85.0.0.0", "opera-android"],
+    ["Mozilla/5.0 (Android 14; Mobile; rv:132.0) Gecko/132.0 Firefox/132.0", "firefox-android"]
+  ];
+  for (const [ua, browser] of cases) {
+    const result = detect({ ua, platform: "Linux armv8l", touchPoints: 5 });
+    assert.equal(result.profile.os, "android");
+    assert.equal(result.profile.browser, browser);
+  }
+});
+
 test("detects an installed PWA runtime", () => {
   const result = detect({
     ua: "Mozilla/5.0 (Linux; Android 14; SM-X200) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
