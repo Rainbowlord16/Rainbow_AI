@@ -1,0 +1,46 @@
+/* Rainbow AI iOS/iPadOS presentation. Glass belongs to navigation, not content. */
+html[data-rw-platform="ios"],html[data-rw-platform="ipados"]{
+  --rw-apple-safe-top:env(safe-area-inset-top,0px);
+  --rw-apple-safe-right:env(safe-area-inset-right,0px);
+  --rw-apple-safe-bottom:env(safe-area-inset-bottom,0px);
+  --rw-apple-safe-left:env(safe-area-inset-left,0px);
+  --rw-apple-glass-fill:color-mix(in srgb,var(--bg-surface-1,#171923) 66%,transparent);
+  --rw-apple-glass-edge:color-mix(in srgb,var(--text-primary,#fff) 17%,transparent);
+  --rw-apple-glass-highlight:color-mix(in srgb,var(--text-primary,#fff) 13%,transparent);
+  --rw-apple-glass-shadow:0 12px 34px rgba(0,0,0,.20),0 2px 8px rgba(0,0,0,.12);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+html[data-rw-platform="ios"] body>.rw-mobile-tabbar,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar{
+  bottom:max(8px,calc(var(--rw-apple-safe-bottom) + 7px))!important;
+  left:max(9px,calc(var(--rw-apple-safe-left) + 8px))!important;
+  right:max(9px,calc(var(--rw-apple-safe-right) + 8px))!important;
+  min-height:64px!important;padding:6px!important;gap:3px!important;
+  border:1px solid var(--rw-apple-glass-edge)!important;border-radius:23px!important;
+  background:var(--rw-apple-glass-fill)!important;box-shadow:var(--rw-apple-glass-shadow),inset 0 1px var(--rw-apple-glass-highlight)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(1.75)!important;backdrop-filter:blur(28px) saturate(1.75)!important;
+  isolation:isolate;transform:translateZ(0);
+}
+html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button{
+  min-height:48px!important;border-radius:17px!important;gap:4px!important;font-size:10px!important;font-weight:560!important;
+  transition:background-color 180ms ease,color 180ms ease,transform 180ms ease;
+}
+html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button[aria-current="page"],html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button[aria-current="page"]{
+  background:color-mix(in srgb,var(--text-primary,#fff) 12%,transparent)!important;
+  box-shadow:inset 0 1px color-mix(in srgb,var(--text-primary,#fff) 10%,transparent);
+}
+html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button:active,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button:active{transform:scale(.96)}
+html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button:focus-visible,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button:focus-visible{outline:2px solid var(--accent-primary,#a78bfa);outline-offset:2px}
+html[data-rw-platform="ios"] #appShell .composer-region,html[data-rw-platform="ipados"] #appShell .composer-region{padding-bottom:calc(88px + var(--rw-apple-safe-bottom))!important}
+html[data-rw-platform="ios"] .workspace-header,html[data-rw-platform="ipados"] .workspace-header{
+  padding-left:max(12px,var(--rw-apple-safe-left));padding-right:max(12px,var(--rw-apple-safe-right));
+}
+html[data-rw-platform="ios"] input,html[data-rw-platform="ios"] textarea,html[data-rw-platform="ipados"] input,html[data-rw-platform="ipados"] textarea{font-size:max(16px,1em)}
+@media(max-width:359px){html[data-rw-platform="ios"] body>.rw-mobile-tabbar,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar{min-height:58px!important;border-radius:20px!important}}
+@media(prefers-reduced-transparency:reduce){
+ html[data-rw-platform="ios"] body>.rw-mobile-tabbar,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar{
+  background:var(--bg-surface-1,#171923)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button{transition:none!important}
+}
