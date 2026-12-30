@@ -44,3 +44,20 @@ html[data-rw-platform="ios"] input,html[data-rw-platform="ios"] textarea,html[da
 @media(prefers-reduced-motion:reduce){
  html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button{transition:none!important}
 }
+
+@media(prefers-contrast:more){
+ html[data-rw-platform="ios"] body>.rw-mobile-tabbar,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar{
+  border:2px solid var(--text-primary,#fff)!important;
+  background:var(--bg-surface-1,#171923)!important;
+ }
+ html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button[aria-current="page"],html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button[aria-current="page"]{
+  outline:2px solid currentColor;outline-offset:-3px;
+ }
+}
+@media(forced-colors:active){
+ html[data-rw-platform="ios"] body>.rw-mobile-tabbar,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar{
+  border:1px solid CanvasText!important;background:Canvas!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ html[data-rw-platform="ios"] body>.rw-mobile-tabbar>button,html[data-rw-platform="ipados"] body>.rw-mobile-tabbar>button{color:ButtonText!important}
+}
