@@ -68,7 +68,7 @@ html, body, button, input, textarea, select {
 #appShell :is(button,a,[role="button"]):focus-visible {
   outline: 2px solid var(--accent-primary) !important;
   outline-offset: 3px !important;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-primary) 15%, transparent) !important;
+  box-shadow: none !important;
 }
 #appShell :is(button,a,[role="button"]):disabled,
 #appShell :is(button,a,[role="button"])[aria-disabled="true"] {
