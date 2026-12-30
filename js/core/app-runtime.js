@@ -1439,16 +1439,7 @@ body{padding:16px}
           });
         }
 
-        function showPromptCategory(category) {
-          $$("[data-prompt-cat]").forEach((button) => {
-            const active = button.dataset.promptCat === category;
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-selected", String(active));
-          });
-          $$("[data-prompt-category]").forEach((item) => {
-            item.classList.toggle("hidden", category !== "all" && item.dataset.promptCategory !== category);
-          });
-        }
+
 
 
 
