@@ -44,10 +44,11 @@ html[data-theme="prism"] #appShell > .workspace-main {
 
 /* The large shell surfaces reveal the same atmosphere across every workspace view. */
 html[data-theme="prism"] #appShell #sidebar.sidebar {
-  --sidebar-spectrum-fill: rgba(0,0,0,.28);
-  background-color: transparent !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.08) !important;
-  backdrop-filter: blur(18px) saturate(1.08) !important;
+  --sidebar-spectrum-fill: #000;
+  background-color: #000 !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 html[data-theme="prism"] #appShell .sidebar-header,
 html[data-theme="prism"] #appShell .sidebar-footer {
@@ -80,7 +81,7 @@ html[data-theme="prism"] #appShell :is(.sidebar-nav-btn,.chat-item,.chat-item-ac
 html[data-theme="prism"] #appShell .composer-box {
   border: 1px solid transparent !important;
   background:
-    linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)) padding-box,
+    linear-gradient(#000,#000) padding-box,
     linear-gradient(105deg,#ff526b 0%,#ffad45 16%,#f5e95a 32%,#55dc91 48%,#43c9ed 64%,#7185ff 80%,#c27aff 100%) border-box !important;
   box-shadow:
     0 0 5px rgba(255,82,107,.08),
