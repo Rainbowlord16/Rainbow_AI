@@ -69,12 +69,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Rainbow AI" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<link rel="stylesheet" href="./rainbow-mobile-app.css" />
-<link rel="stylesheet" href="./rainbow-spacing-refinement.css" />
-<link rel="stylesheet" href="./rainbow-visual-refinement.css" />
-<link rel="stylesheet" href="./rainbow-home-experience.css?v=9" />
+<link rel="stylesheet" href="./css/entrypoints/01-early-shell.css" />
 
-<link rel="stylesheet" href="./rainbow-app-updates.css" />
+
+
+
+
 <script src="./rainbow-app-updates.bundle.js" defer></script>
 <script src="./rainbow-touch-compat.js" defer></script>
 <script src="./pwa-register.js" defer></script>
@@ -86,18 +86,10 @@
     <!-- Typography: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="./css/entrypoints/02-vendor.css" />
 
     <!-- Core Sanitization, Markdown & Syntax Highlighting Dependencies -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"
       crossorigin="anonymous"
@@ -119,32 +111,32 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <link rel="stylesheet" href="./css/core/foundation.css" />
-  <link rel="stylesheet" href="./css/components/workspace-windows.css" />
-<link rel="stylesheet" href="./css/components/navigation-personalization.css" />
-<link rel="stylesheet" href="./css/brand/explore-brand-polish.css" />
-<link rel="stylesheet" href="./css/motion/semantic-icon-motion.css" />
-<link rel="stylesheet" href="./css/motion/crafted-icon-motion.css" /><link rel="stylesheet" href="./css/components/background-generation-ui.css" />
-
-<link rel="stylesheet" href="./css/brand/squircle-brand-assets.css" />
-
-<link rel="stylesheet" href="./css/brand/theme-logo-motion-polish.css" />
-<link rel="stylesheet" href="./rainbow-minimal-refinements.css" />
-    <link rel="stylesheet" href="./rainbow-responsive-layouts.css" />
-    <link rel="stylesheet" href="./rainbow-squircle-polish.css" />
-    <link rel="stylesheet" href="./rainbow-mobile-layout-hotfix.css?v=2" />
-    <link rel="stylesheet" href="./css/components/avatar-studio.css" />
-  <link rel="stylesheet" href="./rainbow-brand-refresh.css?v=1">
-
-<link rel="stylesheet" href="./css/brand/logo-render-fix.css" />
-
-<link rel="stylesheet" href="./css/themes/theme-surfaces.css" />
+    <link rel="stylesheet" href="./css/entrypoints/03-workspace-core.css" />
+  
 
 
-<link rel="stylesheet" href="./css/themes/rainbow-pro.css" />
 
 
-<link rel="stylesheet" href="./css/themes/rainbow-pro-sidebar-microglow.css" />
+
+
+
+
+
+    
+    
+    
+    
+  
+
+
+
+
+
+
+
+
+
+
 </head>
 
   <body>
@@ -2959,20 +2951,20 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             if(message.role==="assistant"&&typeof window.marked?.parse==="function"&&typeof window.DOMPurify?.sanitize==="function")content.innerHTML=window.DOMPurify.sanitize(window.marked.parse(String(message.content||"")));else content.textContent=String(message.content||"");
             content.querySelectorAll("pre code.language-mermaid").forEach(code=>{const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.diagramReady)return;pre.parentElement.dataset.diagramReady="1";const button=document.createElement("button");button.type="button";button.className="message-action-btn";button.textContent="Render diagram";button.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Mermaid diagram preview";frame.setAttribute("sandbox","allow-scripts");frame.style.cssText="width:100%;min-height:260px;border:1px solid var(--border-default);border-radius:10px;background:white;margin-top:8px";const encoded=encodeURIComponent(code.textContent||"");frame.srcdoc=`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></scr${"ipt"}></head><body><pre class="mermaid" id="diagram"></pre><script>mermaid.initialize({startOnLoad:false,securityLevel:"strict"});document.getElementById("diagram").textContent=decodeURIComponent("${encoded}");mermaid.run();</scr${"ipt"}>
 
-<link rel="stylesheet" href="./css/brand/logo-final-sizing.css" />
-
-
-<link rel="stylesheet" href="./css/themes/rainbow-pro-clean-finish.css" />
+<link rel="stylesheet" href="./css/entrypoints/04-rainbow-pro-ambient.css" />
 
 
 
 
 
-<link rel="stylesheet" href="./css/themes/workspace-ambient-field.css" />
 
-<link rel="stylesheet" href="./css/themes/rainbow-pro-visibility-ambient-repair.css" />
 
-<link rel="stylesheet" href="./css/themes/rainbow-pro-unified-atmosphere.css" />
+
+
+
+
+
+
 
 </body></html>`;pre.parentElement.appendChild(frame);button.disabled=true;button.textContent="Diagram preview";});pre.parentElement.insertBefore(button,pre);});
             content.querySelectorAll("pre code").forEach(code=>{const pre=code.closest("pre");if(!pre||pre.parentElement.dataset.copyReady)return;pre.parentElement.dataset.copyReady="1";const copyCode=document.createElement("button");copyCode.type="button";copyCode.className="message-action-btn";copyCode.textContent="Copy code";copyCode.title="Copy this code block";copyCode.setAttribute("aria-label","Copy code block");copyCode.addEventListener("click",async()=>{try{await copyTextToClipboard(code.textContent||"");copyCode.textContent="Copied";notify("Code copied.");setTimeout(()=>{if(copyCode.isConnected)copyCode.textContent="Copy code";},1600);}catch{notify("Clipboard access was blocked. Check your browser permissions and try again.");}});pre.parentElement.insertBefore(copyCode,pre);});
@@ -5369,8 +5361,8 @@ if(trigger&&!byId("rainbowExploreOverlay")){
 }
 const temp=byId("temperatureInput"),label=byId("temperatureValueLabel");if(temp){const key="rainbow.ai.generation-creativity.v1";let saved;try{saved=Number(localStorage.getItem(key));}catch{}if(Number.isFinite(saved)&&saved>=Number(temp.min)&&saved<=Number(temp.max))temp.value=String(saved);const update=()=>{const value=Number(temp.value);if(label)label.textContent=value.toFixed(1);temp.setAttribute("aria-valuetext",value.toFixed(1)+" creativity preference");try{localStorage.setItem(key,String(value));}catch{}};temp.addEventListener("input",update);temp.addEventListener("change",update);update();const group=temp.closest(".form-group");if(group&&!group.querySelector(".rw-temperature-note")){const note=document.createElement("p");note.className="form-help rw-temperature-note";note.textContent="Guides the AI toward focused or imaginative responses. Actual sampling temperature is controlled by your gateway, if supported.";group.append(note);}}
 })();
-</script><link rel="stylesheet" href="./css/motion/svg-top-level-animation-system.css" /><link rel="stylesheet" href="./css/brand/hover-visibility.css" />
-<link rel="stylesheet" href="./css/responsive/responsive-redesign.css" />
+</script><link rel="stylesheet" href="./css/entrypoints/05-workspace-finish.css" />
+
 <!-- PROMPT_LIBRARY_RENDERER_REPAIR_V2 -->
 <script>
 /* PROMPT_LIBRARY_RENDERER_REPAIR_V2
@@ -5518,17 +5510,17 @@ const temp=byId("temperatureInput"),label=byId("temperatureValueLabel");if(temp)
   window.addEventListener("pageshow",render);
 })();
 </script>
-  <link rel="stylesheet" href="./rainbow-layout-fixes.css" />
-  <link rel="stylesheet" href="./rainbow-motion-design.css" />
-  <link rel="stylesheet" href="./rainbow-clarity-pass.css" />
-  <link rel="stylesheet" href="./rainbow-svg-universal-motion.css?v=12" />
+  
+  
+  
+  
 
-  <link rel="stylesheet" href="./css/components/sidebar-toggle-contract.css" />
-  <link rel="stylesheet" href="./css/motion/svg-animation-keyframes.css" />
-<link rel="stylesheet" href="./css/brand/sidebar-brand-morph.css" />
-  <link rel="stylesheet" href="./rainbow-final-polish.css?v=2" />
-   <link rel="stylesheet" href="./rainbow-device-experience.css?v=2" />
-   <link rel="stylesheet" href="./rainbow-frontend-finish.css?v=8" />
+  
+  
+
+  
+   
+   
 <script id="rw-svg-motion-autobind-v1">
 (() => {
   "use strict";
@@ -5585,10 +5577,10 @@ const temp=byId("temperatureInput"),label=byId("temperatureValueLabel");if(temp)
 
 
 
-<link rel="stylesheet" href="./css/brand/two-image-branding.css" />
 
-<link rel="stylesheet" href="./css/themes/rainbow-pro-composer-glowline.css" />
 
-<link rel="stylesheet" href="./css/responsive/core-touch-welcome-layout.css" />
+
+
+
 </body>
 </html>

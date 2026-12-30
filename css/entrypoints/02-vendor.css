@@ -1,0 +1,6 @@
+/* Typography and syntax-highlighting vendor stylesheets.
+ * Import order mirrors the original index.html stylesheet order.
+ * Keep this file as imports only so browser cascade order remains explicit.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css");

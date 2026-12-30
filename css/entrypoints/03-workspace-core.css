@@ -1,0 +1,23 @@
+/* Core foundation, components, theme surfaces and the initial Rainbow Pro rules.
+ * Import order mirrors the original index.html stylesheet order.
+ * Keep this file as imports only so browser cascade order remains explicit.
+ */
+@import url("../core/foundation.css");
+@import url("../components/workspace-windows.css");
+@import url("../components/navigation-personalization.css");
+@import url("../brand/explore-brand-polish.css");
+@import url("../motion/semantic-icon-motion.css");
+@import url("../motion/crafted-icon-motion.css");
+@import url("../components/background-generation-ui.css");
+@import url("../brand/squircle-brand-assets.css");
+@import url("../brand/theme-logo-motion-polish.css");
+@import url("../../rainbow-minimal-refinements.css");
+@import url("../../rainbow-responsive-layouts.css");
+@import url("../../rainbow-squircle-polish.css");
+@import url("../../rainbow-mobile-layout-hotfix.css?v=2");
+@import url("../components/avatar-studio.css");
+@import url("../../rainbow-brand-refresh.css?v=1");
+@import url("../brand/logo-render-fix.css");
+@import url("../themes/theme-surfaces.css");
+@import url("../themes/rainbow-pro.css");
+@import url("../themes/rainbow-pro-sidebar-microglow.css");
