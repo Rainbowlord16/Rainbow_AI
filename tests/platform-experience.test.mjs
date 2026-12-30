@@ -40,6 +40,16 @@ test("detects iPhone Safari and exposes the OS version", () => {
   assert.equal(result.dataset.rwPlatform, "ios");
 });
 
+test("detects iPad Safari with an explicit iPad user agent", () => {
+  const result = detect({
+    ua: "Mozilla/5.0 (iPad; CPU OS 18_2 like Mac OS X) AppleWebKit/605.1.15 Version/18.2 Mobile/15E148 Safari/604.1",
+    platform: "iPad",
+    touchPoints: 5
+  });
+  assert.equal(result.profile.os, "ipados");
+  assert.equal(result.profile.device, "tablet");
+});
+
 test("detects desktop-class iPadOS Safari from touch-capable MacIntel", () => {
   const result = detect({
     ua: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.2 Safari/605.1.15",
