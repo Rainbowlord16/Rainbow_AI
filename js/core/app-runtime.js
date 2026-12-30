@@ -863,7 +863,11 @@ body{padding:16px}
 
         // New chat and brand logo
         $("#newChatBtn")?.addEventListener("click", newConversation);
-        $("#brandHomeBtn")?.addEventListener("click", () => { if(window.innerWidth<=1024){ $("#mobileMenuBtn")?.click(); return; } const shell=$("#appShell"); if(!shell)return; shell.classList.toggle("sidebar-collapsed"); });
+        // The brand is a home/new-chat action, never a second sidebar toggle.
+        $("#brandHomeBtn")?.addEventListener("click", () => {
+          newConversation();
+          if (window.innerWidth <= 1024) closeMobileSidebar();
+        });
 
         // Send with Enter; Shift+Enter inserts a newline.
         el.input?.addEventListener("keydown", (event) => {
@@ -977,17 +981,13 @@ body{padding:16px}
         });
 
         // Sidebar collapse and mobile navigation.
-        $("#sidebarCollapseBtn")?.addEventListener("click", () => {
-          $("#appShell")?.classList.toggle("sidebar-collapsed");
-        });
-
-
-
         function closeMobileSidebar({ restoreFocus = false } = {}) {
           const wasOpen = $("#appShell")?.classList.contains("mobile-sidebar-open");
           const sidebar = $("#sidebar");
           const main = $(".workspace-main");
-          $("#appShell")?.classList.remove("mobile-sidebar-open");
+          const shell = $("#appShell");
+          shell?.classList.remove("mobile-sidebar-open");
+          if (window.innerWidth <= 1024) shell?.classList.remove("sidebar-collapsed");
           $("#sidebarBackdrop")?.classList.remove("visible");
           document.body.classList.remove("mobile-nav-open");
           $("#mobileMenuBtn")?.setAttribute("aria-expanded", "false");
@@ -1002,6 +1002,26 @@ body{padding:16px}
           }
           if (restoreFocus && wasOpen && window.innerWidth <= 1024) $("#mobileMenuBtn")?.focus({ preventScroll: true });
         }
+        function syncSidebarCollapseControl() {
+          const control = $("#sidebarCollapseBtn");
+          if (!control) return;
+          const compactNavigation = window.innerWidth <= 1024;
+          control.setAttribute("aria-label", compactNavigation ? "Close navigation drawer" : "Toggle sidebar width");
+          control.title = compactNavigation ? "Close navigation drawer" : "Collapse or expand sidebar (Ctrl+B)";
+        }
+        $("#sidebarCollapseBtn")?.addEventListener("click", () => {
+          const shell = $("#appShell");
+          if (!shell) return;
+          if (window.innerWidth <= 1024) {
+            shell.classList.remove("sidebar-collapsed");
+            closeMobileSidebar({ restoreFocus: true });
+            return;
+          }
+          shell.classList.toggle("sidebar-collapsed");
+          syncSidebarCollapseControl();
+        });
+        syncSidebarCollapseControl();
+
         $("#mobileMenuBtn")?.addEventListener("click", () => {
           const shell = $("#appShell");
           if (!shell) return;
@@ -1031,8 +1051,10 @@ body{padding:16px}
         let mobileNavViewport = window.innerWidth <= 1024;
         window.addEventListener("resize", () => {
           const nextMobileViewport = window.innerWidth <= 1024;
+          if (nextMobileViewport) $("#appShell")?.classList.remove("sidebar-collapsed");
           if (nextMobileViewport !== mobileNavViewport || !nextMobileViewport) closeMobileSidebar();
           mobileNavViewport = nextMobileViewport;
+          syncSidebarCollapseControl();
         }, { passive: true });
         $("#sidebar")?.addEventListener("click", event => {
           if (window.innerWidth > 1024 || !$("#appShell")?.classList.contains("mobile-sidebar-open")) return;
@@ -1887,7 +1909,6 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         if (!activeConversation()) newConversation();
         else renderAll();
 
-        setStatus("Gateway configured", null);
         console.info("Rainbow AI Part 3 initialized.");
         // Public, intentionally small bridge for separately loaded feature modules.
         window.RainbowAppRuntime = Object.freeze({
