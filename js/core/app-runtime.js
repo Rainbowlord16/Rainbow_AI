@@ -863,8 +863,14 @@ body{padding:16px}
 
         // New chat and brand logo
         $("#newChatBtn")?.addEventListener("click", newConversation);
-        // The brand is a home/new-chat action, never a second sidebar toggle.
+        // The brand starts a chat when expanded and is the sole expand affordance in the compact desktop rail.
         $("#brandHomeBtn")?.addEventListener("click", () => {
+          const shell = $("#appShell");
+          if (window.innerWidth > 1024 && shell?.classList.contains("sidebar-collapsed")) {
+            shell.classList.remove("sidebar-collapsed");
+            syncSidebarCollapseControl();
+            return;
+          }
           newConversation();
           if (window.innerWidth <= 1024) closeMobileSidebar();
         });
@@ -1006,8 +1012,14 @@ body{padding:16px}
           const control = $("#sidebarCollapseBtn");
           if (!control) return;
           const compactNavigation = window.innerWidth <= 1024;
-          control.setAttribute("aria-label", compactNavigation ? "Close navigation drawer" : "Toggle sidebar width");
-          control.title = compactNavigation ? "Close navigation drawer" : "Collapse or expand sidebar (Ctrl+B)";
+          const collapsed = $("#appShell")?.classList.contains("sidebar-collapsed");
+          control.setAttribute("aria-label", compactNavigation ? "Close navigation drawer" : "Collapse sidebar");
+          control.title = compactNavigation ? "Close navigation drawer" : "Collapse sidebar (Ctrl+B)";
+          const brand = $("#brandHomeBtn");
+          if (brand && !compactNavigation) {
+            brand.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Rainbow AI home");
+            brand.title = collapsed ? "Expand sidebar" : "Rainbow AI — New Chat";
+          }
         }
         $("#sidebarCollapseBtn")?.addEventListener("click", () => {
           const shell = $("#appShell");
