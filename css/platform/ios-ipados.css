@@ -98,3 +98,10 @@ html[data-rw-platform="ios"] input,html[data-rw-platform="ios"] textarea,html[da
   opacity:0!important;pointer-events:none!important;
  }
 }
+
+/* Wide iPad windows use the persistent sidebar, not the bottom dock. */
+@media (min-width:1025px) {
+ html[data-rw-platform="ipados"] #appShell .composer-region {
+  padding-bottom:calc(var(--space-md,16px) + env(safe-area-inset-bottom,0px))!important;
+ }
+}
