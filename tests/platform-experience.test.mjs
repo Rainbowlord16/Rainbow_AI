@@ -161,3 +161,10 @@ test("service worker precaches every platform asset", async () => {
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/js\/platform\/macos-keyboard-hints\.js/);
 });
+
+test("platform detector loads before macOS keyboard hints", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const detector = html.indexOf('src="./js/core/platform-experience.js" defer');
+  const macHints = html.indexOf('src="./js/platform/macos-keyboard-hints.js" defer');
+  assert.ok(detector >= 0 && macHints > detector);
+});
