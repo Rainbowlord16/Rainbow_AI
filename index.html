@@ -60,11 +60,11 @@
 </script>
 
     <!-- Transparent, logo-only Rainbow favicon. Keep app-install artwork separate. -->
-<link rel="icon" type="image/svg+xml" href="./rainbow-logo-polished.svg" />
-    <link rel="shortcut icon" type="image/svg+xml" href="./rainbow-logo-polished.svg" />
+<link rel="icon" type="image/png" href="./rainbow-logo-cutout.png" />
+    <link rel="shortcut icon" type="image/png" href="./rainbow-logo-cutout.png" />
 
 <!-- iOS Home Screen / PWA Icon -->
-<link rel="apple-touch-icon" href="./rainbow-logo-polished.svg" />
+<link rel="apple-touch-icon" href="./rainbow-logo-cutout.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Rainbow AI" />
@@ -177,10 +177,12 @@
             type="button"
             class="brand-logo-btn"
             title="Rainbow AI — New Chat"
+            aria-label="Rainbow AI home"
           >
             <span class="brand-icon" aria-hidden="true">
-              <img src="./rainbow-logo-lockup.svg" alt="Rainbow AI" class="brand-logo-lockup" />
-              <img src="./rainbow-logo-polished.svg" alt="" class="brand-logo-mark" />
+              <img src="./rainbow-logo-cutout.png" alt="" class="brand-logo-lockup" />
+              <span class="brand-wordmark">Rainbow AI</span>
+              <img src="./rainbow-logo-cutout.png" alt="" class="brand-logo-mark" />
             </span>
           </button>
 
@@ -900,24 +902,9 @@
                 <div id="welcomeScreen" class="welcome-screen">
                   <div class="welcome-hero">
                   <div class="welcome-prism-badge" aria-hidden="true">
-                    <img src="./rainbow-logo-polished.svg" alt="Rainbow AI" class="welcome-logo-image" />
+                    <img src="./rainbow-logo-cutout.png" alt="" class="welcome-logo-image" />
 
-                    <svg class="welcome-original-mark" viewBox="0 0 64 64" fill="none">
-                      <path
-                        d="M10 46 A22 22 0 0 1 54 46"
-                        stroke="url(#brandRainbowGrad)"
-                        stroke-width="6"
-                        stroke-linecap="round"
-                      />
-                      <path
-                        d="M19 46 A13 13 0 0 1 45 46"
-                        stroke="url(#brandRainbowGrad)"
-                        stroke-width="4.5"
-                        stroke-linecap="round"
-                        opacity="0.85"
-                      />
-                      <circle cx="32" cy="46" r="4.5" fill="#ffffff" />
-                    </svg>
+                    
                   </div>
 
                     <h2 class="welcome-heading">Where shall we begin?</h2>
