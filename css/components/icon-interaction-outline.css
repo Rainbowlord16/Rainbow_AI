@@ -55,3 +55,19 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar > button:is(:hover, :focus,
   background-origin: border-box !important;
   background-clip: padding-box, border-box !important;
 }
+
+/* Hard stop for legacy hover/focus/press effects that can still paint a
+   pale aura around an SVG or its button. The border above remains intact. */
+#appShell :is(button, a, [role="button"]):has(svg):is(:hover, :focus, :focus-visible, :active),
+body > nav.rw-mobile-tabbar > button:is(:hover, :focus, :focus-visible, :active) {
+  box-shadow: none !important;
+  filter: none !important;
+  outline: none !important;
+}
+#appShell :is(button, a, [role="button"]):has(svg):is(:hover, :focus, :focus-visible, :active) svg,
+#appShell :is(button, a, [role="button"]):has(svg):is(:hover, :focus, :focus-visible, :active) svg *,
+body > nav.rw-mobile-tabbar > button:is(:hover, :focus, :focus-visible, :active) svg,
+body > nav.rw-mobile-tabbar > button:is(:hover, :focus, :focus-visible, :active) svg * {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
