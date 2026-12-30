@@ -215,7 +215,7 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v93/);
+  assert.match(sw, /rainbow-ai-shell-v94/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/css\/platform\/android\.css/);
@@ -347,4 +347,33 @@ test("welcome eyebrow is absent and small UI labels no longer use tracked all-ca
   assert.match(promptCategory, /text-transform:\s*none/);
   assert.match(promptCategory, /letter-spacing:\s*normal/);
   assert.match(promptCategory, /font-weight:\s*500/);
+});
+
+
+test("security and runtime regressions stay fixed", async () => {
+  const runtime = await readFile(new URL("../js/core/app-runtime.js", import.meta.url), "utf8");
+  const decisionLab = await readFile(new URL("../js/features/decision-lab.js", import.meta.url), "utf8");
+  const worker = await readFile(new URL("../backend/worker.js", import.meta.url), "utf8");
+  const mobile = await readFile(new URL("../js/navigation/mobile-navigation.js", import.meta.url), "utf8");
+  const windows = await readFile(new URL("../js/workspace/workspace-window-manager.js", import.meta.url), "utf8");
+  const personalization = await readFile(new URL("../js/workspace/navigation-personalization.js", import.meta.url), "utf8");
+  const prompts = await readFile(new URL("../js/prompts/prompt-library-renderer.js", import.meta.url), "utf8");
+  const registry = await readFile(new URL("../js/core/workspace-registry.js", import.meta.url), "utf8");
+  const hub = await readFile(new URL("../js/tools/workspace-tool-renderers.js", import.meta.url), "utf8");
+
+  assert.ok(runtime.includes("if(chat.locked&&!state.unlockedIds.has(chat.id))continue"));
+  assert.ok(runtime.includes("fetch(`${base}/health`"));
+  assert.ok(runtime.includes("closeMobileSidebar,"));
+  assert.ok(runtime.includes("conversations: state.conversations.filter(chat=>!chat.locked||state.unlockedIds.has(chat.id))"));
+  assert.ok(decisionLab.includes("validId=v=>typeof v===\"string\"&&/^[A-Za-z0-9_-]{1,48}$/.test(v)"));
+  assert.ok(decisionLab.includes("data-criterion-name=\"'+esc(c.id)+'\""));
+  assert.ok(worker.includes("RAINBOW_INFERENCE_LIMITER.limit"));
+  assert.ok(worker.includes("56 * 1024 * 1024"));
+  assert.ok(mobile.includes("RainbowAppRuntime?.closeMobileSidebar"));
+  assert.ok(windows.includes("const next=await prompt"));
+  assert.ok(personalization.includes("async()=>{if(!await confirm"));
+  assert.ok(prompts.includes("await window.confirm"));
+  assert.ok(registry.includes("status:descriptor.status||current.status||\"active\""));
+  assert.ok(hub.includes('"hub."+key'));
+  assert.ok(hub.includes("retrieve?.(name,name)"));
 });
