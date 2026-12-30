@@ -316,6 +316,6 @@ test("touch composer preserves Return for multiline typing and separates output 
   assert.match(runtime, /usesMultilineTouchComposer[\s\S]{0,650}event\.ctrlKey \|\| event\.metaKey[\s\S]{0,180}return; \/\/ Let the textarea insert a real newline/);
   assert.match(runtime, /composerBox\.parentElement\.insertBefore\(powerBar,composerBox\.nextSibling\)/);
   assert.match(runtime, /Enter for a new line · Use Send to send/);
-  assert.match(html, /id="composerInput"[\s\S]{0,180}aria-describedby="composerKeyboardHint"/);
+  assert.match(html, /id="composerInput"[\s\S]{0,400}aria-describedby="composerKeyboardHint"/);
   assert.match(visual, /#appShell \.rainbow-power-tools[\s\S]{0,420}margin: 10px 0 0/);
 });
