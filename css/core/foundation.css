@@ -764,9 +764,9 @@
 
       .history-group-label {
         font-size: 0.6875rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: normal;
         color: var(--text-muted);
         padding: 4px 8px;
         display: flex;
@@ -1377,9 +1377,9 @@
 
       .starter-prompts-title {
         font-size: 0.78rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: normal;
         color: var(--text-muted);
       }
 
@@ -1422,9 +1422,9 @@
 
       .starter-card-category {
         font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: normal;
         padding: 2px 8px;
         border-radius: var(--radius-full);
         background-color: var(--accent-soft);
@@ -1895,9 +1895,9 @@
       }
       .followup-label {
         font-size: 0.72rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: normal;
         color: var(--text-muted);
       }
       .followup-chips {
@@ -2815,7 +2815,7 @@
       /* Dedicated account settings panel, visually distinct from general app settings. */
       #accountSettingsModal { z-index: 10010 !important; }
       #accountSettingsModal .account-settings-dialog { width: min(640px, calc(100vw - 32px)); max-height: 88vh; overflow: auto; border: 1px solid var(--border-default, rgba(255,255,255,.14)); border-radius: 22px; background: var(--bg-surface-1, #151824); color: var(--text-primary, #f8fafc); box-shadow: 0 28px 90px rgba(0,0,0,.5); }
-      #accountSettingsModal .account-settings-eyebrow { margin: 0 0 4px; color: var(--text-secondary, #aab0c0); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+      #accountSettingsModal .account-settings-eyebrow { margin: 0 0 4px; color: var(--text-secondary, #aab0c0); font-size: .72rem; font-weight: 500; letter-spacing: normal; }
       #accountSettingsModal .account-settings-body { display: grid; gap: 18px; }
       #accountSettingsModal .account-settings-identity { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border-default, rgba(255,255,255,.12)); border-radius: 16px; background: var(--bg-surface-2, rgba(255,255,255,.035)); }
       #accountSettingsModal .account-settings-avatar { width: 48px; height: 48px; flex: 0 0 48px; }
@@ -3188,7 +3188,7 @@ svg[data-rw-motion="generic"]:hover [data-rw-part="stroke"],button:hover svg[dat
       .sidebar-explore-btn{width:100%;min-height:38px;display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:8px 12px;border:1px solid rgba(129,140,248,.28);border-radius:var(--radius-md);color:var(--text-primary);background:linear-gradient(110deg,rgba(59,130,246,.13),rgba(168,85,247,.12));font:650 .82rem var(--font-sans);cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
       .sidebar-explore-btn:hover{border-color:rgba(167,139,250,.65);background:linear-gradient(110deg,rgba(59,130,246,.22),rgba(168,85,247,.2));transform:translateY(-1px)}
       .sidebar-explore-btn svg{flex:0 0 auto}
-      .sidebar-section-label{padding:8px 16px 2px;color:var(--text-muted);font-size:.68rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+      .sidebar-section-label{padding:8px 16px 2px;color:var(--text-muted);font-size:.68rem;font-weight:500;letter-spacing:normal;text-transform:none}
       #appShell.sidebar-collapsed .sidebar-top-actions{align-items:center;padding-inline:6px}
       #appShell.sidebar-collapsed .sidebar-explore-btn{min-height:52px;flex-direction:column;justify-content:center;gap:3px;padding:5px 1px;font-size:9px;letter-spacing:-.02em}
       #appShell.sidebar-collapsed .sidebar-explore-btn span{display:block}
