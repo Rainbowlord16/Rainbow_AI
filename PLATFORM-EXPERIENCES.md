@@ -37,7 +37,7 @@ OS detection is best-effort. Feature selection must use capability flags and pro
 - [x] Liquid Glass-inspired treatment for navigation and controls only, not content cards or message surfaces.
 - [x] Floating bottom navigation on iPhone with content visibly scrolling beneath it.
 - [x] Appropriate tab-bar safe-area clearance and keyboard avoidance.
-- [ ] iPad tab/side navigation adaptation based on available window width, not OS label alone.
+- [x] iPad navigation adapts by available width: top tab bar in compact tablet windows, persistent sidebar in wider windows, and compact bottom dock in narrow split views.
 - [ ] Sidebar and navigation controls remain distinct from the content layer.
 - [ ] Use standard content materials for panels and reading surfaces.
 - [ ] Avoid excessive blur, layered glass, and low-contrast text.
@@ -100,11 +100,11 @@ These integrations are native-app work. Apple's App Intents framework is the rou
 ## Initial iOS/iPadOS web presentation implemented
 
 - [x] Automatic platform/device/runtime/capability detection is loaded before app modules on all five primary HTML pages.
-- [x] iOS/iPadOS-only stylesheet adds a floating translucent navigation dock, safe-area spacing, accessible focus states, keyboard-safe composer clearance, and reduced-transparency/reduced-motion fallbacks.
-- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v78.
+- [x] iOS/iPadOS-only stylesheet adds a floating translucent iPhone dock, width-adaptive iPad top tabs, safe-area spacing, accessible focus states, keyboard-safe composer clearance, and reduced-transparency/reduced-motion/high-contrast fallbacks.
+- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v79.
 - [ ] Validate visually on real iPhone and iPad hardware and current Safari. Physical-device visual confirmation remains outstanding; the user is working from Android hardware.
 - [ ] Complete native-only integrations and establish persistent iOS project generation before adding Swift/App Intents code.
-- [ ] Implement iPad-specific top-level tab/sidebar adaptation after testing the existing workspace sidebar and mobile dock interaction.
+- [x] Implemented width-adaptive iPad top tabs/sidebar behaviour in the web workspace; physical iPad visual validation remains outstanding.
 
 ## macOS implementation checklist
 
@@ -197,7 +197,7 @@ Deferred until iOS/iPadOS and macOS are designed, implemented, and tested. Keep 
 - [x] Hover polish is limited to hover-capable fine pointers; keyboard focus remains visible.
 - [x] Reduced-transparency, reduced-motion, increased-contrast, and forced-colors fallbacks are included.
 - [x] Existing Command-key shortcuts are displayed with macOS Command glyphs in workspace hints and tooltips, with matching `aria-keyshortcuts` metadata.
-- [x] Stylesheet is loaded at the end of the workspace cascade and precached by service worker v78.
+- [x] Stylesheet is loaded at the end of the workspace cascade and precached by service worker v79.
 - [ ] Validate visually on macOS Safari and Chromium at standard, narrow, and full-screen window sizes.
 - [ ] Build a persistent native macOS wrapper before implementing AppKit/SwiftUI menus, native notifications, share/open panels, Spotlight, or App Intents.
 
