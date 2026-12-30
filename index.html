@@ -2465,7 +2465,7 @@
         "use strict";
 
         const $ = (selector, root = document) => root.querySelector(selector);
-        const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+        const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
         // Emergency-safe profile entry point. Capture the click before optional
         // workspace modules can interfere with the regular button handler.
         document.addEventListener("click", event => {
@@ -3936,7 +3936,7 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
         // Search/filter conversation history.
         $("#sidebarSearchInput")?.addEventListener("input", (event) => {
           const query = event.target.value.trim().toLowerCase();
-          $(".history-item", el.history || document).forEach((item) => {
+          $$(".history-item", el.history || document).forEach((item) => {
             item.hidden = !item.textContent.toLowerCase().includes(query);
           });
           $("#sidebarSearchClearBtn")?.classList.toggle("hidden", !query);
@@ -4193,12 +4193,12 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
         }
 
         function showSettingsTab(tabName) {
-          $("[data-settings-tab]").forEach((button) => {
+          $$("[data-settings-tab]").forEach((button) => {
             const active = button.dataset.settingsTab === tabName;
             button.classList.toggle("active", active);
             button.setAttribute("aria-selected", String(active));
           });
-          $("[data-settings-panel]").forEach((panel) => {
+          $$("[data-settings-panel]").forEach((panel) => {
             const active = panel.dataset.settingsPanel === tabName;
             panel.classList.toggle("hidden", !active);
             panel.style.display = active ? "flex" : "none";
@@ -4207,12 +4207,12 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
         }
 
         function showPromptCategory(category) {
-          $("[data-prompt-cat]").forEach((button) => {
+          $$("[data-prompt-cat]").forEach((button) => {
             const active = button.dataset.promptCat === category;
             button.classList.toggle("active", active);
             button.setAttribute("aria-selected", String(active));
           });
-          $("[data-prompt-category]").forEach((item) => {
+          $$("[data-prompt-category]").forEach((item) => {
             item.classList.toggle("hidden", category !== "all" && item.dataset.promptCategory !== category);
           });
         }
@@ -4340,8 +4340,8 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
         // Clear active project filter.
         $("#clearActiveProjectBtn")?.addEventListener("click", () => {
           $("#activeProjectBanner")?.classList.add("hidden");
-          $(".history-item").forEach(item => item.hidden = false);
-          $("[data-filter]").forEach(item => {
+          $$(".history-item").forEach(item => item.hidden = false);
+          $$("[data-filter]").forEach(item => {
             item.classList.toggle("active", item.dataset.filter === "all");
             item.setAttribute("aria-selected", String(item.dataset.filter === "all"));
           });
@@ -4577,7 +4577,7 @@ addCanvasTool("canvasFormatBtn","Executive format",()=>{const e=$("#canvasTextar
 addCanvasTool("canvasTestsBtn","Extract tests",()=>{const e=$("#canvasTextarea");if(!e||!e.value.trim())return notify("Paste code into Canvas first.");if(el.input)el.input.value="Review this code and generate a practical unit-test suite and useful docstrings. Preserve the original code and clearly label assumptions.\n\n"+e.value;sendMessage();});
 addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");if(!e||!e.value.trim())return notify("Canvas is empty.");if(el.input)el.input.value="Review this document and return a unified diff patch. Use - lines for removals and + lines for additions, then explain the changes.\n\n"+e.value;sendMessage();});}
         // Settings tabs and save action.
-        $("[data-settings-tab]").forEach((button) => button.addEventListener("click", () => showSettingsTab(button.dataset.settingsTab)));
+        $$("[data-settings-tab]").forEach((button) => button.addEventListener("click", () => showSettingsTab(button.dataset.settingsTab)));
         $("#saveSettingsBtn")?.addEventListener("click", () => {
           const theme = $("#themeSelect")?.value;
           if (theme) setTheme(theme);
@@ -4640,10 +4640,10 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         }
         function showPromptCategory(category){
           activePromptCategory=category;
-          $("[data-prompt-cat]").forEach(button=>{const active=button.dataset.promptCat===category;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
+          $$("[data-prompt-cat]").forEach(button=>{const active=button.dataset.promptCat===category;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
           renderPromptLibrary();
         }
-        $("[data-prompt-cat]").forEach(button=>button.addEventListener("click",()=>showPromptCategory(button.dataset.promptCat)));
+        $$("[data-prompt-cat]").forEach(button=>button.addEventListener("click",()=>showPromptCategory(button.dataset.promptCat)));
         $("#promptStudioSearchInput")?.addEventListener("input",renderPromptLibrary);
         $("#toggleNewPromptFormBtn")?.addEventListener("click",()=>{$("#editPromptIdInput").value="";$("#newPromptTitleInput").value="";$("#newPromptContentInput").value="";$("#newPromptCategorySelect").value="custom";togglePanel("promptEditorForm",true);});
         $("#cancelPromptFormBtn")?.addEventListener("click",()=>togglePanel("promptEditorForm",false));
@@ -4703,14 +4703,14 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         });
 
         // History filters and utility buttons.
-        $("[data-filter]").forEach((button) => button.addEventListener("click", () => {
+        $$("[data-filter]").forEach((button) => button.addEventListener("click", () => {
           const filter = button.dataset.filter;
-          $("[data-filter]").forEach((item) => {
+          $$("[data-filter]").forEach((item) => {
             const active = item === button;
             item.classList.toggle("active", active);
             item.setAttribute("aria-selected", String(active));
           });
-          $(".history-item", el.history || document).forEach((item) => {
+          $$(".history-item", el.history || document).forEach((item) => {
             const conversation = state.conversations.find((c) => c.title === item.textContent);
             item.hidden = filter === "pinned" ? !conversation?.pinned : filter === "archived" ? !conversation?.archived : filter === "project" ? !conversation?.projectId : false;
           });
@@ -4740,7 +4740,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
         function selectedAvatarCharacter(profile=readProfile()) { return RAINBOW_AVATAR_CHARACTERS[profile.avatarCharacter] ? profile.avatarCharacter : "rainbow-spark"; }
         function renderAvatarStudioSelection() {
           const profile=readProfile(), selected=selectedAvatarCharacter(profile);
-          $("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>{button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected));const icon=button.querySelector("span");if(icon)icon.innerHTML=avatarSvg(button.dataset.avatarCharacter);});
+          $$("#rainbowAvatarChoices [data-avatar-character]").forEach(button=>{button.setAttribute("aria-pressed",String(button.dataset.avatarCharacter===selected));const icon=button.querySelector("span");if(icon)icon.innerHTML=avatarSvg(button.dataset.avatarCharacter);});
           const preview=$("#avatarStudioPreview");if(preview){preview.innerHTML=avatarSvg(selected);preview.setAttribute("aria-label","Selected avatar: "+(RAINBOW_AVATAR_CHARACTERS[selected]||selected));}
         }
         $("#rainbowAvatarChoices")?.addEventListener("click",event=>{
@@ -4753,7 +4753,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
         });
         function setProfileAvatar(imageSrc) {
           const profile=readProfile(), character=selectedAvatarCharacter(profile);
-          $(".profile-avatar").forEach(node => {
+          $$(".profile-avatar").forEach(node => {
             if (imageSrc) { node.textContent = ""; node.style.backgroundImage = "url("+JSON.stringify(imageSrc)+")"; node.style.backgroundSize = "cover"; node.style.backgroundPosition = "center"; }
             else { node.style.backgroundImage = ""; node.innerHTML = avatarSvg(character); }
           });
@@ -4765,7 +4765,7 @@ return '<svg class="rainbow-character-svg" viewBox="0 0 100 100" role="img" aria
           if ($("#profileDisplayName")) $("#profileDisplayName").textContent = name || "Rainbow User";
           const accountEmail = String(profile.account?.email || "").trim();
           if ($("#profileAccountEmail")) $("#profileAccountEmail").textContent = accountEmail || "Saved on this device";
-          $(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.innerHTML=avatarSvg(selectedAvatarCharacter(profile)); }});
+          $$(".profile-avatar").forEach(node => { if(!profile.image) { node.style.backgroundImage=""; node.innerHTML=avatarSvg(selectedAvatarCharacter(profile)); }});
           if ($("#profileNameInput")) $("#profileNameInput").value = name;
           if ($("#profileGreetingSelect")) $("#profileGreetingSelect").value = profile.greeting || "random";
           if ($("#profileImageUrlInput")) $("#profileImageUrlInput").value = profile.image && /^https?:/i.test(profile.image) ? profile.image : "";
