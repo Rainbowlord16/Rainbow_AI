@@ -118,3 +118,35 @@ test("Apple presentation styles remain isolated from Android", async () => {
   assert.match(mac, /data-rw-platform="macos"/);
   assert.doesNotMatch(mac, /data-rw-platform="android"/);
 });
+
+test("macOS displays Command glyphs for shortcut hints", async () => {
+  const macScript = await readFile(new URL("../js/platform/macos-keyboard-hints.js", import.meta.url), "utf8");
+  const titleElement = {
+    attrs: { title: "Collapse or expand sidebar (Ctrl+B)" },
+    getAttribute(name) { return this.attrs[name] || null; },
+    setAttribute(name, value) { this.attrs[name] = value; }
+  };
+  const placeholderElement = {
+    attrs: { placeholder: "Filter chats or press Ctrl+F..." },
+    getAttribute(name) { return this.attrs[name] || null; },
+    setAttribute(name, value) { this.attrs[name] = value; }
+  };
+  const keyHint = { textContent: "Ctrl+K" };
+  const newChat = {
+    title: "Start a new conversation (Ctrl+Shift+O)",
+    querySelector: () => keyHint
+  };
+  const document = {
+    querySelectorAll(selector) {
+      return selector === "[title], [placeholder]"
+        ? [titleElement, placeholderElement]
+        : [keyHint];
+    },
+    getElementById: id => id === "newChatBtn" ? newChat : null
+  };
+  vm.runInNewContext(macScript, { window: { RainbowPlatform: { os: "macos" } }, document });
+  assert.equal(titleElement.attrs.title, "Collapse or expand sidebar (⌘B)");
+  assert.equal(placeholderElement.attrs.placeholder, "Filter chats or press ⌘F...");
+  assert.equal(newChat.title, "Start a new conversation (⌘K)");
+  assert.equal(keyHint.textContent, "⌘K");
+});
