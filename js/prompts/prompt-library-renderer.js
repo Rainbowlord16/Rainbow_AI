@@ -93,7 +93,7 @@
     custom=readCustom();
     const existing=custom.find(item=>item.id===id);
     const item={...(existing||{}),id:id||(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),name,prompt,category:$("#newPromptCategorySelect")?.value||"custom",description:existing?.description||"Your saved reusable prompt."};
-    if(id)custom=custom.map(item=>item.id===id?item: item);
+    if(id)custom=custom.map(existingItem=>existingItem.id===id?item:existingItem);
     else custom.unshift(item);
     if(!saveCustom()){toast("Could not save this prompt on the device.");return;}
     $("#editPromptIdInput").value="";
