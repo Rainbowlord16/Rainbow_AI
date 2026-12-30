@@ -3,7 +3,7 @@
  * Conversation content keeps its existing theme surfaces.
  */
 html[data-rw-platform="macos"] {
-  --rw-mac-glass-fill: rgba(24, 27, 37, .78);
+  --rw-mac-glass-fill: color-mix(in srgb, var(--bg-surface-1, #171923) 78%, transparent);
   --rw-mac-glass-edge: color-mix(in srgb, var(--text-primary, #fff) 12%, transparent);
   --rw-mac-glass-highlight: color-mix(in srgb, var(--text-primary, #fff) 9%, transparent);
   --rw-mac-glass-shadow: 0 8px 28px rgba(0, 0, 0, .12);
