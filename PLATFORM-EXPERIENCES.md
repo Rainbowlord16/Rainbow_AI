@@ -97,6 +97,15 @@ These integrations are native-app work. Apple's App Intents framework is the rou
 - [ ] Do not describe a CSS glass surface as system-provided Liquid Glass.
 - [ ] Confirm current Safari/WebKit support at implementation time.
 
+## Initial iOS/iPadOS web presentation implemented
+
+- [x] Automatic platform/device/runtime/capability detection is loaded before app modules on all five primary HTML pages.
+- [x] iOS/iPadOS-only stylesheet adds a floating translucent navigation dock, safe-area spacing, accessible focus states, keyboard-safe composer clearance, and reduced-transparency/reduced-motion fallbacks.
+- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v74.
+- [ ] Validate visually on real iPhone and iPad hardware and current Safari.
+- [ ] Complete native-only integrations and establish persistent iOS project generation before adding Swift/App Intents code.
+- [ ] Implement iPad-specific top-level tab/sidebar adaptation after testing the existing workspace sidebar and mobile dock interaction.
+
 ## macOS implementation checklist
 
 ### Window and navigation
