@@ -72,7 +72,7 @@
         --accent-secondary: #a855f7;
         --accent-soft: rgba(91, 140, 255, 0.15);
         --accent-glow: rgba(91, 140, 255, 0.32);
-        --focus-ring: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--accent-primary);
+        --focus-ring: none; /* Use a crisp outline instead of a multi-layer halo. */
 
         /* Borders & Dividers */
         --border-subtle: rgba(255, 255, 255, 0.07);
