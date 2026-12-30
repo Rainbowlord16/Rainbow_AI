@@ -12,6 +12,8 @@ on:
       - "*.png"
       - "*.svg"
       - "*.webmanifest"
+      - "css/**"
+      - "js/**"
       - "package.json"
       - "capacitor.config.ts"
       - "scripts/**"
@@ -47,7 +49,7 @@ jobs:
 
       - name: Publish the updater bridge for GitHub Pages
         run: |
-          cp www/rainbow-app-updates.bundle.js ./rainbow-app-updates.bundle.js
+          cp www/js/updates/app-updates.bundle.js ./rainbow-app-updates.bundle.js
           git add rainbow-app-updates.bundle.js
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
