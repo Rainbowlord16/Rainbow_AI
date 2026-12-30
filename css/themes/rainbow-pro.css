@@ -135,7 +135,7 @@ html[data-theme="prism"] #appShell :is(
   .conversation-item,.message-bubble,.message-card,.tool-card,.tool-panel,
   .attachment-card,.settings-section,.setting-row,.workspace-window,.agent-card,
   [role="dialog"],[role="menu"],[role="listbox],
-  button,[role="button],
+  button,[role="button"],
   input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
   textarea,select,summary
 ) {
