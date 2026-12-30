@@ -7,6 +7,7 @@ The scripts extracted from `index.html` remain **classic scripts**, not ES modul
 ## Modules
 
 - `core/app-runtime.js`: main Rainbow AI runtime, chat lifecycle, gateway requests, conversation state, profile and account-facing UI, settings and shared event handlers.
+- `files/file-intelligence.js`: independent local text/PDF/DOCX/spreadsheet metadata and text extraction, exposed as `window.RainbowFileIntelligence` before the app runtime.
 - `features/nova-learning-companion.js`: voice-enabled Nova companion, wired through the small `window.RainbowAppRuntime` bridge. Its `window.RainbowNova` API exposes only `open`, `close`, `ask`, `speakText`, `isBusy` and `clearHistory` to the core runtime.
 - `tools/workspace-tool-renderers.js`: local workspace tools and their rendering helpers.
 - `workspace/workspace-window-manager.js`: floating workspace windows and their saved layouts.
