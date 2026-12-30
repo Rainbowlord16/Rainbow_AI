@@ -82,48 +82,7 @@ async function requestGatewayWithFallback(prompt,signal,personaOverride=null,att
 const powerBar=document.createElement("div");powerBar.className="rainbow-power-tools";powerBar.innerHTML='<label class="form-help">Output <select id="rainbowOutputMode" class="form-select"><option value="normal">Normal</option><option value="markdown">Markdown</option><option value="json">Strict JSON</option><option value="diagram">Mermaid diagram</option></select></label><label class="form-help"><input id="rainbowRelayToggle" type="checkbox"> Agent relay</label><label class="form-help"><input id="rainbowAutoSpeak" type="checkbox"> Speak replies</label><button id="rainbowPolishBtn" class="composer-tool-btn" type="button">Polish prompt</button><button id="rainbowBranchBtn" class="composer-tool-btn" type="button">Fork latest turn</button>';const composerBox=$("#composerBox");if(composerBox)composerBox.insertBefore(powerBar,composerBox.querySelector(".composer-toolbar"));
 const svgActionIcons={polish:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-rw-icon="polish"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>',fork:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-rw-icon="fork"><path d="M6 3v12a4 4 0 0 0 4 4h2"/><path d="m14 15 4 4-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7c0 5 12 0 12-2"/></svg>'};
 const polishBtn=powerBar.querySelector("#rainbowPolishBtn"),forkBtn=powerBar.querySelector("#rainbowBranchBtn");if(polishBtn)polishBtn.innerHTML=svgActionIcons.polish+'<span>Polish prompt</span>';if(forkBtn)forkBtn.innerHTML=svgActionIcons.fork+'<span>Fork latest turn</span>';
-function novaMood(mood,label){const a=$("#novaAvatar");if(a)a.dataset.mood=mood;const l=$("#novaMoodLabel");if(l)l.textContent=label||({idle:"Nova is ready to learn with you!",listening:"I'm listening…",thinking:"Nova is thinking…",speaking:"Nova is speaking!"}[mood]||"Nova is here!");const m=$("#novaMouth");if(m)m.setAttribute("d",mood==="speaking"?"M76 116q14 23 28 0":"M76 119q14 14 28 0");}
-function speakText(text,who){if(!("speechSynthesis"in window))return notify("Speech output is not supported in this browser.");window.speechSynthesis.cancel();const clean=String(text).replace(/[#*_>]/g," ").slice(0,5000);const u=new SpeechSynthesisUtterance(clean);u.lang=navigator.language||"en-US";u.rate=.96;u.onstart=()=>novaMood("speaking",who+" is speaking.");u.onend=()=>novaMood("idle");u.onerror=()=>novaMood("idle");window.speechSynthesis.speak(u);}
-function openNova(){const log=$("#novaChatLog");if(log&&novaHistory.length&&log.children.length===1&&log.firstElementChild.textContent.startsWith("Hi!")){log.replaceChildren();novaHistory.forEach(m=>{const line=document.createElement("div");line.className="nova-line "+(m.role==="user"?"user":"");line.textContent=m.text||"";log.appendChild(line);});}$("#novaDrawer")?.classList.add("open");$("#novaOverlay")?.classList.add("open");$("#novaDrawer")?.setAttribute("aria-hidden","false");$("#novaInput")?.focus();}
-function closeNova(){novaController?.abort();$("#novaDrawer")?.classList.remove("open");$("#novaOverlay")?.classList.remove("open");$("#novaDrawer")?.setAttribute("aria-hidden","true");if(novaRecognition){try{novaRecognition.stop();}catch{}novaRecognition=null;}novaMood("idle");}
-let novaRecognition=null,novaController=null,novaBusy=false;$("#openNovaBtn")?.addEventListener("click",openNova);$("#openNovaSidebarBtn")?.addEventListener("click",()=>{openNova();if(window.innerWidth<=1024)$("#sidebar")?.classList.remove("open");});$("#closeNovaBtn")?.addEventListener("click",closeNova);$("#novaOverlay")?.addEventListener("click",closeNova);
-let novaHistory=[];try{novaHistory=JSON.parse(localStorage.getItem("rainbow_nova_history_v1")||"[]");if(!Array.isArray(novaHistory))novaHistory=[];}catch{novaHistory=[];}function novaLog(role,text){const log=$("#novaChatLog");if(!log)return;const line=document.createElement("div");line.className="nova-line "+(role==="user"?"user":"");line.textContent=text;log.appendChild(line);log.scrollTop=log.scrollHeight;novaHistory.push({role,text});try{localStorage.setItem("rainbow_nova_history_v1",JSON.stringify(novaHistory.slice(-80)));}catch{}}
-async function askNova(text){
-  text=String(text||"").trim();
-  if(!text)return;
-  if(state.busy||novaBusy)return notify("Wait for the current Rainbow AI or Nova request to finish.");
-  novaBusy=true;
-  const controller=new AbortController();
-  novaController=controller;
-  const timeoutMs=Math.min(120000,Math.max(10000,Number($("#requestTimeoutInput")?.value||45)*1000));
-  let timedOut=false;
-  const timeout=setTimeout(()=>{timedOut=true;controller.abort();},timeoutMs);
-  novaLog("user",text);
-  $("#novaInput").value="";
-  novaMood("thinking");
-  const level=$("#novaLevel")?.value||"Curious explorer (8–10)";
-  const topic=$("#novaTopic")?.value||"Surprise me";
-  const prompt="[NOVA LEARNING MODE] You are Nova, a warm age-appropriate learning companion. Learner level: "+level+". Topic: "+topic+". Explain in short encouraging steps, use safe examples, ask one small check-for-understanding question, never request personal details, and do not give dangerous instructions. User: "+text;
-  try{
-    const answer=await requestGatewayWithFallback(prompt,controller.signal,"nova");
-    if(controller.signal.aborted)return;
-    novaLog("assistant",answer);
-    novaMood("idle");
-    if($("#novaSpeakToggle")?.checked)speakText(answer,"Nova");
-    if($("#novaHandsFree")?.checked)setTimeout(()=>{if($("#novaDrawer")?.classList.contains("open"))startNovaMic();},450);
-  }catch(error){
-    if(timedOut)novaLog("assistant","Nova's request timed out. Check the gateway or increase the timeout in Settings.");
-    else if(!controller.signal.aborted)novaLog("assistant","I couldn't reach the learning engine: "+error.message);
-    novaMood("idle");
-  }finally{
-    clearTimeout(timeout);
-    if(novaController===controller)novaController=null;
-    novaBusy=false;
-  }
-}
-$("#novaSendBtn")?.addEventListener("click",()=>askNova($("#novaInput")?.value||""));$("#novaInput")?.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askNova(e.currentTarget.value);}});
-function startNovaMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return notify("Voice input is unavailable in this browser.");if(novaRecognition){const previous=novaRecognition;novaRecognition=null;try{previous.stop();}catch(error){console.warn("Nova voice input could not stop cleanly.",error);}novaMood("idle");return;}let instance=null;try{instance=new SR();novaRecognition=instance;instance.lang=navigator.language||"en-US";instance.interimResults=false;instance.continuous=false;novaMood("listening");instance.onresult=e=>{if(novaRecognition!==instance)return;const t=e.results?.[0]?.[0]?.transcript||"";if(t)askNova(t);};instance.onerror=e=>{if(novaRecognition!==instance)return;novaMood("idle");notify(e.error==="not-allowed"?"Allow microphone access to use Nova voice.":"Nova voice input failed.");};instance.onend=()=>{if(novaRecognition===instance){novaRecognition=null;if(!$("#novaHandsFree")?.checked)novaMood("idle");}};instance.start();}catch(error){if(novaRecognition===instance)novaRecognition=null;novaMood("idle");console.warn("Nova voice input could not start.",error);notify("Could not start Nova voice input. Check microphone permission.");}}
-$("#novaMicBtn")?.addEventListener("click",startNovaMic);$("#novaStopSpeak")?.addEventListener("click",()=>{window.speechSynthesis?.cancel();novaMood("idle");});
+
 $("#rainbowPolishBtn")?.addEventListener("click",()=>{if(!el.input?.value.trim())return notify("Write a prompt first.");const raw=el.input.value.trim();el.input.value="Act as a knowledgeable, careful assistant.\nTask: "+raw+"\nState assumptions, organize the answer clearly, include practical examples, and mention important limitations.";el.input.dispatchEvent(new Event("input",{bubbles:true}));notify("Prompt polished. Review it before sending.");});
 $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation();if(!c||!c.messages.length)return notify("There is no conversation to branch.");const fork={...c,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:(c.title||"Chat")+" — Branch",messages:c.messages.map(m=>({...m})),pinned:false,createdAt:Date.now(),branchOf:c.id};state.conversations.unshift(fork);state.activeId=fork.id;save();renderAll();notify("A separate branch was created; the original chat is preserved.");});
 
@@ -2749,7 +2708,7 @@ window.RainbowSvgMotion={refresh:()=>decorate(document),count:()=>document.query
           }
           const profileMenu=$("#profileMenu");
           if(profileMenu&&!profileMenu.classList.contains("hidden")){profileMenu.classList.add("hidden");event.preventDefault();event.stopPropagation();return;}
-          if($("#novaDrawer")?.classList.contains("open")){closeNova();event.preventDefault();event.stopPropagation();return;}
+          if($("#novaDrawer")?.classList.contains("open")){window.RainbowNova?.close?.();event.preventDefault();event.stopPropagation();return;}
           if($("#appShell")?.classList.contains("mobile-sidebar-open")){closeMobileSidebar();event.preventDefault();event.stopPropagation();return;}
         }, true);
 
@@ -2774,5 +2733,15 @@ window.RainbowSvgMotion={refresh:()=>decorate(document),count:()=>document.query
 
         setStatus("Gateway configured", null);
         console.info("Rainbow AI Part 3 initialized.");
+        // Public, intentionally small bridge for separately loaded feature modules.
+        window.RainbowAppRuntime = Object.freeze({
+          version: 1,
+          $,
+          notify,
+          setStatus,
+          requestGatewayWithFallback,
+          isBusy: () => state.busy
+        });
+
       })();
     
