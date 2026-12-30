@@ -4,7 +4,7 @@
 
 Rainbow AI detects the operating system, device form factor, runtime, and available capabilities automatically. There is **no manual cross-platform appearance override**. Shared product features and data remain common; presentation and integrations adapt to the host platform.
 
-Implementation order: **iOS/iPadOS → macOS → Android → Windows**.
+Implementation order: **iOS/iPadOS → macOS → Android compatibility → Windows Fluent**. Android compatibility and Windows presentation can now be developed in parallel, while keeping their styles strictly isolated.
 
 Use platform conventions as inspiration and use supported system APIs. Do not copy proprietary artwork, icons, trademarks, or exact branded interface assets. Do not claim native integration when a browser/PWA implementation only approximates it.
 
@@ -102,7 +102,7 @@ These integrations are native-app work. Apple's App Intents framework is the rou
 
 - [x] Automatic platform/device/runtime/capability detection is loaded before app modules on all five primary HTML pages.
 - [x] iOS/iPadOS-only stylesheet adds a floating translucent iPhone dock, width-adaptive iPad top tabs, safe-area spacing, accessible focus states, keyboard-safe composer clearance, and reduced-transparency/reduced-motion/high-contrast fallbacks.
-- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v80.
+- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v81.
 - [ ] Validate visually on real iPhone and iPad hardware and current Safari. Physical-device visual confirmation remains outstanding; the user is working from Android hardware.
 - [ ] Complete native-only integrations and establish persistent iOS project generation before adding Swift/App Intents code.
 - [x] Implemented width-adaptive iPad top tabs/sidebar behaviour in the web workspace; physical iPad visual validation remains outstanding.
@@ -168,15 +168,25 @@ The Android visual design remains the existing shared Rainbow AI design. Android
 - [x] Distinguish common Android browser runtimes: Chrome, Samsung Internet, Android WebView, Edge, Opera, and Firefox when identifiable from their user-agent tokens.
 - [x] Keep Android phone and tablet form factors distinct, including the Galaxy Tab SM-X200 regression fixture.
 - [x] Preserve the existing responsive touch layout and Capacitor/PWA/browser runtime classification.
-- [ ] Run the Android build and browser/device regression matrix after the browser-detection update.
-- [ ] Verify keyboard resize, touch activation, scrolling, file selection, and PWA standalone behaviour across Android Chrome, Samsung Internet, and the Capacitor WebView.
+- [x] Add an Android-only visual viewport bridge that tracks the on-screen keyboard and updates the app shell height while an editable field is focused.
+- [x] Reduce composer bottom clearance while the keyboard is open and temporarily clear the bottom navigation from the keyboard area.
+- [x] Keep Android touch targets on manipulation semantics and preserve the shared visual design.
+- [x] Add regression tests for Android browser identification, keyboard viewport updates, and non-Android isolation.
+- [ ] Run the Android build and browser/device regression matrix.
+- [ ] Verify touch activation, scrolling, file selection, and PWA standalone behaviour across Android Chrome, Samsung Internet, and the Capacitor WebView.
 - [ ] Confirm the unchanged Android appearance on the target tablet and a narrow phone viewport.
 
 The browser label is informational, not a substitute for feature detection. Android-specific visual changes require a demonstrated compatibility need and must not alter the established design.
 
-## Windows
+## Windows Fluent-inspired web presentation
 
-Windows will receive its own Fluent-inspired treatment and desktop integration only after the Apple work and Android compatibility validation are complete.
+- [x] Add a Windows-only stylesheet scoped to `data-rw-platform="windows"`.
+- [x] Apply theme-aware translucent materials to the sidebar and workspace toolbar only; conversation content retains the selected Rainbow theme.
+- [x] Add subtle hover/pressed states for fine pointers and clear keyboard focus.
+- [x] Respect reduced transparency, reduced motion, increased contrast, and forced-colors modes.
+- [x] Keep Windows styling isolated from Android, iOS/iPadOS, and macOS.
+- [ ] Validate in current Edge and Chrome on Windows at normal, narrow, and maximized window sizes.
+- [ ] Assess native Windows packaging, system notifications, share/open dialogs, and app lifecycle separately before claiming native integrations.
 
 ## Implementation gates
 
@@ -219,6 +229,6 @@ Windows will receive its own Fluent-inspired treatment and desktop integration o
 
 ## Cross-OS automated validation
 
-- [x] Added a CI matrix for Ubuntu, Windows, and macOS to build the mobile web bundle, syntax-check the platform detector, run OS/device classification and Apple-style isolation tests, and compile both platform stylesheets.
-- [x] Regression coverage includes iPhone Safari, explicit iPad Safari, desktop-class iPadOS Safari, macOS Safari, Android tablet, Windows desktop, and ensuring Apple-specific CSS does not target Android.
+- [x] Added a CI matrix for Ubuntu, Windows, and macOS to build the mobile web bundle, syntax-check the platform detector, run OS/device classification and Apple-style isolation tests, and compile all four platform stylesheets.
+- [x] Regression coverage includes iPhone Safari, explicit iPad Safari, desktop-class iPadOS Safari, macOS Safari, Android tablet, Windows desktop, and ensuring platform-specific CSS does not leak across Android and Windows.
 - [ ] Add browser-level visual regression coverage after a stable browser automation setup is established.
