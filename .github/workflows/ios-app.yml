@@ -37,6 +37,10 @@ jobs:
 
       - name: Build web bundle
         run: npm run build:mobile
+      - name: Validate platform modules
+        run: |
+          node --check js/core/platform-experience.js
+          npx esbuild css/platform/ios-ipados.css css/platform/macos.css --outdir=/tmp/rainbow-platform-css-check --loader:.css=css
 
       - name: Generate iOS project
         run: npx cap add ios
