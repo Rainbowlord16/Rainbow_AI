@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "js/core/platform-experience.js"
+      - "index.html"
+      - "js/platform/**"
       - "css/platform/**"
       - "tests/platform-experience.test.mjs"
       - "scripts/build-mobile.mjs"
