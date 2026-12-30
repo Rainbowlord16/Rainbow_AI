@@ -398,8 +398,7 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   padding: 10px 10px 8px !important;
   gap: 6px !important;
 }
-#appShell .new-chat-btn,
-#appShell .sidebar-explore-btn {
+#appShell .new-chat-btn {
   min-height: 42px !important;
   height: 42px !important;
   padding: 0 12px !important;
@@ -521,8 +520,7 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   align-items: center !important;
   padding: 9px 7px 7px !important;
 }
-#appShell.sidebar-collapsed .new-chat-btn,
-#appShell.sidebar-collapsed .sidebar-explore-btn {
+#appShell.sidebar-collapsed .new-chat-btn {
   flex: 0 0 46px !important;
   width: 46px !important;
   min-width: 46px !important;
@@ -544,7 +542,6 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   justify-content: center !important;
   gap: 0 !important;
 }
-#appShell.sidebar-collapsed .sidebar-explore-btn > span,
 #appShell.sidebar-collapsed .new-chat-btn .kbd-badge,
 #appShell.sidebar-collapsed .sidebar-nav-btn .nav-badge {
   display: none !important;
@@ -676,8 +673,7 @@ body > nav.rw-mobile-tabbar { display: none !important; }
     align-items: stretch !important;
     padding: 10px 10px 8px !important;
   }
-  #appShell.sidebar-collapsed .new-chat-btn,
-  #appShell.sidebar-collapsed .sidebar-explore-btn {
+  #appShell.sidebar-collapsed .new-chat-btn {
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
@@ -688,9 +684,6 @@ body > nav.rw-mobile-tabbar { display: none !important; }
     flex-direction: row !important;
     font-size: .84rem !important;
     padding: 0 12px !important;
-  }
-  #appShell.sidebar-collapsed .sidebar-explore-btn > span {
-    display: inline !important;
   }
   #appShell.sidebar-collapsed .sidebar-chat-section {
     display: flex !important;
