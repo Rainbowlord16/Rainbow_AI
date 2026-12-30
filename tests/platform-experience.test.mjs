@@ -184,3 +184,15 @@ test("platform detector loads before macOS keyboard hints", async () => {
   const macHints = html.indexOf('src="./js/platform/macos-keyboard-hints.js" defer');
   assert.ok(detector >= 0 && macHints > detector);
 });
+
+test("macOS-only hints leave Android DOM untouched", async () => {
+  const macScript = await readFile(new URL("../js/platform/macos-keyboard-hints.js", import.meta.url), "utf8");
+  const document = {
+    querySelectorAll() { throw new Error("macOS hints must not inspect Android DOM"); },
+    getElementById() { throw new Error("macOS hints must not inspect Android DOM"); }
+  };
+  assert.doesNotThrow(() => vm.runInNewContext(macScript, {
+    window: { RainbowPlatform: { os: "android" } },
+    document
+  }));
+});
