@@ -1,0 +1,19 @@
+/* Extracted from index.html style#rainbow-pro-sidebar-microglow-v1.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+/* A subtle but clearly visible spectrum edge, shared by every theme.
+   #sidebar follows #sidebarBackdrop inside #appShell, so it is not a direct child. */
+#appShell #sidebar.sidebar {
+  border: 1px solid transparent !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(var(--bg-sidebar, var(--bg-app, #000)), var(--bg-sidebar, var(--bg-app, #000))) padding-box,
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--rainbow-red, #ff526b) 28%, transparent) 0%,
+      color-mix(in srgb, var(--rainbow-orange, #ffad45) 28%, transparent) 18%,
+      color-mix(in srgb, var(--rainbow-yellow, #f5e95a) 28%, transparent) 36%,
+      color-mix(in srgb, var(--rainbow-green, #55dc91) 28%, transparent) 54%,
+      color-mix(in srgb, var(--rainbow-cyan, #43c9ed) 28%, transparent) 72%,
+      color-mix(in srgb, var(--rainbow-blue, #7185ff) 28%, transparent) 88%,
+      color-mix(in srgb, var(--rainbow-violet, #c27aff) 28%, transparent) 100%) border-box !important;
+}

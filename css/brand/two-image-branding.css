@@ -1,0 +1,11 @@
+/* Extracted from index.html style#rainbow-two-image-branding.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+/* Two straightforward raster assets: full lockup when expanded, symbol when compact. */
+#appShell .sidebar-header .brand-icon{width:100%!important;height:64px!important;min-width:0!important;flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#appShell .sidebar-header .brand-logo-lockup{display:block!important;width:min(100%,280px)!important;height:64px!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important}
+#appShell .sidebar-header .brand-logo-mark{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-icon{width:56px!important;height:56px!important;flex:0 0 56px!important;justify-content:center!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup{display:none!important}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{display:block!important;width:52px!important;height:52px!important;object-fit:contain!important}
+.welcome-prism-badge>.welcome-logo-image{display:block!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;object-fit:contain!important}

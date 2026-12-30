@@ -1,0 +1,15 @@
+/* Extracted from index.html style#rw-brand-hover-visibility-fix.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+#appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn:hover .brand-icon .brand-logo-image,
+#appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn:focus-visible .brand-icon .brand-logo-image,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:hover .brand-icon .brand-logo-image,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:focus-visible .brand-icon .brand-logo-image{display:none!important;opacity:0!important;transform:scale(.78)}
+#appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn:hover .brand-icon .brand-collapse-glyph,
+#appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn:focus-visible .brand-icon .brand-collapse-glyph,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:hover .brand-icon .brand-collapse-glyph,
+#appShell.sidebar-collapsed .sidebar-header #brandHomeBtn:focus-visible .brand-icon .brand-collapse-glyph{display:block!important;opacity:1!important;visibility:visible!important;transform:scale(1)}
+#brandHomeBtn .brand-icon .brand-collapse-glyph{position:absolute;inset:5px;width:22px;height:22px;color:var(--text-primary,#f8fafc);pointer-events:none;transition:opacity .18s ease,transform .22s ease}
+#brandHomeBtn .brand-icon .brand-logo-image{transition:opacity .18s ease,transform .22s ease}
+.sidebar-header #sidebarCollapseBtn{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){#brandHomeBtn .brand-icon .brand-collapse-glyph,#brandHomeBtn .brand-icon .brand-logo-image{transition:none!important}}

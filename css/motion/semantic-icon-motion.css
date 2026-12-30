@@ -1,0 +1,28 @@
+/* Extracted from index.html style#rw-semantic-icon-motions.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+svg[data-rw-motion="close"]:hover,button:hover svg[data-rw-motion="close"],svg[data-rw-motion="close"][data-rw-active="1"]{animation:rw-icon-close .55s ease both}
+svg[data-rw-motion="refresh"]:hover,button:hover svg[data-rw-motion="refresh"],svg[data-rw-motion="refresh"][data-rw-active="1"]{animation:rw-icon-refresh .55s ease both}
+svg[data-rw-motion="download"]:hover,button:hover svg[data-rw-motion="download"],svg[data-rw-motion="download"][data-rw-active="1"]{animation:rw-icon-download .55s ease both}
+svg[data-rw-motion="trash"]:hover,button:hover svg[data-rw-motion="trash"],svg[data-rw-motion="trash"][data-rw-active="1"]{animation:rw-icon-trash .55s ease both}
+svg[data-rw-motion="copy"]:hover,button:hover svg[data-rw-motion="copy"],svg[data-rw-motion="copy"][data-rw-active="1"]{animation:rw-icon-copy .55s ease both}
+svg[data-rw-motion="edit"]:hover,button:hover svg[data-rw-motion="edit"],svg[data-rw-motion="edit"][data-rw-active="1"]{animation:rw-icon-edit .55s ease both}
+svg[data-rw-motion="lock"]:hover,button:hover svg[data-rw-motion="lock"],svg[data-rw-motion="lock"][data-rw-active="1"]{animation:rw-icon-lock .55s ease both}
+svg[data-rw-motion="unlock"]:hover,button:hover svg[data-rw-motion="unlock"],svg[data-rw-motion="unlock"][data-rw-active="1"]{animation:rw-icon-unlock .55s ease both}
+svg[data-rw-motion="play"]:hover,button:hover svg[data-rw-motion="play"],svg[data-rw-motion="play"][data-rw-active="1"]{animation:rw-icon-play .55s ease both}
+svg[data-rw-motion="stop"]:hover,button:hover svg[data-rw-motion="stop"],svg[data-rw-motion="stop"][data-rw-active="1"]{animation:rw-icon-stop .55s ease both}
+svg[data-rw-motion="pause"]:hover,button:hover svg[data-rw-motion="pause"],svg[data-rw-motion="pause"][data-rw-active="1"]{animation:rw-icon-pause .55s ease both}
+svg[data-rw-motion="eye"]:hover,button:hover svg[data-rw-motion="eye"],svg[data-rw-motion="eye"][data-rw-active="1"]{animation:rw-icon-eye .55s ease both}
+svg[data-rw-motion="calendar"]:hover,button:hover svg[data-rw-motion="calendar"],svg[data-rw-motion="calendar"][data-rw-active="1"]{animation:rw-icon-calendar .55s ease both}
+svg[data-rw-motion="clock"]:hover,button:hover svg[data-rw-motion="clock"],svg[data-rw-motion="clock"][data-rw-active="1"]{animation:rw-icon-clock .55s ease both}
+svg[data-rw-motion="globe"]:hover,button:hover svg[data-rw-motion="globe"],svg[data-rw-motion="globe"][data-rw-active="1"]{animation:rw-icon-globe .55s ease both}
+svg[data-rw-motion="link"]:hover,button:hover svg[data-rw-motion="link"],svg[data-rw-motion="link"][data-rw-active="1"]{animation:rw-icon-link .55s ease both}
+svg[data-rw-motion="image"]:hover,button:hover svg[data-rw-motion="image"],svg[data-rw-motion="image"][data-rw-active="1"]{animation:rw-icon-image .55s ease both}
+svg[data-rw-motion="code"]:hover,button:hover svg[data-rw-motion="code"],svg[data-rw-motion="code"][data-rw-active="1"]{animation:rw-icon-code .55s ease both}
+svg[data-rw-motion="chart"]:hover,button:hover svg[data-rw-motion="chart"],svg[data-rw-motion="chart"][data-rw-active="1"]{animation:rw-icon-chart .55s ease both}
+svg[data-rw-motion="pin"]:hover,button:hover svg[data-rw-motion="pin"],svg[data-rw-motion="pin"][data-rw-active="1"]{animation:rw-icon-pin .55s ease both}
+svg[data-rw-motion="home"]:hover,button:hover svg[data-rw-motion="home"],svg[data-rw-motion="home"][data-rw-active="1"]{animation:rw-icon-home .55s ease both}
+svg[data-rw-motion="menu"]:hover,button:hover svg[data-rw-motion="menu"],svg[data-rw-motion="menu"][data-rw-active="1"]{animation:rw-icon-menu .55s ease both}
+svg[data-rw-motion="filter"]:hover,button:hover svg[data-rw-motion="filter"],svg[data-rw-motion="filter"][data-rw-active="1"]{animation:rw-icon-filter .55s ease both}
+svg[data-rw-motion="message"]:hover,button:hover svg[data-rw-motion="message"],svg[data-rw-motion="message"][data-rw-active="1"]{animation:rw-icon-message .55s ease both}
+@keyframes rw-icon-close{50%{transform:rotate(90deg) scale(.82)}}@keyframes rw-icon-refresh{to{transform:rotate(360deg)}}@keyframes rw-icon-download{50%{transform:translateY(2px)}}@keyframes rw-icon-trash{35%{transform:rotate(-8deg)}70%{transform:rotate(6deg)}}@keyframes rw-icon-copy{50%{transform:translate(-1px,-1px) scale(1.06)}}@keyframes rw-icon-edit{50%{transform:rotate(-12deg)}}@keyframes rw-icon-lock{50%{transform:translateY(-2px)}}@keyframes rw-icon-unlock{50%{transform:rotate(-12deg)}}@keyframes rw-icon-play{50%{transform:scale(1.16)}}@keyframes rw-icon-stop{50%{transform:scale(.82)}}@keyframes rw-icon-pause{50%{transform:scale(.9)}}@keyframes rw-icon-eye{50%{transform:scaleY(.7)}}@keyframes rw-icon-calendar{50%{transform:translateY(-2px)}}@keyframes rw-icon-clock{to{transform:rotate(360deg)}}@keyframes rw-icon-globe{50%{transform:rotateY(65deg)}}@keyframes rw-icon-link{50%{transform:rotate(-12deg) scale(1.08)}}@keyframes rw-icon-image{50%{transform:scale(1.08) rotate(-3deg)}}@keyframes rw-icon-code{50%{transform:scaleX(.82)}}@keyframes rw-icon-chart{50%{transform:translateY(-2px) scaleY(1.08)}}@keyframes rw-icon-pin{50%{transform:translateY(-3px) rotate(7deg)}}@keyframes rw-icon-home{50%{transform:translateY(-2px)}}@keyframes rw-icon-menu{50%{transform:scaleX(.78)}}@keyframes rw-icon-filter{50%{transform:translateY(2px)}}@keyframes rw-icon-message{50%{transform:translateY(-2px) scale(1.06)}}

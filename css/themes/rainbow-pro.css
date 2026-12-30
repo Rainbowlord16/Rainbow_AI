@@ -1,0 +1,54 @@
+/* Extracted from index.html style#rainbow-pro-theme.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+/* Rainbow Pro base palette only. All neon decoration has been removed. */
+html[data-theme="prism"]{
+ color-scheme:dark;
+ --bg-app:#000; --bg-sidebar:#000; --bg-surface-1:#000; --bg-surface-2:#000; --bg-surface-3:#000;
+ --bg-surface-hover:#090909; --bg-surface-active:#101010; --bg-glass:#000;
+ --bg-modal-backdrop:rgba(0,0,0,.88); --bg-code:#000; --bg-code-header:#000;
+ --bg-user-bubble:#080808; --bg-ai-bubble:transparent;
+ --text-primary:#f8f8fc; --text-secondary:#c3c1cf; --text-muted:#858292; --text-disabled:#555360; --text-inverse:#000;
+ --border-subtle:#222; --border-default:#292929; --border-strong:#383838;
+ --shadow-xs:none; --shadow-sm:none; --shadow-md:none; --shadow-lg:none;
+ --theme-accent:#888;
+}
+html[data-theme="prism"] body,
+html[data-theme="prism"] #appShell,
+html[data-theme="prism"] .app-shell,
+html[data-theme="prism"] .main-content,
+html[data-theme="prism"] .chat-area,
+html[data-theme="prism"] .workspace,
+html[data-theme="prism"] .workspace-content,
+html[data-theme="prism"] .sidebar,
+html[data-theme="prism"] .sidebar-header,
+html[data-theme="prism"] .sidebar-footer,
+html[data-theme="prism"] .modal-panel,
+html[data-theme="prism"] .settings-panel,
+html[data-theme="prism"] .profile-menu,
+html[data-theme="prism"] .dropdown-menu,
+html[data-theme="prism"] .context-menu,
+html[data-theme="prism"] .popover,
+html[data-theme="prism"] .card,
+html[data-theme="prism"] .settings-card,
+html[data-theme="prism"] .workspace-card,
+html[data-theme="prism"] .chat-item,
+html[data-theme="prism"] .conversation-item,
+html[data-theme="prism"] .composer,
+html[data-theme="prism"] .chat-composer,
+html[data-theme="prism"] .message-composer,
+html[data-theme="prism"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html[data-theme="prism"] textarea,
+html[data-theme="prism"] select{
+ background-color:#000!important;
+ color:var(--text-primary)!important;
+ border-color:var(--border-default)!important;
+ box-shadow:none!important;
+}
+html[data-theme="prism"] .btn-primary,
+html[data-theme="prism"] .primary-button,
+html[data-theme="prism"] .send-button{
+ background:#000!important;color:#fff!important;border:1px solid #292929!important;box-shadow:none!important;
+}
+html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline-offset:2px}
+

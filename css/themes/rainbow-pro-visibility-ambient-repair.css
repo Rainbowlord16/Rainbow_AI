@@ -1,0 +1,51 @@
+/* Extracted from index.html style#rainbow-pro-visibility-and-ambient-repair-v2.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+/* Final theme-layer repair: keep the OLED canvas, particle layer and real content
+   in separate paint layers. Do not let opaque workspace wrappers cover the field. */
+html[data-theme="prism"] #appShell {
+  position:relative !important;
+  isolation:isolate !important;
+  min-height:100dvh !important;
+  background:#000 !important;
+}
+html[data-theme="prism"] #appShell > canvas.rainbow-nano-particles {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  display:block !important;
+  visibility:visible !important;
+  opacity:.68 !important;
+  pointer-events:none !important;
+}
+html[data-theme="prism"] #appShell > .workspace-main,
+html[data-theme="prism"] #appShell .workspace-main,
+html[data-theme="prism"] #appShell .workspace-body,
+html[data-theme="prism"] #appShell .chat-column,
+html[data-theme="prism"] #appShell #chatScrollContainer,
+html[data-theme="prism"] #appShell .chat-scroll-container,
+html[data-theme="prism"] #appShell #chatStreamInner {
+  position:relative !important;
+  z-index:1 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+}
+html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) {
+  position:relative !important;
+  z-index:2 !important;
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+}
+html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) :is(
+  .welcome-hero,.welcome-details,.welcome-heading,.welcome-subtext,
+  .welcome-navigator,.welcome-navigator-results,.welcome-navigator-result
+) {
+  visibility:visible !important;
+  opacity:1 !important;
+}
+/* Removed legacy bounded chat-surface background 3; ambient colour is owned by #appShell. */
+/* Removed legacy Prism dark glass panels. */
+html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !important; }

@@ -1,0 +1,28 @@
+/* Extracted from index.html style#rw-svg-animation-keyframe-completion.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+    @keyframes rw-icon-close{0%,100%{transform:scale(1)}45%{transform:scale(.86)}}
+    @keyframes rw-icon-refresh{0%{transform:rotate(0)}100%{transform:rotate(90deg)}}
+    @keyframes rw-icon-download{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}}
+    @keyframes rw-icon-trash{0%,100%{transform:translateY(0)}35%{transform:translateY(-2px) rotate(-4deg)}70%{transform:translateY(1px)}}
+    @keyframes rw-icon-copy{0%,100%{transform:translateX(0)}45%{transform:translateX(2px)}}
+    @keyframes rw-icon-edit{0%,100%{transform:rotate(0)}45%{transform:rotate(-8deg)}}
+    @keyframes rw-icon-lock{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-unlock{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-play{0%,100%{transform:scale(1)}45%{transform:scale(1.13)}}
+    @keyframes rw-icon-stop{0%,100%{transform:scale(1)}45%{transform:scale(.88)}}
+    @keyframes rw-icon-pause{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.82)}}
+    @keyframes rw-icon-eye{0%,100%{transform:scale(1)}45%{transform:scale(1.12)}}
+    @keyframes rw-icon-calendar{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-clock{0%,100%{transform:rotate(0)}45%{transform:rotate(12deg)}}
+    @keyframes rw-icon-globe{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+    @keyframes rw-icon-link{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-image{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+    @keyframes rw-icon-code{0%,100%{transform:translateX(0)}45%{transform:translateX(2px)}}
+    @keyframes rw-icon-chart{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.1)}}
+    @keyframes rw-icon-pin{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+    @keyframes rw-icon-home{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+    @keyframes rw-icon-menu{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.88)}}
+    @keyframes rw-icon-filter{0%,100%{transform:translateY(0)}45%{transform:translateY(2px)}}
+    @keyframes rw-icon-message{0%,100%{transform:translateY(0)}45%{transform:translateY(-2px)}}
+  

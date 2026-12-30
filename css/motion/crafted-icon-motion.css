@@ -1,0 +1,20 @@
+/* Extracted from index.html style#rw-crafted-icon-motion.
+ * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
+ */
+svg[data-rw-motion="book"]:hover [data-rw-part="cover"],button:hover svg[data-rw-motion="book"] [data-rw-part="cover"]{animation:rw-book-open .72s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+svg[data-rw-motion="book"]:hover [data-rw-part="pages"],button:hover svg[data-rw-motion="book"] [data-rw-part="pages"]{animation:rw-pages-fan .72s ease both}
+svg[data-rw-motion="history"]:hover [data-rw-part="orbit"],button:hover svg[data-rw-motion="history"] [data-rw-part="orbit"]{animation:rw-history-sweep .85s ease both}
+svg[data-rw-motion="folder"]:hover [data-rw-part="flap"],button:hover svg[data-rw-motion="folder"] [data-rw-part="flap"]{animation:rw-folder-open .55s ease both;transform-origin:left bottom}
+svg[data-rw-motion="sparkle"]:hover [data-rw-part="spark"],button:hover svg[data-rw-motion="sparkle"] [data-rw-part="spark"]{animation:rw-sparkle-burst .7s ease both;animation-delay:calc(var(--rw-key-index,0)*65ms)}
+svg[data-rw-motion="brain"]:hover [data-rw-part="node"],button:hover svg[data-rw-motion="brain"] [data-rw-part="node"]{animation:rw-brain-pulse .8s ease both;animation-delay:calc(var(--rw-key-index,0)*55ms)}
+svg[data-rw-motion="sidebar"]:hover [data-rw-part="panel"],button:hover svg[data-rw-motion="sidebar"] [data-rw-part="panel"]{animation:rw-sidebar-slide .58s ease both}
+svg[data-rw-motion="shield"]:hover [data-rw-part="shield"],button:hover svg[data-rw-motion="shield"] [data-rw-part="shield"]{animation:rw-shield-check .72s ease both}
+@keyframes rw-book-open{0%{transform:perspective(80px) rotateY(0)}65%{transform:perspective(80px) rotateY(-28deg)}100%{transform:perspective(80px) rotateY(-18deg)}}
+@keyframes rw-pages-fan{0%{transform:translateX(0)}55%{transform:translateX(2px)}100%{transform:translateX(1px)}}
+@keyframes rw-history-sweep{0%{transform:rotate(0)}70%{transform:rotate(35deg)}100%{transform:rotate(22deg)}}
+@keyframes rw-folder-open{0%{transform:rotate(0) translateY(0)}65%{transform:rotate(-9deg) translateY(-2px)}100%{transform:rotate(-6deg) translateY(-1px)}}
+@keyframes rw-sparkle-burst{0%{transform:scale(.55) rotate(-20deg);opacity:.45}65%{transform:scale(1.35) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes rw-brain-pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.22);opacity:1}}
+@keyframes rw-sidebar-slide{0%{transform:translateX(0)}60%{transform:translateX(3px)}100%{transform:translateX(1px)}}
+@keyframes rw-shield-check{0%{transform:scale(.94)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){[data-rw-motion]{animation:none!important}}
