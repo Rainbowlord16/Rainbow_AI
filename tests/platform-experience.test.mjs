@@ -80,6 +80,26 @@ test("detects Android tablet without applying phone form factor", () => {
   assert.equal(result.profile.device, "tablet");
 });
 
+test("detects Android phone separately from tablet", () => {
+  const result = detect({
+    ua: "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    platform: "Linux armv8l",
+    touchPoints: 5
+  });
+  assert.equal(result.profile.os, "android");
+  assert.equal(result.profile.device, "phone");
+});
+
+test("detects an installed PWA runtime", () => {
+  const result = detect({
+    ua: "Mozilla/5.0 (Linux; Android 14; SM-X200) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
+    platform: "Linux armv8l",
+    touchPoints: 10,
+    standalone: true
+  });
+  assert.equal(result.profile.runtime, "pwa");
+});
+
 test("detects Windows desktop", () => {
   const result = detect({
     ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
