@@ -28,8 +28,14 @@
     const sidebar = document.getElementById("sidebar");
     const shell = document.getElementById("appShell");
     if (action === "chat") {
-      sidebar?.classList.remove("open");
-      shell?.classList.remove("mobile-sidebar-open");
+      if (typeof window.RainbowAppRuntime?.closeMobileSidebar === "function") {
+        window.RainbowAppRuntime.closeMobileSidebar();
+      } else {
+        sidebar?.classList.remove("open");
+        shell?.classList.remove("mobile-sidebar-open");
+        document.getElementById("sidebarBackdrop")?.classList.remove("visible");
+        document.body.classList.remove("mobile-nav-open");
+      }
       document.getElementById("chatScrollContainer")?.scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("composerInput")?.focus({ preventScroll: true });
     } else if (action === "history") {
