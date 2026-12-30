@@ -884,7 +884,7 @@ html, body, .app-shell, .app-shell button, .app-shell input,
   position: absolute;
   z-index: 1;
   inset: 0;
-  padding: 3px;
+  padding: 1.5px;
   border-radius: 14px;
   background: linear-gradient(90deg,
     #ff4d6d 0%, #ff9f43 16%, #ffe04b 32%,
