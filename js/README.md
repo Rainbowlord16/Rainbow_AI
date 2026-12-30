@@ -19,7 +19,7 @@ The scripts extracted from `index.html` remain **classic scripts**, not ES modul
 - `workspace/navigation-personalization.js`: sidebar navigation ordering, grouping and customization.
 - `motion/explore-temperature-motion.js`: Spearch/Explore motion and panel behavior.
 - `prompts/prompt-library-renderer.js`: the sole prompt-library owner, including curated templates, search, categories, create/edit/delete, persistence and reset.
-- `prompts/starter-prompts-repair.js`: independent welcome-screen starter prompt renderer.
+- `prompts/starter-prompts-repair.js`: sole welcome-screen starter prompt renderer and prompt-card interaction owner. The duplicate renderer and click/shuffle handlers were removed from the core runtime.
 - `motion/semantic-svg-motion.js`: semantic SVG role classification, nested geometry animation and mutation-observer refresh. This replaces the older duplicate autobinder.
 
 The main runtime is still a large IIFE. Nova is the first feature extracted behind a narrow runtime bridge (`# Rainbow AI JavaScript architecture

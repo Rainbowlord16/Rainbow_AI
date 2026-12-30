@@ -986,12 +986,7 @@ body{padding:16px}
         el.send?.addEventListener("click", () => sendMessage());
 
         // Welcome screen starter prompts and feature chips.
-        $("#starterPromptsGrid")?.addEventListener("click", (event) => {
-          const button = event.target.closest("button");
-          if (!button) return;
-          const prompt = button.dataset.prompt || button.textContent.trim();
-          if (prompt) sendMessage(prompt);
-        });
+        
 
         document.addEventListener("click", (event) => {
           const action = event.target.closest("[data-action]")?.dataset.action;
@@ -1399,27 +1394,6 @@ body{padding:16px}
 
         // --- Core interaction repair: wire controls that were present in the UI
         // but had no handlers in the previous build.
-        const starterItems = [
-          ["Explain a difficult topic", "Explain a difficult topic in simple steps, with an example."],
-          ["Help me write code", "Help me write and debug code. Ask for missing requirements first."],
-          ["Plan a project", "Help me plan a project with milestones, risks, and next actions."],
-          ["Summarize and analyze", "Give me a structured summary, key insights, and open questions."]
-        ];
-
-        function renderStarterPrompts() {
-          const grid = $("#starterPromptsGrid");
-          if (!grid) return;
-          grid.replaceChildren();
-          for (const [label, prompt] of starterItems) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "starter-card starter-prompt-btn";
-            button.dataset.prompt = prompt;
-            button.textContent = label;
-            grid.appendChild(button);
-          }
-        }
-
         function togglePanel(id, show) {
           const panel = document.getElementById(id);
           if (panel) panel.classList.toggle("hidden", !show);
@@ -1838,14 +1812,8 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
           });
         }));
         $("#scrollToBottomBtn")?.addEventListener("click", () => { if (el.scroll) el.scroll.scrollTop = el.scroll.scrollHeight; });
-        $("#shuffleStartersBtn")?.addEventListener("click", () => {
-          for (let i = starterItems.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [starterItems[i], starterItems[j]] = [starterItems[j], starterItems[i]];
-          }
-          renderStarterPrompts();
-        });
-        renderStarterPrompts();
+        
+        
 
 
         const PROFILE_KEY = "rainbow_ai_profile";
