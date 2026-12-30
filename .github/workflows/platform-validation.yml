@@ -25,6 +25,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: rainbow-ai-platform-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   platform-validation:
     name: Platform checks (${{ matrix.os }})
