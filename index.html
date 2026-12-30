@@ -6686,7 +6686,6 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
 html[data-theme="prism"]{
  --rp-oled:#000;
 }
-html[data-theme="prism"],
 html[data-theme="prism"] body,
 html[data-theme="prism"] #appShell,
 html[data-theme="prism"] .app-shell,
@@ -6839,7 +6838,8 @@ html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !importa
 /* Rainbow Pro ambient colour is painted directly on the viewport body.
    The app shell and its main content stay transparent so the field remains visible. */
 html[data-theme="prism"] {
-  background:#000 !important;
+  background-color:transparent !important;
+  background-image:none !important;
 }
 html[data-theme="prism"] body {
   background-color:#000 !important;
