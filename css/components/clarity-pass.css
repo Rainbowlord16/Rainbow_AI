@@ -132,7 +132,7 @@ html, body, button, input, textarea, select {
 
 /* Avoid hover-only animation on touch and respect both OS and app motion settings. */
 @media (hover: hover) and (pointer: fine) {
-  #appShell :is(.sidebar-nav-btn,.sidebar-explore-btn,.icon-btn,.composer-tool-btn,.message-action-btn):hover {
+  #appShell :is(.sidebar-nav-btn,.icon-btn,.composer-tool-btn,.message-action-btn):hover {
     transform: translateY(-1px);
   }
 }
