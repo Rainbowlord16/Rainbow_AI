@@ -4,6 +4,17 @@
 
 The scripts extracted from `index.html` remain **classic scripts**, not ES modules. They execute synchronously in their original document order. Do not add `async`, `defer`, or `type="module"` to these script tags without checking the shared runtime dependencies.
 
+## Shared page modules
+
+- `core/pages-routing.js`: cross-page navigation and route redirects.
+- `core/pwa-register.js`: registers the root-scoped `sw.js` service worker.
+- `account/auth.js`: registration and sign-in page behavior.
+- `marketing/ecosystem.js`: shared ecosystem-page interactions.
+- `navigation/home-navigator.js`: home/Spearch navigation to the other Rainbow pages.
+- `navigation/mobile-navigation.js`: mobile navigation controls.
+- `responsive/touch-compat.js`: touch-device compatibility helpers.
+- `motion/nano-particles.js`: the shared full-viewport particle canvas.
+
 ## Modules
 
 - `core/app-runtime.js`: main Rainbow AI runtime, chat lifecycle, gateway requests, conversation state, profile and account-facing UI, settings and shared event handlers.
