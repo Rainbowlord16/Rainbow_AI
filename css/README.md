@@ -7,7 +7,7 @@
 - `entrypoints/01-early-shell.css`: early shell styling after the auth gate.
 - `entrypoints/02-vendor.css`: hosted fonts and syntax-highlighting styles.
 - `entrypoints/03-workspace-core.css`: foundation, shared components, themes and initial Rainbow Pro styling.
-- `entrypoints/04-rainbow-pro-ambient.css`: Rainbow Pro finishing/ambient rules loaded after the main app script.
+- `entrypoints/04-workspace-ambient.css`: Shared ambient workspace and late brand sizing loaded after the main app script.
 - `entrypoints/05-workspace-finish.css`: late responsive, motion, device and finish layers.
 
 Do not move an import between entrypoints without checking the script and stylesheet order in `index.html`. The phase boundaries are intentional.
