@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v73";
+const CACHE_NAME = "rainbow-ai-shell-v74";
 const APP_SHELL = [
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
@@ -50,6 +50,7 @@ const APP_SHELL = [
   "./css/responsive/device-experience.css",
   "./css/responsive/device-experience.css?v=2",
   "./css/responsive/mobile-app.css",
+  "./css/platform/ios-ipados.css",
   "./css/responsive/mobile-layout-hotfix.css",
   "./css/responsive/mobile-layout-hotfix.css?v=2",
   "./css/responsive/responsive-layouts.css",
