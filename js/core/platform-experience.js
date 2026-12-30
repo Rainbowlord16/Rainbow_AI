@@ -30,6 +30,13 @@
   }
 
   const mobileUA = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua);
+  let osVersion = null;
+  const versionMatch = os === "ios" || os === "ipados" ? ua.match(/OS ([0-9]+[_\\.][0-9_\\.]+)/i)
+    : os === "android" ? ua.match(/Android ([0-9.]+)/i)
+    : os === "macos" ? ua.match(/Mac OS X ([0-9_\\.]+)/i)
+    : os === "windows" ? ua.match(/Windows NT ([0-9.]+)/i)
+    : null;
+  if (versionMatch?.[1]) osVersion = versionMatch[1].replace(/_/g, ".");
   let device = "desktop";
   if (os === "ios") device = "phone";
   else if (os === "ipados") device = "tablet";
@@ -78,7 +85,7 @@
   });
 
   root.dataset.rwPlatform = os;
-  root.dataset.rwDevice = device;
+  root.dataset.rwDevice = device;\n  if (osVersion) root.dataset.rwOsVersion = osVersion;
   root.dataset.rwRuntime = runtime;
   root.dataset.rwBrowser = browser;
   root.dataset.rwPlatformReady = "true";
