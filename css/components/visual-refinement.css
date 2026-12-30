@@ -810,9 +810,7 @@ html, body, .app-shell, .app-shell button, .app-shell input,
 @keyframes rw-icon-refresh { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 @keyframes rw-icon-download { 0%,100% { transform: translateY(0); } 45% { transform: translateY(2px); } }
 @keyframes rw-icon-close-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
-#appShell :is(button,a,[role="button"]):focus-visible svg {
-  filter: drop-shadow(0 0 2px color-mix(in srgb,var(--accent-primary) 35%,transparent));
-}
+/* Focus feedback belongs to the control border, never a glow on its SVG. */
 @media (prefers-reduced-motion: reduce) {
   #appShell svg,
   #appShell button svg,
