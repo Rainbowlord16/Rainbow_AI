@@ -283,3 +283,17 @@ test("macOS-only hints leave Android DOM untouched", async () => {
     document
   }));
 });
+
+
+test("sidebar header controls keep drawer and desktop collapse states separate", async () => {
+  const runtime = await readFile(new URL("../js/core/app-runtime.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const layoutFixes = await readFile(new URL("../css/layout/layout-fixes.css", import.meta.url), "utf8");
+
+  assert.match(runtime, /brandHomeBtn[\s\S]{0,180}newConversation\(\)/);
+  assert.match(runtime, /if \(window\.innerWidth <= 1024\) \{\s*shell\.classList\.remove\("sidebar-collapsed"\);\s*closeMobileSidebar\(/);
+  assert.match(runtime, /if \(window\.innerWidth <= 1024\) shell\?\.classList\.remove\("sidebar-collapsed"\)/);
+  assert.doesNotMatch(html, /gatewayStatusText|gateway-status-bar|quickGatewayConfigBtn/);
+  assert.doesNotMatch(layoutFixes, /gateway-status-bar\.hide-on-collapse\s*\{\s*display:\s*flex\s*!important/);
+  assert.doesNotMatch(runtime, /setStatus\("Gateway configured"/);
+});
