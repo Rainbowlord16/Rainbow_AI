@@ -21,8 +21,8 @@
   height:76px!important;min-height:76px!important;justify-content:center!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn{
-  width:48px!important;min-width:48px!important;max-width:64px!important;
-  height:48px!important;min-height:48px!important;flex:0 0 64px!important;
+  width:48px!important;min-width:48px!important;max-width:48px!important;
+  height:48px!important;min-height:48px!important;flex:0 0 48px!important;
   padding:0!important;justify-content:center!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon{
