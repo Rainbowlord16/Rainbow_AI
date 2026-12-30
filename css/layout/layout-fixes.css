@@ -743,7 +743,7 @@ body > nav.rw-mobile-tabbar { display: none !important; }
   #appShell.sidebar-collapsed .sidebar .sidebar-section-label.hide-on-collapse { display: block !important; }
   #appShell.sidebar-collapsed .sidebar .sidebar-history.hide-on-collapse { display: flex !important; }
   #appShell.sidebar-collapsed .sidebar .active-project-banner.hide-on-collapse { display: flex !important; }
-  #appShell.sidebar-collapsed .sidebar .gateway-status-bar.hide-on-collapse { display: flex !important; }
+  /* Gateway status is not part of the public sidebar navigation. */
   #appShell.sidebar-collapsed .sidebar .sidebar-nav-btn .hide-on-collapse,
   #appShell.sidebar-collapsed .sidebar .new-chat-btn .hide-on-collapse {
     display: inline !important;
