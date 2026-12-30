@@ -9,6 +9,9 @@ on:
       - "capacitor.config.ts"
       - "scripts/**"
       - "README-MOBILE.md"
+      - "PLATFORM-EXPERIENCES.md"
+      - "js/core/platform-experience.js"
+      - "css/platform/**"
       - ".github/workflows/ios-app.yml"
 
 permissions:
