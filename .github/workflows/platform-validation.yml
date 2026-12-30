@@ -16,6 +16,9 @@ on:
   pull_request:
     paths:
       - "js/core/platform-experience.js"
+      - "index.html"
+      - "js/platform/**"
+      - "sw.js"
       - "css/platform/**"
       - "tests/platform-experience.test.mjs"
       - "scripts/build-mobile.mjs"
