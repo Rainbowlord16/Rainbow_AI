@@ -24,3 +24,5 @@
 
 @import url("../platform/android.css");
 @import url("../platform/windows.css");
+
+@import url("../brand/sidebar-logo-size.css");
