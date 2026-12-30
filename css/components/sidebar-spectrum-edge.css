@@ -6,8 +6,9 @@
 #appShell #sidebar.sidebar {
   border: 1px solid transparent !important;
   border-radius: 22px !important;
+  /* The interior is a single opaque theme surface. The spectrum is painted
+     only in the border-box layer, never as an ambient fill over the panel. */
   background:
-    var(--sidebar-ambient-layer, none),
     linear-gradient(var(--sidebar-spectrum-fill, var(--bg-sidebar, var(--bg-app, #000))), var(--sidebar-spectrum-fill, var(--bg-sidebar, var(--bg-app, #000)))) padding-box,
     linear-gradient(135deg,
       color-mix(in srgb, var(--rainbow-red, #ff526b) 28%, transparent) 0%,
