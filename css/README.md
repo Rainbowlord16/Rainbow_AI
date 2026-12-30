@@ -22,6 +22,7 @@ Keep the import order inside each entrypoint stable. Do not move a stylesheet ac
 - `brand/`: logos, brand assets and brand-specific presentation.
 - `motion/`: SVG and interface motion.
 - `responsive/`: viewport-specific composition and touch layouts.
+- `layout/`: app-shell and home/workspace composition.
 - `entrypoints/`: stylesheet loading manifests, not a place for component rules.
 
 ## Migration status

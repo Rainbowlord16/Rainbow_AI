@@ -2,8 +2,8 @@
  * Import order mirrors the original index.html stylesheet order.
  * Keep this file as imports only so browser cascade order remains explicit.
  */
-@import url("../../rainbow-mobile-app.css");
-@import url("../../rainbow-spacing-refinement.css");
-@import url("../../rainbow-visual-refinement.css");
-@import url("../../rainbow-home-experience.css?v=9");
-@import url("../../rainbow-app-updates.css");
+@import url("../responsive/mobile-app.css");
+@import url("../responsive/spacing-refinement.css");
+@import url("../components/visual-refinement.css");
+@import url("../layout/home-experience.css?v=9");
+@import url("../components/app-updates.css");

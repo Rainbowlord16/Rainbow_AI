@@ -11,10 +11,10 @@
 @import url("../components/background-generation-ui.css");
 @import url("../brand/squircle-brand-assets.css");
 @import url("../brand/theme-logo-motion-polish.css");
-@import url("../../rainbow-minimal-refinements.css");
-@import url("../../rainbow-responsive-layouts.css");
-@import url("../../rainbow-squircle-polish.css");
-@import url("../../rainbow-mobile-layout-hotfix.css?v=2");
+@import url("../components/minimal-refinements.css");
+@import url("../responsive/responsive-layouts.css");
+@import url("../components/squircle-polish.css");
+@import url("../responsive/mobile-layout-hotfix.css?v=2");
 @import url("../components/avatar-studio.css");
 @import url("../../rainbow-brand-refresh.css?v=1");
 @import url("../brand/logo-render-fix.css");
