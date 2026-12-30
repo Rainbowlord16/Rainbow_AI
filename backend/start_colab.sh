@@ -36,7 +36,9 @@ export LD_LIBRARY_PATH="$LLAMA_LIB:/usr/local/cuda/lib64:/usr/local/cuda/compat:
 export LLAMA_COMPLETION_URL="http://127.0.0.1:8081/completion"
 export RAINBOW_ALLOWED_ORIGINS="${RAINBOW_ALLOWED_ORIGINS:-https://rainbow-ai.pages.dev,https://rainbowlord16.github.io,http://localhost:5500,http://127.0.0.1:5500}"
 
-if ! curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1; then
+LLAMA_CONFIG="$MODEL|$LLAMA_BIN|${RAINBOW_GPU_LAYERS:-99}|${RAINBOW_CONTEXT_SIZE:-4096}"
+SAVED_LLAMA_CONFIG="$ROOT/llama_server.config"
+if ! curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1 || [[ ! -f "$SAVED_LLAMA_CONFIG" ]] || [[ "$(cat "$SAVED_LLAMA_CONFIG")" != "$LLAMA_CONFIG" ]]; then
   pkill -f "$LLAMA_BIN" 2>/dev/null || true
   nohup "$LLAMA_BIN" -m "$MODEL" -ngl "${RAINBOW_GPU_LAYERS:-99}" --host 127.0.0.1 --port 8081 -c "${RAINBOW_CONTEXT_SIZE:-4096}" >"$LLAMA_LOG" 2>&1 &
   echo $! > "$ROOT/llama_server.pid"
@@ -46,6 +48,7 @@ if ! curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1; then
     sleep 2
   done
   curl -fsS http://127.0.0.1:8081/health >/dev/null || { echo "ERROR: llama-server did not become healthy. See $LLAMA_LOG"; exit 3; }
+  printf '%s' "$LLAMA_CONFIG" > "$SAVED_LLAMA_CONFIG"
 fi
 
 pkill -f "uvicorn rainbow_fastapi:app" 2>/dev/null || true
@@ -56,7 +59,7 @@ for i in $(seq 1 40); do
   if curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1; then break; fi
   sleep 1
 done
-curl -fsS http://127.0.0.1:8000/health >/dev/null || { echo "ERROR: FastAPI did not become healthy. See $API_LOG"; exit 4; }
+curl -fsS http://127.0.0.1:8000/health | python -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("status")=="ok" and d.get("model_server") is True else 1)' || { echo "ERROR: FastAPI or llama.cpp is degraded. See $API_LOG and $LLAMA_LOG"; exit 4; }
 
 if ! command -v cloudflared >/dev/null 2>&1; then
   curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o "$ROOT/cloudflared"
