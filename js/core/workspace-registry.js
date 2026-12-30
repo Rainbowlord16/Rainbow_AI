@@ -7,7 +7,7 @@
   catalog.forEach(([id,name,status])=>modules.set(id,{id,name,status,capabilities:[]}));
   function emit(name,detail={}){(listeners.get(name)||[]).forEach(fn=>{try{fn(detail);}catch(error){console.error("[RainbowWorkspace event]",error);}});}
   function on(name,fn){if(typeof fn!=="function")return()=>{};const set=listeners.get(name)||new Set();set.add(fn);listeners.set(name,set);return()=>{set.delete(fn);if(!set.size)listeners.delete(name);};}
-  function register(id,descriptor={}){const current=modules.get(id)||{id,name:descriptor.name||id,capabilities:[]};const next={...current,...descriptor,id,status:"active"};modules.set(id,next);emit("module:registered",next);return next;}
+  function register(id,descriptor={}){const current=modules.get(id)||{id,name:descriptor.name||id,capabilities:[]};const next={...current,...descriptor,id,status:descriptor.status||current.status||"active"};modules.set(id,next);emit("module:registered",next);return next;}
   function getModules(){return [...modules.values()].map(x=>({...x,capabilities:[...(x.capabilities||[])]}));}
   function getContext(){return {model:"Rainbow-AI-Unified-12B",theme:document.documentElement.dataset.theme||"dark",studyMode:document.documentElement.classList.contains("study-mode")};}
   function storageKey(key){if(!/^[a-z0-9._-]{1,100}$/i.test(String(key)))throw new Error("Invalid workspace storage key.");return PREFIX+key;}
