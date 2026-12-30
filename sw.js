@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v91";
+const CACHE_NAME = "rainbow-ai-shell-v92";
 const APP_SHELL = [
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
