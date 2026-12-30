@@ -144,7 +144,7 @@ $("#rainbowBranchBtn")?.addEventListener("click",()=>{const c=activeConversation
             localStorage.setItem(
               STORAGE_KEY,
               JSON.stringify({
-                conversations: state.conversations.filter(chat=>!chat.locked||state.unlockedIds.has(chat.id)),
+                conversations: state.conversations,
                 activeId: state.activeId,
                 gateway: state.gateway,
                 gatewayMode: state.gatewayMode,
@@ -1451,7 +1451,7 @@ body{padding:16px}
             exportedAt: new Date().toISOString(),
             app: "Rainbow AI",
             state: {
-              conversations: state.conversations,
+              conversations: state.conversations.filter(chat=>!chat.locked||state.unlockedIds.has(chat.id)),
               activeId: state.activeId,
               gateway: state.gateway,
               theme: state.theme,
