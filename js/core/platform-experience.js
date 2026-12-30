@@ -85,7 +85,8 @@
   });
 
   root.dataset.rwPlatform = os;
-  root.dataset.rwDevice = device;\n  if (osVersion) root.dataset.rwOsVersion = osVersion;
+  root.dataset.rwDevice = device;
+  if (osVersion) root.dataset.rwOsVersion = osVersion;
   root.dataset.rwRuntime = runtime;
   root.dataset.rwBrowser = browser;
   root.dataset.rwPlatformReady = "true";
