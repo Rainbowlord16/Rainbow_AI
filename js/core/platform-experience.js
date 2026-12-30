@@ -76,6 +76,7 @@
 
   const profile = Object.freeze({
     os,
+    osVersion,
     device,
     runtime,
     browser,
