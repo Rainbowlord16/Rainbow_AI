@@ -4,12 +4,12 @@
  */
 /* Final brand rendering: preserve the full horizontal lockup and the wide arch silhouette. */
 #appShell .sidebar-header .brand-icon{
-  width:100%!important;height:108px!important;min-width:0!important;flex:1 1 auto!important;
+  width:100%!important;height:132px!important;min-width:0!important;flex:1 1 auto!important;
   overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;
   box-shadow:none!important;-webkit-mask-image:none!important;
 }
 #appShell .sidebar-header .brand-logo-lockup{
-  display:block!important;width:108px!important;height:108px!important;max-width:108px!important;flex:0 0 108px!important;
+  display:block!important;width:132px!important;height:132px!important;max-width:132px!important;flex:0 0 132px!important;
   object-fit:contain!important;object-position:center!important;border-radius:0!important;
 }
 #appShell .sidebar-header .brand-wordmark{font-size:20px!important;line-height:1.1!important;font-weight:700!important;letter-spacing:-.035em!important;flex:0 0 auto!important;}
