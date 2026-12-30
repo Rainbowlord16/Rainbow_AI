@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v62";
+const CACHE_NAME = "rainbow-ai-shell-v63";
 const APP_SHELL = [
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
@@ -19,8 +19,9 @@ const APP_SHELL = [
   "./css/components/background-generation-ui.css",
   "./css/components/clarity-pass.css",
   "./css/components/final-polish.css",
+  "./css/components/final-polish.css?v=2",
   "./css/components/frontend-finish.css",
-  "./css/components/frontend-finish.css?v=2",
+  "./css/components/frontend-finish.css?v=8",
   "./css/components/minimal-refinements.css",
   "./css/components/navigation-personalization.css",
   "./css/components/sidebar-spectrum-edge.css",
@@ -35,6 +36,7 @@ const APP_SHELL = [
   "./css/entrypoints/03-workspace-core.css",
   "./css/entrypoints/04-workspace-finish.css",
   "./css/layout/home-experience.css",
+  "./css/layout/home-experience.css?v=9",
   "./css/layout/layout-fixes.css",
   "./css/marketing/ecosystem.css",
   "./css/motion/crafted-icon-motion.css",
@@ -43,10 +45,13 @@ const APP_SHELL = [
   "./css/motion/svg-animation-keyframes.css",
   "./css/motion/svg-top-level-animation-system.css",
   "./css/motion/svg-universal-motion.css",
+  "./css/motion/svg-universal-motion.css?v=12",
   "./css/responsive/core-touch-welcome-layout.css",
   "./css/responsive/device-experience.css",
+  "./css/responsive/device-experience.css?v=2",
   "./css/responsive/mobile-app.css",
   "./css/responsive/mobile-layout-hotfix.css",
+  "./css/responsive/mobile-layout-hotfix.css?v=2",
   "./css/responsive/responsive-layouts.css",
   "./css/responsive/responsive-redesign.css",
   "./css/responsive/spacing-refinement.css",

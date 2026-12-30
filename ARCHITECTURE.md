@@ -44,14 +44,15 @@ JavaScript is organised by responsibility under `js/`. The script tags in `index
 
 The important startup sequence is:
 
-1. `js/files/file-intelligence.js`: registers local document extraction before the main runtime needs it.
-2. `js/core/app-runtime.js`: owns the core chat lifecycle and shared application state.
-3. `js/core/workspace-registry.js`: installs the workspace module catalogue, event bus, storage and gateway client.
-4. Feature modules: Agents Studio, TruthLens, Knowledge Graph/Memory Vault, Decision Lab, Nova and Prompt Studio.
-5. Motion and workspace modules: semantic SVG motion, workspace tools/windows, navigation personalization and Explore motion.
-6. Prompt modules: the sole starter-prompt renderer and the sole Prompt Studio renderer.
+1. Pre-runtime utilities: `files/file-intelligence.js`, `account/avatar-catalog.js` and `account/image-processing.js` register document extraction, static avatars and image compression.
+2. `core/app-runtime.js`: owns the core chat lifecycle and shared application state.
+3. `ui/dialog-service.js`: installs accessible alert, confirm, prompt and password dialogs.
+4. `core/workspace-registry.js`: installs the workspace module catalogue, event bus, storage and gateway client.
+5. Feature modules: Agents Studio, TruthLens, Knowledge Graph/Memory Vault, Decision Lab and Nova.
+6. Motion and workspace modules: semantic SVG motion, workspace tools/windows, navigation personalization and Explore motion.
+7. Prompt modules: the sole starter-prompt renderer and the sole Prompt Studio renderer.
 
-Other pages load their shared modules from `js/account/`, `js/core/`, `js/marketing/`, `js/navigation/`, `js/motion/`, and `js/responsive/`.
+Other pages and features load their shared modules from `js/account/`, `js/core/`, `js/features/`, `js/files/`, `js/marketing/`, `js/motion/`, `js/navigation/`, `js/prompts/`, `js/responsive/`, `js/tools/`, `js/ui/`, `js/updates/`, and `js/workspace/`.
 
 ### Runtime bridge
 
@@ -66,6 +67,9 @@ The core app still has a private stateful runtime. It is not split by arbitrary 
 Feature-specific public interfaces are narrow:
 
 - `window.RainbowFileIntelligence`: local file text extraction.
+- `window.RainbowAvatars`: static avatar catalogue and SVG renderers.
+- `window.RainbowImageProcessing`: local profile image compression.
+- `window.RainbowDialog`: accessible dialog service.
 - `window.RainbowWorkspace`: module registry and workspace services.
 - `window.RainbowNova`: open, close, ask, speech, busy state and history reset.
 - `window.RainbowPromptLibrary`: render and clear.
