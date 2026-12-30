@@ -11,6 +11,9 @@ on:
       - "README-MOBILE.md"
       - "PLATFORM-EXPERIENCES.md"
       - "js/core/platform-experience.js"
+      - "js/platform/**"
+      - "index.html"
+      - "sw.js"
       - "css/platform/**"
       - ".github/workflows/ios-app.yml"
 
