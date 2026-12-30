@@ -34,14 +34,14 @@ OS detection is best-effort. Feature selection must use capability flags and pro
 ## iOS and iPadOS implementation checklist
 
 ### Visual hierarchy and navigation
-- [ ] Liquid Glass-inspired treatment for navigation and controls only, not content cards or message surfaces.
-- [ ] Floating bottom navigation on iPhone with content visibly scrolling beneath it.
-- [ ] Appropriate tab-bar safe-area clearance and keyboard avoidance.
+- [x] Liquid Glass-inspired treatment for navigation and controls only, not content cards or message surfaces.
+- [x] Floating bottom navigation on iPhone with content visibly scrolling beneath it.
+- [x] Appropriate tab-bar safe-area clearance and keyboard avoidance.
 - [ ] iPad tab/side navigation adaptation based on available window width, not OS label alone.
 - [ ] Sidebar and navigation controls remain distinct from the content layer.
 - [ ] Use standard content materials for panels and reading surfaces.
 - [ ] Avoid excessive blur, layered glass, and low-contrast text.
-- [ ] Respect reduced transparency and increased contrast preferences.
+- [x] Respect reduced transparency; increased-contrast support remains under visual validation.
 - [ ] Test light/dark appearance and all Rainbow themes.
 
 ### iPhone interaction
