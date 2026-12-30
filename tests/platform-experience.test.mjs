@@ -328,3 +328,23 @@ test("composer output panel has a non-blocking rainbow spectrum border around it
   assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,420}mask-composite:\s*exclude/);
   assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,420}pointer-events:\s*none/);
 });
+
+
+test("welcome eyebrow is absent and small UI labels no longer use tracked all-caps typography", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const foundation = await readFile(new URL("../css/core/foundation.css", import.meta.url), "utf8");
+  const visual = await readFile(new URL("../css/components/visual-refinement.css", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /YOUR AI WORKSPACE/i);
+  for (const selector of [".history-group-label", ".starter-prompts-title", ".starter-card-category", ".followup-label"]) {
+    const start = foundation.indexOf(selector);
+    assert.notEqual(start, -1, selector + " exists");
+    const block = foundation.slice(start, foundation.indexOf("}", start));
+    assert.match(block, /text-transform:\s*none/);
+    assert.match(block, /letter-spacing:\s*normal/);
+    assert.match(block, /font-weight:\s*500/);
+  }
+  const promptCategory = visual.slice(visual.indexOf("#promptStudioGrid .prompt-template-category"));
+  assert.match(promptCategory, /text-transform:\s*none/);
+  assert.match(promptCategory, /letter-spacing:\s*normal/);
+  assert.match(promptCategory, /font-weight:\s*500/);
+});
