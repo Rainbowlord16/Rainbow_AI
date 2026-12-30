@@ -215,7 +215,7 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v92/);
+  assert.match(sw, /rainbow-ai-shell-v93/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/css\/platform\/android\.css/);
@@ -318,4 +318,11 @@ test("touch composer preserves Return for multiline typing and separates output 
   assert.match(runtime, /Enter for a new line · Use Send to send/);
   assert.match(html, /id="composerInput"[\s\S]{0,400}aria-describedby="composerKeyboardHint"/);
   assert.match(visual, /#appShell \.rainbow-power-tools[\s\S]{0,420}margin: 10px 0 0/);
+});
+
+
+test("composer output panel has a dedicated rainbow spectrum top edge", async () => {
+  const visual = await readFile(new URL("../css/components/visual-refinement.css", import.meta.url), "utf8");
+  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,360}linear-gradient\(90deg/);
+  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,220}pointer-events:\s*none/);
 });
