@@ -307,3 +307,15 @@ test("focus feedback uses crisp outlines rather than layered halo shadows", asyn
   assert.match(visual, /button:focus-visible[\s\S]{0,240}outline:\s*2px solid var\(--accent-primary\)[\s\S]{0,100}box-shadow:\s*none\s*!important/);
   assert.doesNotMatch(visual, /button:focus-visible[\s\S]{0,160}box-shadow:\s*var\(--focus-ring\)/);
 });
+
+
+test("touch composer preserves Return for multiline typing and separates output controls", async () => {
+  const runtime = await readFile(new URL("../js/core/app-runtime.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const visual = await readFile(new URL("../css/components/visual-refinement.css", import.meta.url), "utf8");
+  assert.match(runtime, /usesMultilineTouchComposer[\s\S]{0,650}event\.ctrlKey \|\| event\.metaKey[\s\S]{0,180}return; \/\/ Let the textarea insert a real newline/);
+  assert.match(runtime, /composerBox\.parentElement\.insertBefore\(powerBar,composerBox\.nextSibling\)/);
+  assert.match(runtime, /Enter for a new line · Use Send to send/);
+  assert.match(html, /id="composerInput"[\s\S]{0,180}aria-describedby="composerKeyboardHint"/);
+  assert.match(visual, /#appShell \.rainbow-power-tools[\s\S]{0,420}margin: 10px 0 0/);
+});
