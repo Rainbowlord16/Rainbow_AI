@@ -114,7 +114,7 @@ test("Apple presentation styles remain isolated from Android", async () => {
   const mac = await readFile(new URL("../css/platform/macos.css", import.meta.url), "utf8");
   assert.match(ios, /data-rw-platform="ios"/);
   assert.match(ios, /data-rw-platform="ipados"/);
-  assert.match(ios, /IPADOS TABLET TOP NAV/);
+  assert.match(ios, /html\[data-rw-platform="ipados"\] body>\.rw-mobile-tabbar\s*\{/);
   assert.match(ios, /min-width:601px/);
   assert.doesNotMatch(ios, /data-rw-platform="android"/);
   assert.match(mac, /data-rw-platform="macos"/);
