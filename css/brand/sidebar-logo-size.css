@@ -1,18 +1,18 @@
 /* Sidebar logo sizing contract.
    Loaded last so the final visible dimensions win over legacy brand rules. */
 #appShell:not(.sidebar-collapsed) .sidebar-header{
-  height:160px!important;min-height:160px!important;align-items:center!important;
+  height:76px!important;min-height:76px!important;align-items:center!important;
 }
 #appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn{
-  height:152px!important;min-height:152px!important;align-self:center!important;
+  height:48px!important;min-height:48px!important;align-self:center!important;
 }
 #appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn .brand-icon{
-  height:152px!important;min-height:152px!important;display:flex!important;
+  height:48px!important;min-height:48px!important;display:flex!important;
   align-items:center!important;gap:10px!important;overflow:visible!important;
 }
 #appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn .brand-logo-lockup{
-  display:block!important;flex:0 0 152px!important;width:152px!important;height:152px!important;
-  max-width:152px!important;max-height:152px!important;object-fit:contain!important;
+  display:block!important;flex:0 0 64px!important;width:64px!important;height:64px!important;
+  max-width:64px!important;max-height:64px!important;object-fit:contain!important;
 }
 #appShell:not(.sidebar-collapsed) .sidebar-header #brandHomeBtn .brand-wordmark{
   display:block!important;flex:0 0 auto!important;font-size:20px!important;
@@ -21,16 +21,16 @@
   height:76px!important;min-height:76px!important;justify-content:center!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn{
-  width:64px!important;min-width:64px!important;max-width:64px!important;
-  height:64px!important;min-height:64px!important;flex:0 0 64px!important;
+  width:48px!important;min-width:48px!important;max-width:64px!important;
+  height:48px!important;min-height:48px!important;flex:0 0 64px!important;
   padding:0!important;justify-content:center!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon{
-  width:60px!important;min-width:60px!important;height:60px!important;min-height:60px!important;
-  flex:0 0 60px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+  flex:0 0 44px!important;display:flex!important;align-items:center!important;justify-content:center!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-lockup{
-  display:block!important;flex:0 0 58px!important;width:58px!important;height:58px!important;
-  max-width:58px!important;max-height:58px!important;object-fit:contain!important;
+  display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+  max-width:42px!important;max-height:42px!important;object-fit:contain!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-wordmark{display:none!important}
