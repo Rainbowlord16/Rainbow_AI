@@ -20,6 +20,8 @@ The scripts extracted from `index.html` remain **classic scripts**, not ES modul
 
 ## Modules
 
+- `ui/dialog-service.js`: accessible alert, confirm, prompt and password dialogs; loaded immediately after the core runtime.
+
 - `core/app-runtime.js`: main Rainbow AI runtime, chat lifecycle, gateway requests, conversation state, profile and account-facing UI, settings and shared event handlers.
 - `files/file-intelligence.js`: independent local text/PDF/DOCX/spreadsheet metadata and text extraction, exposed as `window.RainbowFileIntelligence` before the app runtime.
 - `core/workspace-registry.js`: module catalogue, event bus, browser storage and same-origin `/api/` gateway client.

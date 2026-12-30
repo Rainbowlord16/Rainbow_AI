@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v61";
+const CACHE_NAME = "rainbow-ai-shell-v62";
 const APP_SHELL = [
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
@@ -85,6 +85,7 @@ const APP_SHELL = [
   "./js/prompts/starter-prompts-repair.js",
   "./js/responsive/touch-compat.js",
   "./js/tools/workspace-tool-renderers.js",
+  "./js/ui/dialog-service.js",
   "./js/updates/app-updates.bundle.js",
   "./js/workspace/navigation-personalization.js",
   "./js/workspace/workspace-window-manager.js",
