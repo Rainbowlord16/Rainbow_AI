@@ -101,7 +101,7 @@ These integrations are native-app work. Apple's App Intents framework is the rou
 
 - [x] Automatic platform/device/runtime/capability detection is loaded before app modules on all five primary HTML pages.
 - [x] iOS/iPadOS-only stylesheet adds a floating translucent navigation dock, safe-area spacing, accessible focus states, keyboard-safe composer clearance, and reduced-transparency/reduced-motion fallbacks.
-- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v76.
+- [x] Platform stylesheet is loaded last in the shared workspace cascade and precached by service worker v77.
 - [ ] Validate visually on real iPhone and iPad hardware and current Safari. Physical-device visual confirmation remains outstanding; the user is working from Android hardware.
 - [ ] Complete native-only integrations and establish persistent iOS project generation before adding Swift/App Intents code.
 - [ ] Implement iPad-specific top-level tab/sidebar adaptation after testing the existing workspace sidebar and mobile dock interaction.
@@ -196,7 +196,8 @@ Deferred until iOS/iPadOS and macOS are designed, implemented, and tested. Keep 
 - [x] Existing Rainbow theme surfaces remain responsible for chat messages and content panels.
 - [x] Hover polish is limited to hover-capable fine pointers; keyboard focus remains visible.
 - [x] Reduced-transparency, reduced-motion, increased-contrast, and forced-colors fallbacks are included.
-- [x] Stylesheet is loaded at the end of the workspace cascade and precached by service worker v76.
+- [x] Existing Command-key shortcuts are displayed with macOS Command glyphs in workspace hints and tooltips.
+- [x] Stylesheet is loaded at the end of the workspace cascade and precached by service worker v77.
 - [ ] Validate visually on macOS Safari and Chromium at standard, narrow, and full-screen window sizes.
 - [ ] Build a persistent native macOS wrapper before implementing AppKit/SwiftUI menus, native notifications, share/open panels, Spotlight, or App Intents.
 
