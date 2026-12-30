@@ -870,3 +870,26 @@ html, body, .app-shell, .app-shell button, .app-shell input,
     min-height: 34px;
   }
 }
+
+
+/* Rainbow spectrum edge for the separate composer options panel. */
+#appShell .rainbow-power-tools {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 12px;
+}
+#appShell .rainbow-power-tools::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg,
+    #ff4d6d 0%, #ff9f43 16%, #ffe04b 32%,
+    #45cf82 48%, #36b8ed 64%, #6477f5 80%, #bd65e8 100%);
+  pointer-events: none;
+}
