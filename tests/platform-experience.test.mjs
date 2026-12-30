@@ -114,6 +114,8 @@ test("Apple presentation styles remain isolated from Android", async () => {
   const mac = await readFile(new URL("../css/platform/macos.css", import.meta.url), "utf8");
   assert.match(ios, /data-rw-platform="ios"/);
   assert.match(ios, /data-rw-platform="ipados"/);
+  assert.match(ios, /IPADOS TABLET TOP NAV/);
+  assert.match(ios, /min-width:601px/);
   assert.doesNotMatch(ios, /data-rw-platform="android"/);
   assert.match(mac, /data-rw-platform="macos"/);
   assert.doesNotMatch(mac, /data-rw-platform="android"/);
@@ -156,7 +158,7 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v78/);
+  assert.match(sw, /rainbow-ai-shell-v79/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/js\/platform\/macos-keyboard-hints\.js/);
