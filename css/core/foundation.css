@@ -402,35 +402,39 @@
         user-select: none;
       }
 
-      /* Collapsed Sidebar State on Desktop */
-      .app-shell.sidebar-collapsed .sidebar {
-        width: var(--sidebar-collapsed-width);
-        min-width: var(--sidebar-collapsed-width);
-        max-width: var(--sidebar-collapsed-width);
-      }
+      /* Collapsed navigation is a desktop-only composition. Keep the
+         expanded drawer intact when a tablet or phone inherits this state
+         after a viewport resize or browser restore. */
+      @media (min-width: 1025px) {
+        .app-shell.sidebar-collapsed .sidebar {
+          width: var(--sidebar-collapsed-width);
+          min-width: var(--sidebar-collapsed-width);
+          max-width: var(--sidebar-collapsed-width);
+        }
 
-      .app-shell.sidebar-collapsed .sidebar .hide-on-collapse {
-        opacity: 0;
-        pointer-events: none;
-        width: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        display: none;
-      }
+        .app-shell.sidebar-collapsed .sidebar .hide-on-collapse {
+          opacity: 0;
+          pointer-events: none;
+          width: 0;
+          overflow: hidden;
+          white-space: nowrap;
+          display: none;
+        }
 
-      .app-shell.sidebar-collapsed .sidebar-header {
-        justify-content: center;
-        padding: var(--space-sm) var(--space-xs);
-      }
+        .app-shell.sidebar-collapsed .sidebar-header {
+          justify-content: center;
+          padding: var(--space-sm) var(--space-xs);
+        }
 
-      .app-shell.sidebar-collapsed .new-chat-btn {
-        justify-content: center;
-        padding: var(--space-sm);
-      }
+        .app-shell.sidebar-collapsed .new-chat-btn {
+          justify-content: center;
+          padding: var(--space-sm);
+        }
 
-      .app-shell.sidebar-collapsed .sidebar-nav-btn {
-        justify-content: center;
-        padding: var(--space-sm);
+        .app-shell.sidebar-collapsed .sidebar-nav-btn {
+          justify-content: center;
+          padding: var(--space-sm);
+        }
       }
 
       /* Sidebar Header & Brand Identity */
