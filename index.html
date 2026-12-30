@@ -6734,47 +6734,7 @@ html[data-theme="prism"] :is(.profile-avatar,.message-avatar,.user-avatar,.assis
 </style>
 
 
-<style id="rainbow-unified-ambient-surfaces-v1">
-/* Every OLED glass surface borrows the exact ambient spectrum used by the main chat canvas. */
-@media (max-width: 1024px) and (pointer: coarse) {
-  html[data-theme="prism"] #appShell :is(
-    .workspace-header,.composer-region,.composer-box,.composer,.chat-composer,
-    .message-composer,.sidebar,.sidebar-header,.sidebar-footer,.sidebar-nav-btn,
-    .chat-item,.chat-item-actions,.rw-mobile-tabbar,.rw-mobile-tabbar button,
-    .msg-action-btn,.composer-tool-btn,.icon-btn,.mode-toggle-btn,
-    .welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
-    .starter-card,.capability-chip,.dropdown-menu,.popover,.modal-dialog,.modal-panel,
-    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),textarea,select,
-    button,[role="button"],[role="tab"]
-  ) {
-    background-color: #030306 !important;
-    background-image:
-      radial-gradient(ellipse 115% 78% at 0% 48%, rgba(176, 58, 255, .28) 0%, rgba(176, 58, 255, .13) 38%, transparent 76%),
-      radial-gradient(ellipse 112% 78% at 100% 46%, rgba(48, 119, 255, .25) 0%, rgba(48, 119, 255, .12) 40%, transparent 78%),
-      radial-gradient(ellipse 105% 72% at 50% 100%, rgba(30, 222, 160, .19) 0%, rgba(30, 222, 160, .08) 42%, transparent 78%),
-      radial-gradient(ellipse 90% 68% at 50% 50%, rgba(143, 67, 255, .16) 0%, transparent 76%) !important;
-    background-repeat: no-repeat !important;
-    background-size: 100% 100% !important;
-    -webkit-backdrop-filter: blur(18px) saturate(1.18) !important;
-    backdrop-filter: blur(18px) saturate(1.18) !important;
-  }
-  /* Keep the shared colour field seamless: no visible outlines around the glass surfaces. */
-  html[data-theme="prism"] #appShell :is(
-    .workspace-header,.composer-region,.composer-box,.composer,.chat-composer,
-    .message-composer,.sidebar,.sidebar-header,.sidebar-footer,.sidebar-nav-btn,
-    .chat-item,.chat-item-actions,.rw-mobile-tabbar,.rw-mobile-tabbar button,
-    .msg-action-btn,.composer-tool-btn,.icon-btn,.mode-toggle-btn,
-    .welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
-    .starter-card,.capability-chip,.dropdown-menu,.popover,.modal-dialog,.modal-panel,
-    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),textarea,select,
-    button,[role="button"],[role="tab"]
-  ) {
-    border-color: transparent !important;
-    outline-color: transparent !important;
-    box-shadow: none !important;
-  }
-}
-</style>
+
 
 
 <style id="rainbow-workspace-ambient-field-v1">
@@ -6821,34 +6781,7 @@ html[data-theme] #appShell #welcomeScreen:not(.hidden) {
 }
 html[data-theme] #appShell #welcomeScreen.hidden { display:none !important; }
 
-/* Rainbow Pro keeps its OLED base while its full spectrum ambience travels across every workspace surface. */
-html[data-theme="prism"] #appShell .sidebar {
-  background-color:rgba(0,0,0,.86) !important;
-  background-image:
-    radial-gradient(ellipse at 8% 18%,rgba(174,62,255,.14),transparent 54%),
-    radial-gradient(ellipse at 92% 42%,rgba(48,119,255,.12),transparent 56%),
-    radial-gradient(ellipse at 42% 100%,rgba(30,222,160,.09),transparent 58%) !important;
-}
-html[data-theme="prism"] #appShell .sidebar-header,
-html[data-theme="prism"] #appShell .sidebar-footer,
-html[data-theme="prism"] #appShell .sidebar-nav-btn,
-html[data-theme="prism"] #appShell .chat-item {
-  background-color:rgba(3,3,8,.68) !important;
-  background-image:linear-gradient(112deg,rgba(171,62,255,.07),rgba(55,112,255,.055) 55%,rgba(30,222,160,.04)) !important;
-}
-html[data-theme="prism"] #appShell .workspace-header,
-html[data-theme="prism"] #appShell .composer-region,
-html[data-theme="prism"] #appShell .composer-box {
-  background-color:rgba(0,0,0,.78) !important;
-  background-image:
-    radial-gradient(ellipse at 8% 50%,rgba(171,62,255,.13),transparent 64%),
-    radial-gradient(ellipse at 92% 48%,rgba(55,112,255,.12),transparent 66%),
-    linear-gradient(110deg,rgba(30,222,160,.04),transparent 52%) !important;
-}
-/* Removed legacy bounded chat-surface background 2; ambient colour is owned by #appShell. */
-html[data-theme="prism"] #appShell .composer-box {
-  background-color:rgba(3,3,8,.84) !important;
-}
+/* Obsolete per-panel Prism backgrounds removed. The viewport owns the ambient field. */
 </style>
 
 <style id="rainbow-pro-visibility-and-ambient-repair-v2">
@@ -6904,15 +6837,29 @@ html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !importa
 
 <style id="rainbow-pro-unified-atmosphere-v4">
 /* Rainbow Pro: one continuous ambient field on the app shell, never a bounded chat panel. */
-html[data-theme="prism"] #appShell {
+html[data-theme="prism"] body {
   position:relative !important;
-  isolation:isolate !important;
-  background-color:#000 !important;
-  background-image:
+  background:#000 !important;
+}
+html[data-theme="prism"] body::before {
+  content:"" !important;
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  background:
     radial-gradient(ellipse 115% 82% at 0% 48%,rgba(176,58,255,.38),transparent 76%),
     radial-gradient(ellipse 112% 82% at 100% 46%,rgba(48,119,255,.34),transparent 78%),
     radial-gradient(ellipse 105% 76% at 50% 100%,rgba(30,222,160,.27),transparent 78%),
     radial-gradient(ellipse 90% 72% at 50% 50%,rgba(143,67,255,.22),transparent 76%) !important;
+}
+html[data-theme="prism"] #appShell {
+  position:relative !important;
+  isolation:isolate !important;
+  z-index:1 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
 }
 html[data-theme="prism"] #appShell::before {
   content:"" !important;
