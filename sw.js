@@ -1,10 +1,12 @@
-const CACHE_NAME = "rainbow-ai-shell-v58";
+const CACHE_NAME = "rainbow-ai-shell-v59";
 const APP_SHELL = [
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
-  "./auth.css",
   "./auth.html",
   "./calculator.html",
+  "./css/account/auth.css",
+  "./css/brand/brand-refresh.css",
+  "./css/brand/brand-refresh.css?v=1",
   "./css/brand/explore-brand-polish.css",
   "./css/brand/hover-visibility.css",
   "./css/brand/logo-render-fix.css",
@@ -34,6 +36,7 @@ const APP_SHELL = [
   "./css/entrypoints/04-workspace-finish.css",
   "./css/layout/home-experience.css",
   "./css/layout/layout-fixes.css",
+  "./css/marketing/ecosystem.css",
   "./css/motion/crafted-icon-motion.css",
   "./css/motion/motion-design.css",
   "./css/motion/semantic-icon-motion.css",
@@ -85,9 +88,6 @@ const APP_SHELL = [
   "./js/workspace/workspace-window-manager.js",
   "./languagebook.html",
   "./manifest.webmanifest",
-  "./rainbow-brand-refresh.css",
-  "./rainbow-brand-refresh.css?v=1",
-  "./rainbow-ecosystem.css",
   "./rainbow-logo-cutout.png",
   "./rainbow-logo-lockup.svg",
   "./rainbow-logo-polished.svg"

@@ -19,7 +19,9 @@ Keep the import order inside each entrypoint stable. Do not move a stylesheet ac
 - `themes/rainbow-pro.css`: Rainbow Pro OLED palette and base component treatment.
 - `themes/rainbow-pro-atmosphere.css`: Rainbow Pro viewport gradient, particle layering and transparent workspace surfaces; loaded last.
 - `components/`: reusable UI component styling, including the shared sidebar spectrum edge.
-- `brand/`: logos, brand assets and brand-specific presentation.
+- `brand/`: logos, brand assets, brand refresh styling and brand-specific presentation.
+- `account/`: sign-in page styling.
+- `marketing/`: shared ecosystem-page styling.
 - `motion/`: SVG and interface motion.
 - `responsive/`: viewport-specific composition and touch layouts.
 - `layout/`: app-shell and home/workspace composition.
