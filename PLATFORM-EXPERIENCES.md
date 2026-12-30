@@ -1,0 +1,130 @@
+# Rainbow AI platform experience plan
+
+## Product rule
+
+Rainbow AI detects the operating system, device form factor, runtime, and available capabilities automatically. There is **no manual cross-platform appearance override**. Shared product features and data remain common; presentation and integrations adapt to the host platform.
+
+Implementation order: **iOS/iPadOS → macOS → Android → Windows**.
+
+Use platform conventions as inspiration and use supported system APIs. Do not copy proprietary artwork, icons, trademarks, or exact branded interface assets. Do not claim native integration when a browser/PWA implementation only approximates it.
+
+## Current repository audit
+
+- The project is a shared web workspace packaged with Capacitor 9.1.
+- The native app ID is `com.rainbowlord16.rainbowai`.
+- The mobile build recursively copies nested CSS/JS assets into `www/`.
+- iOS CI currently builds an unsigned iOS Simulator app on macOS 26. It does not produce a signed device IPA or App Store/TestFlight build.
+- Android CI builds a debug APK. The existing Android layout must remain unchanged while Apple experiences are developed.
+- The PWA manifest currently declares only a 180×180 PNG and an SVG. Native app icons are not currently committed as generated iOS/Android platform projects.
+- The main workspace already has a responsive phone/tablet/desktop layout, safe-area CSS variables, a floating mobile tab bar, and a Capacitor iOS `contentInset: automatic` setting.
+- The existing service worker owns an explicit static precache list and versioned cache name.
+
+## Runtime detection foundation
+
+`js/core/platform-experience.js` publishes read-only `window.RainbowPlatform` and document attributes:
+
+- `data-rw-platform`: ios, ipados, macos, android, windows, linux, other
+- `data-rw-device`: phone, tablet, desktop
+- `data-rw-runtime`: native, pwa, browser
+- `data-rw-browser`: best-effort browser family
+- Capability flags: backdrop filter, safe area, touch, hover, fine pointer, reduced motion, increased contrast, reduced transparency, share, clipboard, notifications, service worker, Push API, and File System Access API
+
+OS detection is best-effort. Feature selection must use capability flags and progressive enhancement rather than assuming every browser version supports every API. iPadOS desktop-class Safari is detected using the Mac-like user agent plus touch points. User-Agent Client Hints are used only as an optional hint.
+
+## iOS and iPadOS implementation checklist
+
+### Visual hierarchy and navigation
+- [ ] Liquid Glass-inspired treatment for navigation and controls only, not content cards or message surfaces.
+- [ ] Floating bottom navigation on iPhone with content visibly scrolling beneath it.
+- [ ] Appropriate tab-bar safe-area clearance and keyboard avoidance.
+- [ ] iPad tab/side navigation adaptation based on available window width, not OS label alone.
+- [ ] Sidebar and navigation controls remain distinct from the content layer.
+- [ ] Use standard content materials for panels and reading surfaces.
+- [ ] Avoid excessive blur, layered glass, and low-contrast text.
+- [ ] Respect reduced transparency and increased contrast preferences.
+- [ ] Test light/dark appearance and all Rainbow themes.
+
+### iPhone interaction
+- [ ] Edge-safe layout for notch, Dynamic Island, and home indicator.
+- [ ] System share sheet where available.
+- [ ] Native file/photo picker integration.
+- [ ] Camera capture flow and permission explanations.
+- [ ] Haptic feedback only for meaningful actions and only when supported.
+- [ ] Native push notifications in Capacitor; Web Push for eligible installed Home Screen web apps.
+- [ ] Keyboard, focus, selection, paste, and scroll-to-composer behaviour.
+- [ ] Deep links and app URL handling.
+- [ ] Biometric unlock only if a secure native implementation and clear user benefit exist.
+- [ ] App lifecycle, background/foreground and network-reconnect handling.
+- [ ] Correct status bar, launch screen, icon, and app metadata.
+
+### iPad interaction
+- [ ] Adaptive sidebar and tab navigation.
+- [ ] Portrait/landscape and window resizing.
+- [ ] Split View and Stage Manager validation for native app.
+- [ ] External keyboard shortcuts and focus navigation.
+- [ ] Pointer hover, cursor and trackpad behaviour.
+- [ ] Drag/drop files and text where appropriate.
+- [ ] Apple Pencil only where it provides real value.
+- [ ] Multitasking and scene/window support assessed separately from the current single-WebView shell.
+
+### Accessibility
+- [ ] VoiceOver semantics and focus order.
+- [ ] Dynamic Type / browser text zoom without clipping.
+- [ ] Reduce Motion and Reduce Transparency.
+- [ ] Increased Contrast and sufficient contrast in every theme.
+- [ ] Minimum comfortable hit areas and clear focus states.
+- [ ] Announcements for loading, errors, and chat updates.
+
+### Web/PWA versus native boundary
+- [ ] Validate Home Screen web-app launch and standalone display.
+- [ ] Validate safe-area CSS and viewport-fit.
+- [ ] Validate Web Push only after explicit permission and service-worker subscription handling.
+- [ ] Native push, haptics, biometric auth, native share, and richer picker integration require native APIs/plugins.
+- [ ] Do not describe a CSS glass surface as system-provided Liquid Glass.
+- [ ] Confirm current Safari/WebKit support at implementation time.
+
+## macOS implementation checklist
+
+### Window and navigation
+- [ ] Resizable, hideable sidebar and adaptable workspace.
+- [ ] Window-aware responsive layout, including narrow split windows.
+- [ ] Full-screen and restored-window behaviour.
+- [ ] Toolbar with carefully selected high-frequency actions.
+- [ ] Menu-bar commands for all important actions in a true native wrapper.
+- [ ] File, Edit, View, Window, and Help command structure assessed for native packaging.
+- [ ] Standard window controls remain owned by macOS, not recreated in webpage content.
+- [ ] Liquid Glass-inspired treatment limited to navigation/control layer; standard materials for content.
+- [ ] Native titlebar/toolbar integration evaluated for a native shell.
+
+### Keyboard and pointer
+- [ ] Command-based shortcuts, with conflict-free mappings.
+- [ ] Full keyboard navigation and visible focus.
+- [ ] Context menus and secondary-click support.
+- [ ] Trackpad gestures where meaningful.
+- [ ] Precise text selection and copy/paste.
+- [ ] Drag/drop files.
+- [ ] Pointer hover states without making touch interactions worse.
+
+### System integration
+- [ ] Open/save panels and file export.
+- [ ] Notifications and notification actions.
+- [ ] Share integration.
+- [ ] Dock icon, app menu, About, Preferences/Settings and Quit conventions in native wrapper.
+- [ ] Multiple windows only if app state and routing support them.
+- [ ] Accessibility APIs and VoiceOver.
+- [ ] App lifecycle and state restoration.
+- [ ] Native signing, notarization, and distribution plan assessed separately.
+
+## Android and Windows
+
+Deferred until iOS/iPadOS and macOS are designed, implemented, and tested. Keep the current Android appearance stable. Windows will receive its own Fluent-inspired treatment and desktop integration after the Apple work.
+
+## Implementation gates
+
+1. Inspect the current source and preserve existing UI contracts.
+2. Build the platform detection layer before platform-specific styling.
+3. Create separate owned CSS/JS modules for each platform.
+4. Use feature detection and native plugin capability checks.
+5. Add automated syntax, path, cache, and build checks.
+6. Run simulator/device validation for each platform.
+7. Do not ship an Apple-only CSS change that alters Android or Windows.
