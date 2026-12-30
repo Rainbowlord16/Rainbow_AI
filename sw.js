@@ -84,7 +84,7 @@ const APP_SHELL = [
   "./js/workspace/workspace-window-manager.js",
   "./languagebook.html",
   "./manifest.webmanifest",
-  "./rainbow-app-updates.bundle.js",
+  "./js/updates/app-updates.bundle.js",
   "./rainbow-brand-refresh.css",
   "./rainbow-brand-refresh.css?v=1",
   "./rainbow-ecosystem.css",

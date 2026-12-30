@@ -5,21 +5,47 @@ import { build } from "esbuild";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "www");
-const allowed = new Set([".html", ".css", ".js", ".svg", ".png", ".webmanifest"]);
-const excluded = new Set(["node_modules", "www", "android", "ios", ".git"]);
+const allowed = new Set([
+  ".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp",
+  ".gif", ".ico", ".webmanifest", ".woff", ".woff2", ".ttf", ".otf"
+]);
+const excluded = new Set(["node_modules", "www", "android", "ios", ".git", ".github", ".vscode", "scripts"]);
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 
-for (const entry of await readdir(root, { withFileTypes: true })) {
-  if (!entry.isFile() || excluded.has(entry.name)) continue;
-  if (!allowed.has(path.extname(entry.name).toLowerCase())) continue;
-  await cp(path.join(root, entry.name), path.join(output, entry.name));
+async function copyWebAssets(source, destination) {
+  for (const entry of await readdir(source, { withFileTypes: true })) {
+    if (excluded.has(entry.name)) continue;
+
+    const sourcePath = path.join(source, entry.name);
+    const destinationPath = path.join(destination, entry.name);
+
+    if (entry.isDirectory()) {
+      await mkdir(destinationPath, { recursive: true });
+      await copyWebAssets(sourcePath, destinationPath);
+      continue;
+    }
+
+    if (!entry.isFile() || !allowed.has(path.extname(entry.name).toLowerCase())) continue;
+
+    const relativePath = path.relative(root, sourcePath).split(path.sep).join("/");
+    // The entry file is a build input, not a browser runtime asset.
+    if (relativePath === "js/updates/app-updates.entry.js") continue;
+
+    await mkdir(path.dirname(destinationPath), { recursive: true });
+    await cp(sourcePath, destinationPath);
+  }
 }
 
+await copyWebAssets(root, output);
+
+const bundleOutput = path.join(output, "js", "updates", "app-updates.bundle.js");
+await mkdir(path.dirname(bundleOutput), { recursive: true });
+
 await build({
-  entryPoints: [path.join(root, "rainbow-app-updates.entry.js")],
-  outfile: path.join(output, "rainbow-app-updates.bundle.js"),
+  entryPoints: [path.join(root, "js", "updates", "app-updates.entry.js")],
+  outfile: bundleOutput,
   bundle: true,
   platform: "browser",
   format: "iife",
@@ -28,4 +54,4 @@ await build({
 });
 
 console.log("Rainbow AI mobile web bundle created at www/.");
-console.log("Included all top-level HTML pages, stylesheets, scripts, icons, and web manifests.");
+console.log("Copied nested CSS/JS modules and all supported static web assets.");

@@ -8,6 +8,7 @@ The scripts extracted from `index.html` remain **classic scripts**, not ES modul
 
 - `core/pages-routing.js`: cross-page navigation and route redirects.
 - `core/pwa-register.js`: registers the root-scoped `sw.js` service worker.
+- `updates/app-updates.entry.js`: Capacitor updater source entry; the mobile build emits `updates/app-updates.bundle.js`.
 - `account/auth.js`: registration and sign-in page behavior.
 - `marketing/ecosystem.js`: shared ecosystem-page interactions.
 - `navigation/home-navigator.js`: home/Spearch navigation to the other Rainbow pages.
