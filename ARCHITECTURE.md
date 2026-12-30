@@ -103,3 +103,8 @@ Several old implementations have been consolidated:
 6. Update the relevant README when ownership or load order changes.
 
 Avoid duplicate listeners, second renderers, CSS camouflage, and unowned override files. One feature, one owner.
+
+
+## 7. Platform experience foundation
+
+`js/core/platform-experience.js` detects the host OS, device form factor, runtime (native/PWA/browser), browser family, and available web capabilities. It exposes a read-only `window.RainbowPlatform` profile and `data-rw-*` attributes on the root element. Platform-specific styles must live in owned `css/platform/` modules and must not change shared product logic. The full platform research checklist and implementation gates live in `PLATFORM-EXPERIENCES.md`. There is intentionally no user-facing cross-platform style override.
