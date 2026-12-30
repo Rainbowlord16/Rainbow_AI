@@ -94,3 +94,25 @@ html[data-rw-platform="macos"] #appShell select {
     .control-pill-select, .mode-toggle-btn, .composer-tool-btn
   ) { transition: none; }
 }
+
+@media (prefers-contrast: more) {
+  html[data-rw-platform="macos"] #appShell > .sidebar,
+  html[data-rw-platform="macos"] #appShell > .workspace-main > .workspace-header {
+    border-color: var(--text-primary, #fff);
+    background: var(--bg-surface-1, #171923);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  html[data-rw-platform="macos"] #appShell > .sidebar,
+  html[data-rw-platform="macos"] #appShell > .workspace-main > .workspace-header {
+    border-color: CanvasText;
+    background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-rw-platform="macos"] #appShell :where(button, a, input, textarea, select):focus-visible {
+    outline-color: Highlight;
+  }
+}
