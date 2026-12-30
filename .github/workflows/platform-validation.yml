@@ -58,4 +58,4 @@ jobs:
       - name: Run platform detection and isolation tests
         run: node --test tests/platform-experience.test.mjs
       - name: Compile platform stylesheets
-        run: npx esbuild css/platform/ios-ipados.css css/platform/macos.css --outdir=platform-css-check
+        run: npx esbuild css/platform/ios-ipados.css css/platform/macos.css css/platform/android.css css/platform/windows.css --outdir=platform-css-check
