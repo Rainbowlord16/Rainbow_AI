@@ -57,6 +57,20 @@ OS detection is best-effort. Feature selection must use capability flags and pro
 - [ ] App lifecycle, background/foreground and network-reconnect handling.
 - [ ] Correct status bar, launch screen, icon, and app metadata.
 
+### System-level discovery and productivity (native app scope)
+- [ ] App Intents for supported Rainbow actions, such as starting a chat or opening a saved workspace.
+- [ ] Siri and Shortcuts actions backed by App Intents.
+- [ ] Spotlight indexing for user-approved, locally available workspace entities; define privacy boundaries before indexing chat content.
+- [ ] Home Screen and Lock Screen widgets only where a genuinely useful, privacy-safe summary/action exists.
+- [ ] Live Activities only if Rainbow introduces a real-time task that benefits from persistent status; do not add decorative Live Activities.
+- [ ] Action button integration only for a clearly scoped quick action and supported devices.
+- [ ] Focus-aware notification behaviour and user-controlled notification categories.
+- [ ] Notification actions and deep links into the correct conversation or workspace.
+- [ ] App privacy disclosures, permission purpose strings, and data minimisation for every native capability.
+- [ ] Background tasks only for work that is permitted, useful, and safe to resume; never assume the OS grants unlimited background execution.
+
+These integrations are native-app work. Apple's App Intents framework is the route for making app actions discoverable through Siri, Spotlight, Shortcuts, widgets, and related system experiences. Web/PWA code alone cannot provide the full native integration.
+
 ### iPad interaction
 - [ ] Adaptive sidebar and tab navigation.
 - [ ] Portrait/landscape and window resizing.
@@ -106,6 +120,14 @@ OS detection is best-effort. Feature selection must use capability flags and pro
 - [ ] Pointer hover states without making touch interactions worse.
 
 ### System integration
+- [ ] App Intents and Shortcuts for meaningful app actions.
+- [ ] Spotlight integration for app navigation and approved content.
+- [ ] Native notifications and notification actions.
+- [ ] Native share and open/save panels.
+- [ ] App menu and Dock behaviour.
+- [ ] Services and drag/drop integration where useful.
+- [ ] Multiple windows and state restoration, only if the app's data model supports them.
+- [ ] App lifecycle and background task rules.
 - [ ] Open/save panels and file export.
 - [ ] Notifications and notification actions.
 - [ ] Share integration.
@@ -114,6 +136,18 @@ OS detection is best-effort. Feature selection must use capability flags and pro
 - [ ] Accessibility APIs and VoiceOver.
 - [ ] App lifecycle and state restoration.
 - [ ] Native signing, notarization, and distribution plan assessed separately.
+
+## Native project and build pipeline constraint
+
+The current repository does not track `ios/` or `android/`. The iOS workflow runs `npx cap add ios` and `npx cap sync ios` on every build, producing a fresh generated project for an unsigned simulator artifact. This is sufficient for web-shell simulator builds, but it is not yet a durable home for custom Swift code, entitlements, app extensions, App Intents, widgets, or other native targets.
+
+Before implementing native-only Apple integrations:
+- [ ] Decide and implement a reproducible persistent iOS project strategy.
+- [ ] Preserve native project files and capabilities across CI builds.
+- [ ] Establish signing/provisioning separately from simulator builds.
+- [ ] Keep secrets and signing credentials out of Git.
+- [ ] Add device/simulator tests for each native integration.
+- [ ] Document which features work in Safari PWA versus Capacitor native app.
 
 ## Android and Windows
 
@@ -128,3 +162,18 @@ Deferred until iOS/iPadOS and macOS are designed, implemented, and tested. Keep 
 5. Add automated syntax, path, cache, and build checks.
 6. Run simulator/device validation for each platform.
 7. Do not ship an Apple-only CSS change that alters Android or Windows.
+
+
+## Primary official references
+
+- Apple Human Interface Guidelines, Materials: https://developer.apple.com/design/human-interface-guidelines/materials
+- Adopting Liquid Glass: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+- iOS Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/designing-for-ios
+- iPadOS tab bars and sidebar adaptation: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+- macOS Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/designing-for-macos
+- macOS toolbars: https://developer.apple.com/design/human-interface-guidelines/toolbars
+- macOS menu bar: https://developer.apple.com/design/human-interface-guidelines/the-menu-bar
+- Accessibility: https://developer.apple.com/design/human-interface-guidelines/accessibility
+- App Intents, Siri, Spotlight, Shortcuts, widgets, and Live Activities: https://developer.apple.com/documentation/appintents
+- Web Push for iOS/iPadOS Home Screen web apps: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
+- Safari 26 Home Screen web-app behaviour: https://webkit.org/blog/17333/webkit-features-in-safari-26-0/
