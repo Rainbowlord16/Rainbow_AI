@@ -10,7 +10,7 @@ img[src$="rainbow-logo-polished.svg"],.brand-logo-dark,.brand-logo-light{object-
 .auth-brand img{width:42px;height:42px;object-fit:contain}
 .auth-brand span{font-family:var(--rw-font-brand);font-weight:750;letter-spacing:-.045em}
 .rw-ecosystem-mark{width:25px;height:25px;border-radius:0;background:transparent;box-shadow:none;position:relative}
-.rw-ecosystem-mark:before{content:"";position:absolute;inset:0;background:url("../../rainbow-logo-polished.svg") center/contain no-repeat}
+.rw-ecosystem-mark:before{content:"";position:absolute;inset:0;background:url("../../rainbow-logo-cutout.png") center/contain no-repeat}
 body{font-family:var(--rw-font-brand)}
 
 /* Approved full Rainbow AI lockup in the expanded sidebar; mark-only when collapsed. */
