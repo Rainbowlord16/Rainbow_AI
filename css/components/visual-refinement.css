@@ -427,9 +427,9 @@ html, body, .app-shell, .app-shell button, .app-shell input,
   background: var(--accent-soft);
   color: var(--accent-primary);
   font-size: .7rem;
-  font-weight: 650;
-  letter-spacing: .025em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
 }
 #promptStudioGrid .prompt-template-actions {
   display: flex;
