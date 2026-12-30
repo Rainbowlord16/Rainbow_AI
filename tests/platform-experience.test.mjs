@@ -88,3 +88,13 @@ test("detects Windows desktop", () => {
   assert.equal(result.profile.os, "windows");
   assert.equal(result.profile.device, "desktop");
 });
+
+test("Apple presentation styles remain isolated from Android", async () => {
+  const ios = await readFile(new URL("../css/platform/ios-ipados.css", import.meta.url), "utf8");
+  const mac = await readFile(new URL("../css/platform/macos.css", import.meta.url), "utf8");
+  assert.match(ios, /data-rw-platform="ios"/);
+  assert.match(ios, /data-rw-platform="ipados"/);
+  assert.doesNotMatch(ios, /data-rw-platform="android"/);
+  assert.match(mac, /data-rw-platform="macos"/);
+  assert.doesNotMatch(mac, /data-rw-platform="android"/);
+});
