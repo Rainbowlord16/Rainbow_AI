@@ -79,7 +79,7 @@ function retrieveRainbowContext(query){const terms=String(query).toLowerCase().m
 window.RainbowWorkspace=window.RainbowWorkspace||{};window.RainbowWorkspace.documents={retrieve:retrieveRainbowContext,list:()=>[...new Set(rainbowFileChunks.map(x=>x.name))],count:()=>rainbowFileChunks.length,add:indexRainbowText};
 const secondaryWrap=document.createElement("div");secondaryWrap.className="form-group";secondaryWrap.innerHTML='<label class="form-label" for="secondaryGatewayInput">Optional backup gateway</label><input id="secondaryGatewayInput" class="form-input" type="url" placeholder="https://your-backup-gateway.example"><p class="form-help">Used only after a primary network, 502 or 504 failure. Leave blank to disable fallback.</p>';const gatewayPanel=$("#settingsTabGateway");if(gatewayPanel){const primary=$("#gatewayUrlInput")?.closest(".form-group");if(primary)primary.after(secondaryWrap);else gatewayPanel.appendChild(secondaryWrap);}const secondaryInput=$("#secondaryGatewayInput");if(secondaryInput){try{secondaryInput.value=localStorage.getItem("rainbow_ai_secondary_gateway")||"";}catch{}secondaryInput.addEventListener("change",()=>{const value=secondaryInput.value.trim();if(!value){localStorage.removeItem("rainbow_ai_secondary_gateway");notify("Backup gateway disabled.");return;}try{const safe=safeGateway(value);localStorage.setItem("rainbow_ai_secondary_gateway",safe);secondaryInput.value=safe;notify("Backup gateway saved on this device.");}catch(e){notify(e.message);}});}
 async function requestGatewayWithFallback(prompt,signal,personaOverride=null,attachments=[]){try{return await requestGateway(prompt,signal,personaOverride,null,attachments);}catch(error){if(signal?.aborted||error.name==="AbortError")throw error;const eligible=[502,503,504].includes(error.status)||error.name==="TimeoutError"||error.name==="TypeError"||/failed to fetch|network/i.test(error.message||"");let backup="";try{backup=localStorage.getItem("rainbow_ai_secondary_gateway")||"";}catch{}if(!eligible||!backup)throw error;let safeBackup;try{safeBackup=safeGateway(backup);}catch{throw error;}const primary=safeGateway(el.gateway?.value.trim()||state.gateway||DEFAULT_GATEWAY);if(safeBackup===primary)throw error;setStatus("Trying backup gateway…",null);return requestGateway(prompt,signal,personaOverride,safeBackup,attachments);}}
-const powerBar=document.createElement("div");powerBar.className="rainbow-power-tools";powerBar.innerHTML='<label class="form-help">Output <select id="rainbowOutputMode" class="form-select"><option value="normal">Normal</option><option value="markdown">Markdown</option><option value="json">Strict JSON</option><option value="diagram">Mermaid diagram</option></select></label><label class="form-help"><input id="rainbowRelayToggle" type="checkbox"> Agent relay</label><label class="form-help"><input id="rainbowAutoSpeak" type="checkbox"> Speak replies</label><button id="rainbowPolishBtn" class="composer-tool-btn" type="button">Polish prompt</button><button id="rainbowBranchBtn" class="composer-tool-btn" type="button">Fork latest turn</button>';const composerBox=$("#composerBox");if(composerBox)composerBox.insertBefore(powerBar,composerBox.querySelector(".composer-toolbar"));
+const powerBar=document.createElement("div");powerBar.className="rainbow-power-tools";powerBar.innerHTML='<label class="form-help">Output <select id="rainbowOutputMode" class="form-select"><option value="normal">Normal</option><option value="markdown">Markdown</option><option value="json">Strict JSON</option><option value="diagram">Mermaid diagram</option></select></label><label class="form-help"><input id="rainbowRelayToggle" type="checkbox"> Agent relay</label><label class="form-help"><input id="rainbowAutoSpeak" type="checkbox"> Speak replies</label><button id="rainbowPolishBtn" class="composer-tool-btn" type="button">Polish prompt</button><button id="rainbowBranchBtn" class="composer-tool-btn" type="button">Fork latest turn</button>';const composerBox=$("#composerBox");if(composerBox?.parentElement)composerBox.parentElement.insertBefore(powerBar,composerBox.nextSibling);
 const svgActionIcons={polish:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-rw-icon="polish"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>',fork:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-rw-icon="fork"><path d="M6 3v12a4 4 0 0 0 4 4h2"/><path d="m14 15 4 4-4 4"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7c0 5 12 0 12-2"/></svg>'};
 const polishBtn=powerBar.querySelector("#rainbowPolishBtn"),forkBtn=powerBar.querySelector("#rainbowBranchBtn");if(polishBtn)polishBtn.innerHTML=svgActionIcons.polish+'<span>Polish prompt</span>';if(forkBtn)forkBtn.innerHTML=svgActionIcons.fork+'<span>Fork latest turn</span>';
 
@@ -875,10 +875,30 @@ body{padding:16px}
           if (window.innerWidth <= 1024) closeMobileSidebar();
         });
 
-        // Send with Enter; Shift+Enter inserts a newline.
+        // Touch layouts use Enter for a newline; Ctrl/Command+Enter sends.
+        // Desktop keeps the familiar Enter-to-send shortcut.
+        const usesMultilineTouchComposer = () =>
+          window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
+        const composerKeyboardHint = $("#composerKeyboardHint");
+        const syncComposerKeyboardHint = () => {
+          if (!composerKeyboardHint) return;
+          composerKeyboardHint.innerHTML = usesMultilineTouchComposer()
+            ? 'Enter for a new line · Use Send to send · Press <kbd>?</kbd> for shortcuts'
+            : 'Enter to send · Shift+Enter for a new line · Press <kbd>?</kbd> for shortcuts';
+        };
+        syncComposerKeyboardHint();
+        window.addEventListener("resize", syncComposerKeyboardHint, { passive: true });
         el.input?.addEventListener("keydown", (event) => {
           if(event.key==="Escape"&&state.pendingEdit){state.pendingEdit=null;setPromptEditMode(false);notify("Edit cancelled. The original conversation is unchanged.");return;}
-          if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+          if (event.key !== "Enter" || event.isComposing) return;
+          if (usesMultilineTouchComposer()) {
+            if (event.ctrlKey || event.metaKey) {
+              event.preventDefault();
+              sendMessage();
+            }
+            return; // Let the textarea insert a real newline on touch layouts.
+          }
+          if (!event.shiftKey) {
             event.preventDefault();
             sendMessage();
           }
