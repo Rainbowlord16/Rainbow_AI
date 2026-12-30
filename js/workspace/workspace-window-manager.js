@@ -66,7 +66,7 @@
   frame.addEventListener("load",()=>{clearTimeout(loadTimer);loadingTimers.delete(win.id);status.dataset.state="loaded";status.textContent="Loaded";});
   frame.addEventListener("error",()=>{clearTimeout(loadTimer);loadingTimers.delete(win.id);status.dataset.state="error";status.textContent="Could not load";});
   frame.src=win.url;
-  rename.addEventListener("click",e=>{e.stopPropagation();const next=prompt("Name this workspace tab:",win.label);if(next&&next.trim()){win.label=next.trim().slice(0,48);name.textContent=win.label;frame.title=win.label;close.setAttribute("aria-label","Close "+win.label);rename.setAttribute("aria-label","Rename "+win.label);persist();}});
+  rename.addEventListener("click",async e=>{e.stopPropagation();const next=await prompt("Name this workspace tab:",win.label);if(next&&next.trim()){win.label=next.trim().slice(0,48);name.textContent=win.label;frame.title=win.label;close.setAttribute("aria-label","Close "+win.label);rename.setAttribute("aria-label","Rename "+win.label);persist();}});
   name.addEventListener("dblclick",()=>rename.click());
   minimize.addEventListener("click",e=>{e.stopPropagation();win.minimized=!win.minimized;card.classList.toggle("is-minimized",win.minimized);minimize.textContent=win.minimized?"+":"−";minimize.title=win.minimized?"Restore window":"Minimize window";minimize.setAttribute("aria-label",minimize.title);if(win.minimized&&state.active===win.id)activateMostRecentVisible(win.id);else if(!win.minimized)activate(win.id);else persist();});
   maximize.addEventListener("click",e=>{e.stopPropagation();activate(win.id);chooseLayout("focus");});
