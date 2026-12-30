@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const source = await readFile(new URL("../js/core/platform-experience.js", import.meta.url), "utf8");
 
-function detect({ ua, platform, touchPoints = 0, standalone = false }) {
+function detect({ ua, platform, touchPoints = 0, standalone = false, nativePlatform = null }) {
   const documentElement = { dataset: {} };
   const events = [];
   const navigator = {
@@ -16,6 +16,7 @@ function detect({ ua, platform, touchPoints = 0, standalone = false }) {
   };
   const window = {
     navigator,
+    Capacitor: nativePlatform ? { isNativePlatform: () => true, getPlatform: () => nativePlatform } : undefined,
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     dispatchEvent: event => events.push(event),
     CSS: { supports: () => true }
@@ -98,6 +99,18 @@ test("detects an installed PWA runtime", () => {
     standalone: true
   });
   assert.equal(result.profile.runtime, "pwa");
+});
+
+test("detects a native Capacitor runtime", () => {
+  const result = detect({
+    ua: "Mozilla/5.0 (Linux; Android 14; SM-X200) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
+    platform: "Linux armv8l",
+    touchPoints: 10,
+    nativePlatform: "android"
+  });
+  assert.equal(result.profile.os, "android");
+  assert.equal(result.profile.runtime, "native");
+  assert.equal(result.profile.nativePlatform, "android");
 });
 
 test("detects Windows desktop", () => {
