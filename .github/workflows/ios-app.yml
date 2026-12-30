@@ -17,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: rainbow-ai-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ios-simulator:
     runs-on: macos-26
