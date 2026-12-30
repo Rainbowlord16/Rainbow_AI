@@ -9,3 +9,53 @@
 #appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup{display:none!important}
 #appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{display:block!important;width:52px!important;height:52px!important;object-fit:contain!important}
 .welcome-prism-badge>.welcome-logo-image{display:block!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;object-fit:contain!important}
+
+
+/* Final original-logo contract: the approved transparent PNG is the only mark.
+   Expanded sidebar pairs it with live text; compact surfaces show the mark alone. */
+#appShell .sidebar-header .brand-icon {
+  gap: 10px !important;
+}
+#appShell .sidebar-header .brand-logo-lockup {
+  display: block !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 48px !important;
+  max-width: 54px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+#appShell .sidebar-header .brand-wordmark {
+  display: block !important;
+  color: var(--text-primary, #f8f8fc) !important;
+  font: 800 23px/1 var(--rw-font-brand, system-ui) !important;
+  letter-spacing: -.065em !important;
+  white-space: nowrap !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-wordmark {
+  display: none !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  max-width: 46px !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
+}
+#appShell .welcome-prism-badge > .welcome-logo-image {
+  width: 58px !important;
+  height: 48px !important;
+  max-width: 58px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media (max-width: 600px) {
+  #appShell .welcome-prism-badge > .welcome-logo-image {
+    width: 52px !important;
+    height: 43px !important;
+    max-width: 52px !important;
+    max-height: 43px !important;
+  }
+}
