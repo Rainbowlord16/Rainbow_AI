@@ -73,8 +73,38 @@
     }
   },true);
   document.addEventListener("input",event=>{if(event.target?.id==="promptStudioSearchInput")render();},true);
-  document.addEventListener("click",event=>{if(event.target.closest("#toggleNewPromptFormBtn")){setTimeout(()=>{const id=$("#editPromptIdInput");if(id)id.value="";},0);}},true);
-  $("#savePromptTemplateBtn")?.addEventListener("click",()=>setTimeout(()=>{custom=readCustom();render();},0));
+  $("#toggleNewPromptFormBtn")?.addEventListener("click",()=>{
+    $("#editPromptIdInput").value="";
+    $("#newPromptTitleInput").value="";
+    $("#newPromptContentInput").value="";
+    $("#newPromptCategorySelect").value="custom";
+    $("#promptEditorForm")?.classList.remove("hidden");
+  });
+  $("#cancelPromptFormBtn")?.addEventListener("click",()=>{
+    $("#editPromptIdInput").value="";
+    $("#promptEditorForm")?.classList.add("hidden");
+  });
+  $("#savePromptTemplateBtn")?.addEventListener("click",event=>{
+    event.preventDefault();
+    const name=$("#newPromptTitleInput")?.value.trim();
+    const prompt=$("#newPromptContentInput")?.value.trim();
+    if(!name||!prompt){toast("Enter a template name and prompt first.");return;}
+    const id=$("#editPromptIdInput")?.value.trim();
+    custom=readCustom();
+    const existing=custom.find(item=>item.id===id);
+    const item={...(existing||{}),id:id||(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),name,prompt,category:$("#newPromptCategorySelect")?.value||"custom",description:existing?.description||"Your saved reusable prompt."};
+    if(id)custom=custom.map(item=>item.id===id?item: item);
+    else custom.unshift(item);
+    if(!saveCustom()){toast("Could not save this prompt on the device.");return;}
+    $("#editPromptIdInput").value="";
+    $("#promptEditorForm")?.classList.add("hidden");
+    render();
+    toast(id?"Template updated.":"Template saved.");
+  });
+  window.RainbowPromptLibrary=Object.freeze({
+    render,
+    clear:()=>{custom=[];try{localStorage.removeItem(KEY);}catch{}render();}
+  });
   const modal=$("#promptStudioModal");
   if(modal){new MutationObserver(()=>{if(!modal.classList.contains("hidden"))render();}).observe(modal,{attributes:true,attributeFilter:["class"]});}
   render();

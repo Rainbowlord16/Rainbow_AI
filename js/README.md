@@ -18,7 +18,7 @@ The scripts extracted from `index.html` remain **classic scripts**, not ES modul
 - `workspace/workspace-window-manager.js`: floating workspace windows and their saved layouts.
 - `workspace/navigation-personalization.js`: sidebar navigation ordering, grouping and customization.
 - `motion/explore-temperature-motion.js`: Spearch/Explore motion and panel behavior.
-- `prompts/prompt-library-renderer.js`: prompt library cards, filtering and saved templates.
+- `prompts/prompt-library-renderer.js`: the sole prompt-library owner, including curated templates, search, categories, create/edit/delete, persistence and reset.
 - `prompts/starter-prompts-repair.js`: independent welcome-screen starter prompt renderer.
 - `motion/semantic-svg-motion.js`: semantic SVG role classification, nested geometry animation and mutation-observer refresh. This replaces the older duplicate autobinder.
 
