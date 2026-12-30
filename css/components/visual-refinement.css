@@ -822,3 +822,51 @@ html, body, .app-shell, .app-shell button, .app-shell input,
     transition: none !important;
   }
 }
+
+
+/* Keep advanced output controls in their own row, outside the typing surface. */
+#appShell .rainbow-power-tools {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface-1);
+}
+#appShell .rainbow-power-tools > label {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+#appShell .rainbow-power-tools select {
+  min-width: 112px;
+  max-width: 100%;
+  min-height: 36px;
+}
+#appShell .rainbow-power-tools .composer-tool-btn {
+  min-height: 36px;
+}
+@media (max-width: 600px) {
+  #appShell .rainbow-power-tools {
+    gap: 7px;
+    padding: 8px;
+  }
+  #appShell .rainbow-power-tools > label {
+    font-size: 12px;
+  }
+  #appShell .rainbow-power-tools select {
+    min-width: 0;
+    width: auto;
+    min-height: 34px;
+  }
+}
