@@ -134,6 +134,8 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
   const keyHint = { textContent: "Ctrl+K" };
   const newChat = {
     title: "Start a new conversation (Ctrl+Shift+O)",
+    attrs: {},
+    setAttribute(name, value) { this.attrs[name] = value; },
     querySelector: () => keyHint
   };
   const document = {
@@ -148,5 +150,6 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
   assert.equal(titleElement.attrs.title, "Collapse or expand sidebar (⌘B)");
   assert.equal(placeholderElement.attrs.placeholder, "Filter chats or press ⌘F...");
   assert.equal(newChat.title, "Start a new conversation (⌘K)");
+  assert.equal(newChat.attrs["aria-keyshortcuts"], "Meta+K");
   assert.equal(keyHint.textContent, "⌘K");
 });
