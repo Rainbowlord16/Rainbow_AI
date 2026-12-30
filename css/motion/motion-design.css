@@ -183,7 +183,7 @@
   #appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn):not(#brandHomeBtn):not(#sidebarCollapseBtn):hover > svg,
   #appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn):not(#brandHomeBtn):not(#sidebarCollapseBtn):hover svg {
     transform: translateY(-1px) scale(1.075);
-    filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--accent-primary) 22%, transparent));
+    filter: none;
   }
 }
 #appShell :is(button,a,[role="button"],.sidebar-nav-btn,.sidebar-explore-btn):not(#brandHomeBtn):not(#sidebarCollapseBtn):active svg {
