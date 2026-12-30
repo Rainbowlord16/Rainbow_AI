@@ -6835,9 +6835,13 @@ html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) :is(
 html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !important; }
 </style>
 
-<style id="rainbow-pro-unified-atmosphere-v4">
-/* Rainbow Pro: one continuous ambient field on the app shell, never a bounded chat panel. */
+<style id="rainbow-pro-unified-atmosphere-v5">
+/* Rainbow Pro ambient colour is painted directly on the viewport body.
+   The app shell and its main content stay transparent so the field remains visible. */
 html[data-theme="prism"] {
+  background:#000 !important;
+}
+html[data-theme="prism"] body {
   background-color:#000 !important;
   background-image:
     radial-gradient(ellipse 115% 82% at 0% 48%,rgba(176,58,255,.38),transparent 76%),
@@ -6845,11 +6849,8 @@ html[data-theme="prism"] {
     radial-gradient(ellipse 105% 76% at 50% 100%,rgba(30,222,160,.27),transparent 78%),
     radial-gradient(ellipse 90% 72% at 50% 50%,rgba(143,67,255,.22),transparent 76%) !important;
   background-attachment:fixed !important;
-}
-html[data-theme="prism"] body {
-  background:transparent !important;
-  background-color:transparent !important;
-  background-image:none !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
 }
 html[data-theme="prism"] #appShell {
   position:relative !important;
@@ -6866,16 +6867,8 @@ html[data-theme="prism"] #appShell > canvas.rainbow-nano-particles {
 }
 html[data-theme="prism"] #appShell :is(
   .sidebar,.sidebar-header,.sidebar-footer,.workspace-header,
-  .composer-region,.composer-box
-) {
-  background:transparent !important;
-  background-color:transparent !important;
-  background-image:none !important;
-  -webkit-backdrop-filter:none !important;
-  backdrop-filter:none !important;
-}
-html[data-theme="prism"] #appShell :is(
-  .workspace-main,.workspace-body,.chat-column,.chat-scroll-container
+  .composer-region,.composer-box,.workspace-main,.workspace-body,
+  .chat-column,.chat-scroll-container,#chatScrollContainer,#chatStreamInner
 ) {
   background:transparent !important;
   background-color:transparent !important;
