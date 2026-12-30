@@ -4,7 +4,7 @@
 html,body,body *{font-family:var(--rw-font-brand)}
 code,pre,kbd,samp,.rh-code,.font-mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
 button,input,textarea,select{font-family:var(--rw-font-brand)}
-img[src$="rainbow-logo-polished.svg"],.brand-logo-dark,.brand-logo-light{object-fit:contain;object-position:center}
+img[src$="rainbow-logo-cutout.png"],.brand-logo-dark,.brand-logo-light{object-fit:contain;object-position:center}
 #appShell .brand-logo-dark,#appShell .brand-logo-light{width:48px;height:48px;max-width:48px;max-height:48px;display:block;filter:drop-shadow(0 3px 12px rgba(79,70,229,.28))}
 #appShell .sidebar .brand-logo-dark,#appShell .sidebar .brand-logo-light{width:46px;height:46px}
 .auth-brand img{width:42px;height:42px;object-fit:contain}
