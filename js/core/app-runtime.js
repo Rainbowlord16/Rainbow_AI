@@ -1003,7 +1003,7 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
         }
 
         async function sendMessage(textOverride = null) {
-          if (state.busy || novaBusy) {
+          if (state.busy || window.RainbowNova?.isBusy?.()) {
             notify("Rainbow AI or Nova is still responding. Please wait or cancel the active request.");
             return;
           }
@@ -1093,7 +1093,7 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
               if($("#rainbowOutputMode")?.value==="json"){try{JSON.parse(output);}catch{current.messages.push({role:"assistant",content:"⚠️ JSON validation warning: the response was not valid JSON. Try regenerating or ask for corrected JSON."});}}
               save();
               if(shouldGenerateTitle)void generateConversationTitle(targetId,visibleUserText,output);
-              if($("#rainbowAutoSpeak")?.checked)speakText(output,"Rainbow AI");
+              if($("#rainbowAutoSpeak")?.checked)window.RainbowNova?.speakText?.(output,"Rainbow AI");
             }
 
             setStatus("Gateway responded", true);
@@ -1979,7 +1979,7 @@ html[data-theme="prism"] body > nav.rw-mobile-tabbar {
           if ($("#customSystemPromptInput")) $("#customSystemPromptInput").value = "";
           ["proProfessionInput","proIndustryInput","proExpertiseInput","proResponseStyleInput","proExpertiseAreasInput","proGoalsInput","proCustomInstructionsInput"].forEach(id => { const field = document.getElementById(id); if (field) field.value = id === "proResponseStyleInput" ? "balanced" : ""; });
           if (typeof customTemplates !== "undefined") { customTemplates = []; if (typeof renderCustomTemplates === "function") renderCustomTemplates(); }
-          if (typeof novaHistory !== "undefined") novaHistory = [];
+          window.RainbowNova?.clearHistory?.();
           newConversation(); setTheme("dark"); applyAccent("rainbow"); syncProfile();
           if (el.gateway) el.gateway.value = state.gateway;
           notify("Local Rainbow AI data erased.");
