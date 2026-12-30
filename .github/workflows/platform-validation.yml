@@ -1,0 +1,53 @@
+name: Validate Rainbow AI platform experiences
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/core/platform-experience.js"
+      - "css/platform/**"
+      - "tests/platform-experience.test.mjs"
+      - "scripts/build-mobile.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/platform-validation.yml"
+  pull_request:
+    paths:
+      - "js/core/platform-experience.js"
+      - "css/platform/**"
+      - "tests/platform-experience.test.mjs"
+      - "scripts/build-mobile.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/platform-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  platform-validation:
+    name: Platform checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-26]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build mobile web bundle
+        run: npm run build:mobile
+      - name: Validate platform detector
+        run: node --check js/core/platform-experience.js
+      - name: Run platform detection and isolation tests
+        run: node --test tests/platform-experience.test.mjs
+      - name: Compile platform stylesheets
+        run: npx esbuild css/platform/ios-ipados.css css/platform/macos.css --outdir=platform-css-check
