@@ -153,3 +153,11 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
   assert.equal(newChat.attrs["aria-keyshortcuts"], "Meta+K");
   assert.equal(keyHint.textContent, "⌘K");
 });
+
+test("service worker precaches every platform asset", async () => {
+  const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
+  assert.match(sw, /rainbow-ai-shell-v78/);
+  assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
+  assert.match(sw, /\.\/css\/platform\/macos\.css/);
+  assert.match(sw, /\.\/js\/platform\/macos-keyboard-hints\.js/);
+});
