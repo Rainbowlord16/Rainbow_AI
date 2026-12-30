@@ -11,7 +11,11 @@ Rainbow AI is a connected set of browser-based tools built around one shared wor
 | `languagebook.html` | Language-learning studio with courses, lessons, practice tests, progress, and vocabulary |
 | `calculator.html` | Scientific calculator with keyboard input, expression history, and number-to-words conversion |
 
-The shared `rainbow-ecosystem.css` and `rainbow-ecosystem.js` files provide consistent navigation and contextual handoff between the tools. The **Ask Rainbow** action prepares a prompt containing the current page context in the main workspace; it does not send the prompt automatically.
+The shared [`css/marketing/ecosystem.css`](css/marketing/ecosystem.css) and [`js/marketing/ecosystem.js`](js/marketing/ecosystem.js) modules provide consistent navigation and contextual handoff between the tools. The **Ask Rainbow** action prepares a prompt containing the current page context in the main workspace; it does not send the prompt automatically.
+
+## Frontend architecture
+
+The frontend is organised into responsibility-based CSS and JavaScript modules. See [ARCHITECTURE.md](ARCHITECTURE.md) for the loading order, theme ownership, runtime bridge, PWA cache contract, and rules for adding new modules.
 
 ## Mobile app
 

@@ -87,7 +87,7 @@ Conversation and workspace data that the web app stores in localStorage remains 
 ## Notes
 
 - The Capacitor app ID is `com.rainbowlord16.rainbowai`.
-- The native bundle includes the existing HTML pages and local assets; it does not bundle the Python backend.
+- The native bundle recursively includes the existing HTML pages and nested `css/` and `js/` modules, then builds the Capacitor updater bundle under `js/updates/`. It does not bundle the Python backend.
 - The responsive workspace uses drawer navigation on tablet-sized screens and a compact multi-row header on phones. The tablet spacing refinement adds balanced gutters, panel gaps, and composer spacing at 768–1023px while preserving the desktop layout from 1024px upward. It intentionally keeps the chat workspace's drawer model rather than forcing a game-style three-column layout onto a chat workspace.
 
 ## Automated Android APK
