@@ -40,6 +40,7 @@ jobs:
       - name: Validate platform modules
         run: |
           node --check js/core/platform-experience.js
+          node --test tests/platform-experience.test.mjs
           npx esbuild css/platform/ios-ipados.css css/platform/macos.css --outdir=/tmp/rainbow-platform-css-check --loader:.css=css
 
       - name: Generate iOS project
