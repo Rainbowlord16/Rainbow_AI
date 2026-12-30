@@ -1911,25 +1911,12 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         $("#accountSettingsGreetingBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); $("#profileGreetingSelect")?.focus(); });
         $("#accountSettingsImageBtn")?.addEventListener("click", () => { closeModal("accountSettingsModal"); syncProfile(); openModal("profileModal"); $("#profileImageUrlInput")?.focus(); });
         $("#chooseProfileImageBtn")?.addEventListener("click",()=>$("#profileImageFileInput")?.click());
-        async function compressProfileImage(file){
-          const imageUrl=URL.createObjectURL(file);
-          try{
-            const image=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("This image format could not be opened by the browser."));img.src=imageUrl;});
-            const scale=Math.min(1,320/Math.max(image.naturalWidth,image.naturalHeight));
-            const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
-            const context=canvas.getContext("2d");if(!context)throw new Error("Image processing is unavailable.");
-            context.imageSmoothingEnabled=true;context.imageSmoothingQuality="high";context.drawImage(image,0,0,canvas.width,canvas.height);
-            let data=canvas.toDataURL("image/webp",.78);
-            if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/jpeg",.76);
-            if(data.length>220000)data=canvas.toDataURL("image/jpeg",.62);
-            return data;
-          }finally{URL.revokeObjectURL(imageUrl);}
-        }
+
         $("#profileImageFileInput")?.addEventListener("change",async event=>{
           const file=event.target.files?.[0];if(!file)return;
           if(!file.type.startsWith("image/")){notify("Choose an image file.");event.target.value="";return;}
           try{
-            const image=await compressProfileImage(file),profile=readProfile();profile.image=image;
+            const image=await window.RainbowImageProcessing.compressProfileImage(file),profile=readProfile();profile.image=image;
             localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));syncProfile();notify("Profile picture updated.");
           }catch(error){notify(error?.name==="QuotaExceededError"?"Your browser storage is full. Remove some saved site data or use an image URL.":"Could not process this picture. Try another image.");}
         });

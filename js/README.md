@@ -11,6 +11,7 @@ The scripts extracted from `index.html` remain **classic scripts**, not ES modul
 - `updates/app-updates.entry.js`: Capacitor updater source entry; the mobile build emits `updates/app-updates.bundle.js`.
 - `account/auth.js`: registration and sign-in page behavior.
 - `account/avatar-catalog.js`: static custom avatar catalogue and SVG rendering, loaded before the core runtime.
+- `account/image-processing.js`: local profile-image compression, independent of account storage.
 - `marketing/ecosystem.js`: shared ecosystem-page interactions.
 - `navigation/home-navigator.js`: home/Spearch navigation to the other Rainbow pages.
 - `navigation/mobile-navigation.js`: mobile navigation controls.
