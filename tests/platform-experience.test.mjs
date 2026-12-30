@@ -298,3 +298,12 @@ test("sidebar header controls keep drawer and desktop collapse states separate",
   assert.doesNotMatch(layoutFixes, /gateway-status-bar\.hide-on-collapse\s*\{\s*display:\s*flex\s*!important/);
   assert.doesNotMatch(runtime, /setStatus\("Gateway configured"/);
 });
+
+
+test("focus feedback uses crisp outlines rather than layered halo shadows", async () => {
+  const foundation = await readFile(new URL("../css/core/foundation.css", import.meta.url), "utf8");
+  const visual = await readFile(new URL("../css/components/visual-refinement.css", import.meta.url), "utf8");
+  assert.match(foundation, /--focus-ring:\s*none/);
+  assert.match(visual, /button:focus-visible[\s\S]{0,240}outline:\s*2px solid var\(--accent-primary\)[\s\S]{0,100}box-shadow:\s*none\s*!important/);
+  assert.doesNotMatch(visual, /button:focus-visible[\s\S]{0,160}box-shadow:\s*var\(--focus-ring\)/);
+});
