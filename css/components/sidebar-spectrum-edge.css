@@ -7,7 +7,8 @@
   border: 1px solid transparent !important;
   border-radius: 22px !important;
   background:
-    linear-gradient(var(--bg-sidebar, var(--bg-app, #000)), var(--bg-sidebar, var(--bg-app, #000))) padding-box,
+    var(--sidebar-ambient-layer, none),
+    linear-gradient(var(--sidebar-spectrum-fill, var(--bg-sidebar, var(--bg-app, #000))), var(--sidebar-spectrum-fill, var(--bg-sidebar, var(--bg-app, #000)))) padding-box,
     linear-gradient(135deg,
       color-mix(in srgb, var(--rainbow-red, #ff526b) 28%, transparent) 0%,
       color-mix(in srgb, var(--rainbow-orange, #ffad45) 28%, transparent) 18%,

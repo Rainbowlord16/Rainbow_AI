@@ -13,7 +13,7 @@
 #appShell > .workspace-main { position:relative !important; z-index:1 !important; }
 html[data-theme] #appShell .sidebar {
   background-color:color-mix(in srgb,var(--bg-sidebar) 88%,transparent) !important;
-  background-image:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--bg-surface-3) 52%,transparent),transparent 68%) !important;
+  --sidebar-ambient-layer:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--bg-surface-3) 52%,transparent),transparent 68%) !important;
   -webkit-backdrop-filter:blur(20px) saturate(1.12) !important;
   backdrop-filter:blur(20px) saturate(1.12) !important;
 }

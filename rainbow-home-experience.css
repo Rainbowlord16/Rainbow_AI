@@ -286,65 +286,6 @@
 }
 
 
-/* Mobile chat ambience: keep the colour field on the viewport, beneath transparent chat content. */
-@media (max-width: 1024px) and (pointer: coarse) {
-  /* The old bounded chat-viewport colour panel is removed.
-     Ambient colour now belongs to the full app shell, not a scroll-sized box. */
-  html[data-theme="prism"] #appShell #chatScrollContainer {
-    position: relative !important;
-    isolation: isolate !important;
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-  html[data-theme="prism"] #appShell #chatScrollContainer > .rainbow-nano-particles {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    pointer-events: none !important;
-  }
-  html[data-theme="prism"] #appShell #chatStreamInner {
-    position: relative !important;
-    z-index: 1 !important;
-    background: transparent !important;
-  }
-  html[data-theme="prism"] #appShell #welcomeScreen {
-    position: relative !important;
-    z-index: 1 !important;
-    background: transparent !important;
-  }
-  html[data-theme="prism"] #appShell :where(button,a,[role="button"],[role="tab"],input,textarea,select,
-    .composer-box,.welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
-    .sidebar-nav-btn,.chat-item,.starter-card,.capability-chip,.msg-action-btn,
-    .composer-tool-btn,.icon-btn,.mode-toggle-btn,.modal-dialog,.modal-panel,
-    .dropdown-menu,.popover,.control-pill-select,.filter-pill,.prompt-template-card) {
-    border-radius: 16px !important;
-  }
-  html[data-theme="prism"] #appShell :where(.workspace-header,.composer-box,.modal-dialog,.modal-panel) {
-    border-radius: 22px !important;
-  }
-  html[data-theme="prism"] .rw-mobile-tabbar,
-  html[data-theme="prism"] .rw-mobile-tabbar button { border-radius: 16px !important; }
-  html[data-theme="prism"] .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
-}
-
-
-/* Prism is the OLED theme, not a rule to erase all ambient colour from every component. */
-html[data-theme="prism"] #appShell :is(
-  .sidebar,.sidebar-header,.sidebar-footer,.workspace-header,.composer-region,
-  .composer-box,.chat-item,.sidebar-nav-btn,.rw-mobile-tabbar,
-  .chat-item-actions
-) {
-  background-color: transparent !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-}
-
 /* Compact welcome repair: keep the hero and Spearch, hide only the clutter the
    user intentionally removed from touch layouts. */
 @media (max-width: 767px), (pointer: coarse) {

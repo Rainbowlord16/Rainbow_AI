@@ -3,7 +3,4 @@
  * Keep this file as imports only so browser cascade order remains explicit.
  */
 @import url("../brand/logo-final-sizing.css");
-@import url("../themes/rainbow-pro-clean-finish.css");
-@import url("../themes/workspace-ambient-field.css");
-@import url("../themes/rainbow-pro-visibility-ambient-repair.css");
-@import url("../themes/rainbow-pro-unified-atmosphere.css");
+@import url("../effects/workspace-ambient-field.css");
