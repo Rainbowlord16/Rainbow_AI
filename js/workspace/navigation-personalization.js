@@ -67,6 +67,6 @@
   let url;try{url=new URL(raw,location.href);if(!["http:","https:"].includes(url.protocol))throw 0;}catch{editor.querySelector("[data-shortcut-url]").setCustomValidity("Enter a valid HTTP(S) URL or relative page path.");editor.querySelector("[data-shortcut-url]").reportValidity();return;}
   const id="custom-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);config.items.push({id,label,href:url.href,group:"Main",order:config.items.filter(x=>(x.group||"Main")==="Main").length,hidden:false,custom:true});editor.querySelector("[data-shortcut-label]").value="";editor.querySelector("[data-shortcut-url]").value="";nodeMap.set(id,createCustomNode(config.items[config.items.length-1]));renderNav();renderEditor();persist();
  });
- editor.querySelector("[data-reset]").addEventListener("click",()=>{if(!confirm("Restore the original sidebar order and remove custom shortcuts and groups?"))return;config={items:defaults.map(x=>({...x})),groups:[],collapsed:{}};renderNav();renderEditor();persist();});
+ editor.querySelector("[data-reset]").addEventListener("click",async()=>{if(!await confirm("Restore the original sidebar order and remove custom shortcuts and groups?"))return;config={items:defaults.map(x=>({...x})),groups:[],collapsed:{}};renderNav();renderEditor();persist();});
  renderNav();renderEditor();
 })();
