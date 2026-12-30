@@ -863,7 +863,7 @@ body{padding:16px}
 
         // New chat and brand logo
         $("#newChatBtn")?.addEventListener("click", newConversation);
-        $("#brandHomeBtn")?.addEventListener("click", () => { if(window.innerWidth<=1024){ $("#mobileMenuBtn")?.click(); return; } const shell=$("#appShell"); if(!shell)return; shell.classList.toggle("sidebar-collapsed"); $("#sidebarExploreBtn")?.setAttribute("aria-expanded",String(!shell.classList.contains("sidebar-collapsed"))); });
+        $("#brandHomeBtn")?.addEventListener("click", () => { if(window.innerWidth<=1024){ $("#mobileMenuBtn")?.click(); return; } const shell=$("#appShell"); if(!shell)return; shell.classList.toggle("sidebar-collapsed"); });
 
         // Send with Enter; Shift+Enter inserts a newline.
         el.input?.addEventListener("keydown", (event) => {
@@ -979,22 +979,9 @@ body{padding:16px}
         // Sidebar collapse and mobile navigation.
         $("#sidebarCollapseBtn")?.addEventListener("click", () => {
           $("#appShell")?.classList.toggle("sidebar-collapsed");
-          $("#sidebarExploreBtn")?.setAttribute("aria-expanded", String(!$("#appShell")?.classList.contains("sidebar-collapsed")));
         });
 
-        $("#sidebarExploreBtn")?.addEventListener("click", () => {
-          const shell = $("#appShell");
-          if (!shell) return;
-          shell.classList.remove("sidebar-collapsed");
-          $("#sidebarExploreBtn")?.setAttribute("aria-expanded", "true");
-          $("#sidebarExploreBtn")?.setAttribute("title", "Sidebar expanded — your chats and tools are visible");
-          const search = $("#sidebarSearchInput");
-          if (search) {
-            search.focus({ preventScroll: true });
-            search.scrollIntoView({ block: "nearest", behavior: "smooth" });
-          }
-          $("#chatHistoryList")?.scrollTo({ top: 0, behavior: "smooth" });
-        });
+
 
         function closeMobileSidebar({ restoreFocus = false } = {}) {
           const wasOpen = $("#appShell")?.classList.contains("mobile-sidebar-open");
