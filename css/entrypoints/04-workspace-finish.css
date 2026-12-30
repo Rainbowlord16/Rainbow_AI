@@ -21,3 +21,6 @@
 
 @import url("../platform/ios-ipados.css");
 @import url("../platform/macos.css");
+
+@import url("../platform/android.css");
+@import url("../platform/windows.css");
