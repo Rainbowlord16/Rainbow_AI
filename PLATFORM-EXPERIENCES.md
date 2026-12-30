@@ -116,7 +116,7 @@ These integrations are native-app work. Apple's App Intents framework is the rou
 - [ ] Menu-bar commands for all important actions in a true native wrapper.
 - [ ] File, Edit, View, Window, and Help command structure assessed for native packaging.
 - [ ] Standard window controls remain owned by macOS, not recreated in webpage content.
-- [ ] Liquid Glass-inspired treatment limited to navigation/control layer; standard materials for content.
+- [x] macOS-only translucent material treatment for sidebar and workspace toolbar; standard theme surfaces remain on conversation content.
 - [ ] Native titlebar/toolbar integration evaluated for a native shell.
 
 ### Keyboard and pointer
@@ -126,7 +126,8 @@ These integrations are native-app work. Apple's App Intents framework is the rou
 - [ ] Trackpad gestures where meaningful.
 - [ ] Precise text selection and copy/paste.
 - [ ] Drag/drop files.
-- [ ] Pointer hover states without making touch interactions worse.
+- [x] Pointer hover states gated by hover-capable fine pointers, with visible keyboard focus.
+- [x] Reduced-transparency and reduced-motion fallbacks in the macOS presentation layer.
 
 ### System integration
 - [ ] App Intents and Shortcuts for meaningful app actions.
@@ -186,3 +187,15 @@ Deferred until iOS/iPadOS and macOS are designed, implemented, and tested. Keep 
 - App Intents, Siri, Spotlight, Shortcuts, widgets, and Live Activities: https://developer.apple.com/documentation/appintents
 - Web Push for iOS/iPadOS Home Screen web apps: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
 - Safari 26 Home Screen web-app behaviour: https://webkit.org/blog/17333/webkit-features-in-safari-26-0/
+
+
+## Initial macOS web presentation implemented
+
+- [x] macOS-only stylesheet is scoped to `data-rw-platform="macos"`; iOS, iPadOS, Android, Windows, and Linux do not receive these rules.
+- [x] Sidebar and workspace toolbar receive restrained translucent materials and subtle edge/highlight treatment.
+- [x] Existing Rainbow theme surfaces remain responsible for chat messages and content panels.
+- [x] Hover polish is limited to hover-capable fine pointers; keyboard focus remains visible.
+- [x] Reduced-transparency and reduced-motion fallbacks are included.
+- [x] Stylesheet is loaded at the end of the workspace cascade and precached by service worker v75.
+- [ ] Validate visually on macOS Safari and Chromium at standard, narrow, and full-screen window sizes.
+- [ ] Build a persistent native macOS wrapper before implementing AppKit/SwiftUI menus, native notifications, share/open panels, Spotlight, or App Intents.
