@@ -167,6 +167,15 @@ test("Apple presentation styles remain isolated from Android", async () => {
   assert.doesNotMatch(ios, /data-rw-platform="android"/);
   assert.match(mac, /data-rw-platform="macos"/);
   assert.doesNotMatch(mac, /data-rw-platform="android"/);
+  const android = await readFile(new URL("../css/platform/android.css", import.meta.url), "utf8");
+  const windows = await readFile(new URL("../css/platform/windows.css", import.meta.url), "utf8");
+  assert.match(android, /data-rw-platform="android"/);
+  assert.match(android, /data-rw-keyboard-open="true"/);
+  assert.doesNotMatch(android, /data-rw-platform="windows"/);
+  assert.match(windows, /data-rw-platform="windows"/);
+  assert.match(windows, /prefers-reduced-transparency/);
+  assert.match(windows, /forced-colors/);
+  assert.doesNotMatch(windows, /data-rw-platform="android"/);
 });
 
 test("macOS displays Command glyphs for shortcut hints", async () => {
@@ -206,9 +215,12 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v80/);
+  assert.match(sw, /rainbow-ai-shell-v81/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
+  assert.match(sw, /\.\/css\/platform\/android\.css/);
+  assert.match(sw, /\.\/css\/platform\/windows\.css/);
+  assert.match(sw, /\.\/js\/platform\/android-viewport\.js/);
   assert.match(sw, /\.\/js\/platform\/macos-keyboard-hints\.js/);
 });
 
@@ -217,6 +229,47 @@ test("platform detector loads before macOS keyboard hints", async () => {
   const detector = html.indexOf('src="./js/core/platform-experience.js" defer');
   const macHints = html.indexOf('src="./js/platform/macos-keyboard-hints.js" defer');
   assert.ok(detector >= 0 && macHints > detector);
+});
+
+test("Android viewport bridge tracks keyboard resize and ignores other platforms", async () => {
+  const bridge = await readFile(new URL("../js/platform/android-viewport.js", import.meta.url), "utf8");
+  const style = new Map();
+  const dataset = {};
+  const handlers = {};
+  const viewportHandlers = {};
+  const root = { style: { setProperty: (key, value) => style.set(key, value) }, dataset };
+  const viewport = {
+    height: 520, offsetTop: 0,
+    addEventListener: (name, fn) => { viewportHandlers[name] = fn; }
+  };
+  const document = {
+    documentElement: root,
+    activeElement: { tagName: "TEXTAREA" },
+    addEventListener: (name, fn) => { handlers[name] = fn; }
+  };
+  const window = {
+    RainbowPlatform: { os: "android" },
+    visualViewport: viewport,
+    innerHeight: 820,
+    addEventListener: (name, fn) => { handlers["window:" + name] = fn; }
+  };
+  vm.runInNewContext(bridge, {
+    window, document,
+    requestAnimationFrame: fn => { fn(); return 1; },
+    cancelAnimationFrame() {}
+  });
+  assert.equal(dataset.rwKeyboardOpen, "true");
+  assert.equal(style.get("--rw-android-visual-height"), "520px");
+  viewport.height = 800;
+  viewportHandlers.resize();
+  assert.equal(dataset.rwKeyboardOpen, "false");
+
+  let inspected = false;
+  assert.doesNotThrow(() => vm.runInNewContext(bridge, {
+    window: { RainbowPlatform: { os: "windows" }, get visualViewport() { inspected = true; return null; } },
+    document: { get documentElement() { throw new Error("non-Android DOM must remain untouched"); } }
+  }));
+  assert.equal(inspected, false);
 });
 
 test("macOS-only hints leave Android DOM untouched", async () => {
