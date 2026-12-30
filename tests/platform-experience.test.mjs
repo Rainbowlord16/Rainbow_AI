@@ -321,8 +321,10 @@ test("touch composer preserves Return for multiline typing and separates output 
 });
 
 
-test("composer output panel has a dedicated rainbow spectrum top edge", async () => {
+test("composer output panel has a non-blocking rainbow spectrum border around its full perimeter", async () => {
   const visual = await readFile(new URL("../css/components/visual-refinement.css", import.meta.url), "utf8");
-  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,360}linear-gradient\(90deg/);
-  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,220}pointer-events:\s*none/);
+  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,360}inset:\s*0/);
+  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,420}linear-gradient\(90deg/);
+  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,420}mask-composite:\s*exclude/);
+  assert.match(visual, /\.rainbow-power-tools::before[\s\S]{0,420}pointer-events:\s*none/);
 });
