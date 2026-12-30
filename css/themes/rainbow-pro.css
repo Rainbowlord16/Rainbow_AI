@@ -115,11 +115,7 @@ html[data-theme="prism"] #appShell .composer-region {
   background-color: transparent !important;
   background-image: none !important;
 }
-html[data-theme="prism"] #appShell :is(.sidebar-nav-btn,.chat-item,.chat-item-actions) {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
+
 html[data-theme="prism"] body > nav.rw-mobile-tabbar {
   background: rgba(0,0,0,.28) !important;
   background-image: none !important;
@@ -134,7 +130,7 @@ html[data-theme="prism"] #appShell :is(
   .profile-menu,.dropdown-menu,.context-menu,.popover,.tooltip,
   .conversation-item,.message-bubble,.message-card,.tool-card,.tool-panel,
   .attachment-card,.settings-section,.setting-row,.workspace-window,.agent-card,
-  [role="dialog"],[role="menu"],[role="listbox],
+  [role="dialog"],[role="menu"],[role="listbox"],
   button,[role="button"],
   input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
   textarea,select,summary
@@ -248,16 +244,7 @@ html[data-theme="prism"] #appShell .composer-box {
     background-color: transparent !important;
     background-image: none !important;
   }
-  html[data-theme="prism"] #appShell #chatScrollContainer > .rainbow-nano-particles {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    pointer-events: none !important;
-  }
-  html[data-theme="prism"] #appShell #chatStreamInner {
+html[data-theme="prism"] #appShell #chatStreamInner {
     position: relative !important;
     z-index: 1 !important;
     background: transparent !important;
@@ -296,4 +283,9 @@ html[data-theme="prism"] #appShell :is(
   box-shadow: none !important;
 }
 
-
+/* Navigation rows stay translucent so the full-screen field remains visible. */
+html[data-theme="prism"] #appShell :is(.sidebar-nav-btn,.chat-item,.chat-item-actions) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
