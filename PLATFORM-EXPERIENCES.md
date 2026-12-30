@@ -28,6 +28,7 @@ Use platform conventions as inspiration and use supported system APIs. Do not co
 - `data-rw-runtime`: native, pwa, browser
 - `data-rw-browser`: best-effort browser family
 - Capability flags: backdrop filter, safe area, touch, hover, fine pointer, reduced motion, increased contrast, reduced transparency, share, clipboard, notifications, service worker, Push API, and File System Access API
+- Browser family is best-effort and distinguishes Android Chrome, Samsung Internet, Android WebView, Edge, Opera, and Firefox from one another where their user-agent tokens are present. Browser identification is descriptive only; feature support must still be checked through capability detection.
 
 OS detection is best-effort. Feature selection must use capability flags and progressive enhancement rather than assuming every browser version supports every API. iPadOS desktop-class Safari is detected using the Mac-like user agent plus touch points. User-Agent Client Hints are used only as an optional hint.
 
@@ -159,9 +160,23 @@ Before implementing native-only Apple integrations:
 - [ ] Add device/simulator tests for each native integration.
 - [ ] Document which features work in Safari PWA versus Capacitor native app.
 
-## Android and Windows
+## Android compatibility pass
 
-Deferred until iOS/iPadOS and macOS are designed, implemented, and tested. Keep the current Android appearance stable. Windows will receive its own Fluent-inspired treatment and desktop integration after the Apple work.
+The Android visual design remains the existing shared Rainbow AI design. Android receives no Liquid Glass restyling and no separate appearance override.
+
+- [x] Keep Android OS/device/runtime detection separate from Apple and Windows presentation.
+- [x] Distinguish common Android browser runtimes: Chrome, Samsung Internet, Android WebView, Edge, Opera, and Firefox when identifiable from their user-agent tokens.
+- [x] Keep Android phone and tablet form factors distinct, including the Galaxy Tab SM-X200 regression fixture.
+- [x] Preserve the existing responsive touch layout and Capacitor/PWA/browser runtime classification.
+- [ ] Run the Android build and browser/device regression matrix after the browser-detection update.
+- [ ] Verify keyboard resize, touch activation, scrolling, file selection, and PWA standalone behaviour across Android Chrome, Samsung Internet, and the Capacitor WebView.
+- [ ] Confirm the unchanged Android appearance on the target tablet and a narrow phone viewport.
+
+The browser label is informational, not a substitute for feature detection. Android-specific visual changes require a demonstrated compatibility need and must not alter the established design.
+
+## Windows
+
+Windows will receive its own Fluent-inspired treatment and desktop integration only after the Apple work and Android compatibility validation are complete.
 
 ## Implementation gates
 
