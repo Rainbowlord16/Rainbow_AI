@@ -1467,7 +1467,7 @@ body{padding:16px}
               try {
                 for (let i = 0; i < localStorage.length; i++) {
                   const key = localStorage.key(i);
-                  if (key && (keys.has(key) || prefixes.some(prefix => key.startsWith(prefix))) && key !== "rainbow:handoff:v1") {
+                  if (key && key !== STORAGE_KEY && (keys.has(key) || prefixes.some(prefix => key.startsWith(prefix))) && key !== "rainbow:handoff:v1") {
                     const value = localStorage.getItem(key);
                     if (value !== null) data[key] = value;
                   }
