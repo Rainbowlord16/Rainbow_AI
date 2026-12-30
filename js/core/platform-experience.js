@@ -13,7 +13,8 @@
   const touchPoints = Number(navigator.maxTouchPoints || 0);
   const native = Boolean(window.Capacitor?.isNativePlatform?.());
   const nativePlatform = native ? String(window.Capacitor?.getPlatform?.() || "").toLowerCase() : "";
-  const macLike = /Mac/i.test(platformHint) || /Macintosh|Mac OS X/i.test(ua);
+  const appleMobileUA = /iPhone|iPad|iPod/i.test(ua);
+  const macLike = /Mac/i.test(platformHint) || (!appleMobileUA && /Macintosh|Mac OS X/i.test(ua));
   const ipadDesktopUA = macLike && touchPoints > 1;
 
   let os = "other";
