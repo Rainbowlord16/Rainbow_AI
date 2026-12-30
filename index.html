@@ -6905,12 +6905,25 @@ html[data-theme="prism"] #appShell #welcomeScreen.hidden { display:none !importa
 <style id="rainbow-pro-unified-atmosphere-v4">
 /* Rainbow Pro: one continuous ambient field on the app shell, never a bounded chat panel. */
 html[data-theme="prism"] #appShell {
+  position:relative !important;
+  isolation:isolate !important;
   background-color:#000 !important;
   background-image:
-    radial-gradient(ellipse 115% 78% at 0% 48%,rgba(176,58,255,.22),transparent 76%),
-    radial-gradient(ellipse 112% 78% at 100% 46%,rgba(48,119,255,.20),transparent 78%),
-    radial-gradient(ellipse 105% 72% at 50% 100%,rgba(30,222,160,.15),transparent 78%),
-    radial-gradient(ellipse 90% 68% at 50% 50%,rgba(143,67,255,.13),transparent 76%) !important;
+    radial-gradient(ellipse 115% 82% at 0% 48%,rgba(176,58,255,.38),transparent 76%),
+    radial-gradient(ellipse 112% 82% at 100% 46%,rgba(48,119,255,.34),transparent 78%),
+    radial-gradient(ellipse 105% 76% at 50% 100%,rgba(30,222,160,.27),transparent 78%),
+    radial-gradient(ellipse 90% 72% at 50% 50%,rgba(143,67,255,.22),transparent 76%) !important;
+}
+html[data-theme="prism"] #appShell::before {
+  content:"" !important;
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  background:
+    radial-gradient(ellipse 72% 68% at 0% 42%,rgba(176,58,255,.20),transparent 78%),
+    radial-gradient(ellipse 72% 68% at 100% 42%,rgba(48,119,255,.18),transparent 78%),
+    radial-gradient(ellipse 82% 62% at 50% 100%,rgba(30,222,160,.14),transparent 78%) !important;
 }
 html[data-theme="prism"] #appShell > canvas.rainbow-nano-particles {
   position:fixed !important; inset:0 !important; z-index:0 !important;
