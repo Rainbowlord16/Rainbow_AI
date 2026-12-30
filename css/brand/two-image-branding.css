@@ -1,61 +1,67 @@
-/* Extracted from index.html style#rainbow-two-image-branding.
- * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
- */
-/* Two straightforward raster assets: full lockup when expanded, symbol when compact. */
-#appShell .sidebar-header .brand-icon{width:100%!important;height:64px!important;min-width:0!important;flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#appShell .sidebar-header .brand-logo-lockup{display:block!important;width:min(100%,280px)!important;height:64px!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important}
-#appShell .sidebar-header .brand-logo-mark{display:none!important}
-#appShell.sidebar-collapsed .sidebar-header .brand-icon{width:56px!important;height:56px!important;flex:0 0 56px!important;justify-content:center!important}
-#appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup{display:none!important}
-#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark{display:block!important;width:52px!important;height:52px!important;object-fit:contain!important}
-.welcome-prism-badge>.welcome-logo-image{display:block!important;width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;object-fit:contain!important}
-
-
-/* Final original-logo contract: the approved transparent PNG is the only mark.
-   Expanded sidebar pairs it with live text; compact surfaces show the mark alone. */
+/* Rainbow AI logo sizing and single-mark contract.
+   The expanded sidebar uses one arch mark plus the live wordmark.
+   The collapsed sidebar reuses that same arch mark alone. */
 #appShell .sidebar-header .brand-icon {
-  gap: 10px !important;
+  width: 100% !important;
+  height: 72px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 #appShell .sidebar-header .brand-logo-lockup {
   display: block !important;
-  flex: 0 0 54px !important;
-  width: 54px !important;
-  height: 48px !important;
-  max-width: 54px !important;
+  flex: 0 0 70px !important;
+  width: 70px !important;
+  height: 62px !important;
+  max-width: 70px !important;
   object-fit: contain !important;
   object-position: center !important;
 }
 #appShell .sidebar-header .brand-wordmark {
   display: block !important;
   color: var(--text-primary, #f8f8fc) !important;
-  font: 800 23px/1 var(--rw-font-brand, system-ui) !important;
+  font: 800 25px/1 var(--rw-font-brand, system-ui) !important;
   letter-spacing: -.065em !important;
   white-space: nowrap !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-icon {
+  width: 58px !important;
+  height: 60px !important;
+  flex: 0 0 58px !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+#appShell.sidebar-collapsed .sidebar-header .brand-logo-lockup {
+  display: block !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 54px !important;
+  max-width: 54px !important;
 }
 #appShell.sidebar-collapsed .sidebar-header .brand-wordmark {
   display: none !important;
 }
-#appShell.sidebar-collapsed .sidebar-header .brand-logo-mark {
-  display: block !important;
-  width: 46px !important;
-  height: 46px !important;
-  max-width: 46px !important;
-  max-height: 46px !important;
-  object-fit: contain !important;
-}
 #appShell .welcome-prism-badge > .welcome-logo-image {
-  width: 58px !important;
-  height: 48px !important;
-  max-width: 58px !important;
-  max-height: 48px !important;
+  display: block !important;
+  width: 96px !important;
+  height: 82px !important;
+  max-width: 96px !important;
+  max-height: 82px !important;
   object-fit: contain !important;
   object-position: center !important;
 }
 @media (max-width: 600px) {
   #appShell .welcome-prism-badge > .welcome-logo-image {
-    width: 52px !important;
-    height: 43px !important;
-    max-width: 52px !important;
-    max-height: 43px !important;
+    width: 84px !important;
+    height: 72px !important;
+    max-width: 84px !important;
+    max-height: 72px !important;
   }
 }
