@@ -15,7 +15,10 @@ Do not move an import between entrypoints without checking the script and styles
 ## Source folders
 
 - `core/`: global design foundations and auth gate.
-- `themes/`: theme palettes, shared themed surfaces and theme-specific presentation.
+- `themes/theme-palettes.css`: the single owner of Dark, Midnight, Light, Aurora, Nebula, Sakura, Forest, Ember and Arctic tokens.
+- `themes/theme-surfaces.css`: maps shared UI surfaces and controls to those tokens.
+- `themes/rainbow-pro.css`: the separate OLED Rainbow Pro (prism) theme.
+- Other files in `themes/`: theme-specific effects and refinements, being consolidated.
 - `components/`: reusable UI component styling.
 - `brand/`: logos, brand assets and brand-specific presentation.
 - `motion/`: SVG and interface motion.
@@ -26,4 +29,4 @@ Do not move an import between entrypoints without checking the script and styles
 
 The first extraction moved the 29 real inline style blocks out of `index.html` without changing their declarations. The original large foundation stylesheet is now `core/foundation.css`. Several pre-existing root-level CSS files are still loaded by the entrypoints and will be moved only after their use by other HTML pages is checked.
 
-**Important:** extraction is not the same as consolidation. The current theme palette duplicates and repeated component rules are being audited before any declarations are removed. Avoid adding another late override as a quick fix; edit the owning module once ownership is established.
+**Important:** extraction is not the same as consolidation. Theme palette ownership is now consolidated: standard theme tokens live in `themes/theme-palettes.css`, shared component surfaces in `themes/theme-surfaces.css`, and Rainbow Pro tokens in `themes/rainbow-pro.css`. Device-specific atmosphere rules remain in the device stylesheet but no longer redefine theme tokens. Avoid adding another late override as a quick fix; edit the owning module once ownership is established.
