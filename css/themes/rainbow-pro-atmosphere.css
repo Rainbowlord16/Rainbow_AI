@@ -152,19 +152,11 @@ html[data-theme="prism"] #appShell #welcomeScreen::before {
   html[data-theme="prism"] .rw-mobile-tabbar button { border-radius: 16px !important; }
   html[data-theme="prism"] .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
 }
-
-
-/* Prism is the OLED theme, not a rule to erase all ambient colour from every component. */
-html[data-theme="prism"] #appShell :is(
-  .sidebar,.sidebar-header,.sidebar-footer,.workspace-header,.composer-region,
-  .composer-box,.chat-item,.sidebar-nav-btn,.rw-mobile-tabbar,
-  .chat-item-actions
-) {
-  background-color: transparent !important;
+/* Translucent mobile navigation keeps the viewport field visible beneath it. */
+html[data-theme="prism"] body > nav.rw-mobile-tabbar {
+  background-color: rgba(0,0,0,.22) !important;
   background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
+  border-color: rgba(143,125,255,.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.08) !important;
+  backdrop-filter: blur(16px) saturate(1.08) !important;
 }
-
-
