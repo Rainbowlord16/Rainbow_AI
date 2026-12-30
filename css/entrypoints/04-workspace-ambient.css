@@ -1,6 +1,0 @@
-/* Rainbow Pro finishing and ambient styles loaded after the main app script.
- * Import order mirrors the original index.html stylesheet order.
- * Keep this file as imports only so browser cascade order remains explicit.
- */
-@import url("../brand/logo-final-sizing.css");
-@import url("../effects/workspace-ambient-field.css");

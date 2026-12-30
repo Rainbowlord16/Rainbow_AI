@@ -1,0 +1,170 @@
+/* Rainbow Pro · full-workspace atmosphere
+ * Loaded last, after shared responsive/device styling. This file owns the
+ * viewport colour field and transparent workspace layers. The OLED palette
+ * and base component treatment live in rainbow-pro.css.
+ */
+
+/* The gradient belongs to the viewport, not the welcome card or scroll panel. */
+html[data-theme="prism"] body {
+  background-color: #000 !important;
+  background-image:
+    radial-gradient(ellipse 115% 82% at 0% 48%, rgba(176,58,255,.34), transparent 76%),
+    radial-gradient(ellipse 112% 82% at 100% 46%, rgba(48,119,255,.31), transparent 78%),
+    radial-gradient(ellipse 105% 76% at 50% 100%, rgba(30,222,160,.24), transparent 78%),
+    radial-gradient(ellipse 90% 72% at 50% 50%, rgba(143,67,255,.18), transparent 76%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+
+/* Keep the app shell transparent and the nano-particle canvas behind content. */
+html[data-theme="prism"] #appShell {
+  position: relative !important;
+  isolation: isolate !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-theme="prism"] #appShell > canvas.rainbow-nano-particles {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: .88 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  pointer-events: none !important;
+}
+html[data-theme="prism"] #appShell > .workspace-main {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* The large shell surfaces reveal the same atmosphere across every workspace view. */
+html[data-theme="prism"] #appShell #sidebar.sidebar {
+  --sidebar-spectrum-fill: rgba(0,0,0,.28);
+  background-color: transparent !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.08) !important;
+  backdrop-filter: blur(18px) saturate(1.08) !important;
+}
+html[data-theme="prism"] #appShell .sidebar-header,
+html[data-theme="prism"] #appShell .sidebar-footer {
+  background-color: rgba(0,0,0,.14) !important;
+  background-image: none !important;
+}
+html[data-theme="prism"] #appShell .workspace-header {
+  background-color: rgba(0,0,0,.16) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.08) !important;
+  backdrop-filter: blur(16px) saturate(1.08) !important;
+}
+html[data-theme="prism"] #appShell :is(
+  .main-content,.chat-area,.workspace,.workspace-content,
+  .workspace-main,.workspace-body,.chat-column,
+  .chat-scroll-container,#chatScrollContainer,#chatStreamInner,
+  .composer-region
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-theme="prism"] #appShell :is(.sidebar-nav-btn,.chat-item,.chat-item-actions) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The composer remains legible while its spectrum edge belongs to the full theme. */
+html[data-theme="prism"] #appShell .composer-box {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)) padding-box,
+    linear-gradient(105deg,#ff526b 0%,#ffad45 16%,#f5e95a 32%,#55dc91 48%,#43c9ed 64%,#7185ff 80%,#c27aff 100%) border-box !important;
+  box-shadow:
+    0 0 5px rgba(255,82,107,.08),
+    0 0 7px rgba(85,220,145,.07),
+    0 0 9px rgba(113,133,255,.07) !important;
+}
+
+/* The welcome hero and Spearch remain transparent over the shared field. */
+html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html[data-theme="prism"] #appShell #welcomeScreen:not(.hidden) :is(
+  .welcome-hero,.welcome-details,.welcome-heading,.welcome-subtext,
+  .welcome-navigator,.welcome-navigator-results,.welcome-navigator-result
+) {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html[data-theme="prism"] #appShell .welcome-navigator {
+  border: 1px solid rgba(143,125,255,.28) !important;
+  background: rgba(0,0,0,.32) !important;
+  box-shadow: none !important;
+}
+html[data-theme="prism"] #appShell #welcomeScreen.hidden {
+  display: none !important;
+}
+
+/* No second welcome-card gradient: the viewport owns the ambient colour field. */
+html[data-theme="prism"] #appShell #welcomeScreen::before {
+  content:none !important;
+  display:none !important;
+}
+
+/* Mobile chat content stays transparent; the canvas remains fixed to #appShell. */
+/* Mobile chat ambience: keep the colour field on the viewport, beneath transparent chat content. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  /* The old bounded chat-viewport colour panel is removed.
+     Ambient colour now belongs to the full app shell, not a scroll-sized box. */
+  html[data-theme="prism"] #appShell #chatScrollContainer {
+    position: relative !important;
+    isolation: isolate !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }html[data-theme="prism"] #appShell #chatStreamInner {
+    position: relative !important;
+    z-index: 1 !important;
+    background: transparent !important;
+  }
+  html[data-theme="prism"] #appShell #welcomeScreen {
+    position: relative !important;
+    z-index: 1 !important;
+    background: transparent !important;
+  }
+  html[data-theme="prism"] #appShell :where(button,a,[role="button"],[role="tab"],input,textarea,select,
+    .composer-box,.welcome-navigator,.welcome-navigator-results,.welcome-navigator-result,
+    .sidebar-nav-btn,.chat-item,.starter-card,.capability-chip,.msg-action-btn,
+    .composer-tool-btn,.icon-btn,.mode-toggle-btn,.modal-dialog,.modal-panel,
+    .dropdown-menu,.popover,.control-pill-select,.filter-pill,.prompt-template-card) {
+    border-radius: 16px !important;
+  }
+  html[data-theme="prism"] #appShell :where(.workspace-header,.composer-box,.modal-dialog,.modal-panel) {
+    border-radius: 22px !important;
+  }
+  html[data-theme="prism"] .rw-mobile-tabbar,
+  html[data-theme="prism"] .rw-mobile-tabbar button { border-radius: 16px !important; }
+  html[data-theme="prism"] .rw-mobile-tabbar { border-radius: 22px !important; overflow: hidden !important; }
+}
+
+
+/* Prism is the OLED theme, not a rule to erase all ambient colour from every component. */
+html[data-theme="prism"] #appShell :is(
+  .sidebar,.sidebar-header,.sidebar-footer,.workspace-header,.composer-region,
+  .composer-box,.chat-item,.sidebar-nav-btn,.rw-mobile-tabbar,
+  .chat-item-actions
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+

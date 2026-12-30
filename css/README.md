@@ -2,26 +2,23 @@
 
 ## Loading contract
 
-`index.html` loads five CSS entrypoints at the same document phases where the original stylesheet groups were loaded. The entrypoints contain **imports only**. Their import order preserves the original cascade order, including the separation around inline JavaScript and deferred scripts.
+`index.html` uses four ordered CSS entrypoints plus the small early auth gate. Each entrypoint contains imports only. The groups preserve the original load phases around the page's scripts.
 
-- `entrypoints/01-early-shell.css`: early shell styling after the auth gate.
-- `entrypoints/02-vendor.css`: hosted fonts and syntax-highlighting styles.
-- `entrypoints/03-workspace-core.css`: foundation, shared components, themes and initial Rainbow Pro styling.
-- `entrypoints/04-workspace-ambient.css`: Shared ambient workspace and late brand sizing loaded after the main app script.
-- `entrypoints/05-workspace-finish.css`: late responsive, motion, device and finish layers.
+- `entrypoints/01-early-shell.css`: mobile, spacing, visual, home and updater styles.
+- `entrypoints/02-vendor.css`: hosted typography and syntax-highlighting styles.
+- `entrypoints/03-workspace-core.css`: foundation, components, brand, theme palettes/surfaces and the Rainbow Pro base palette.
+- `entrypoints/04-workspace-finish.css`: late responsive, motion, device and final theme-atmosphere styles.
 
-Do not move an import between entrypoints without checking the script and stylesheet order in `index.html`. The phase boundaries are intentional.
+Keep the import order inside each entrypoint stable. Do not move a stylesheet across an entrypoint without checking its relationship to the inline scripts in `index.html`.
 
 ## Source folders
 
 - `core/`: global design foundations and auth gate.
 - `themes/theme-palettes.css`: the single owner of Dark, Midnight, Light, Aurora, Nebula, Sakura, Forest, Ember and Arctic tokens.
 - `themes/theme-surfaces.css`: maps shared UI surfaces and controls to those tokens.
-- `themes/rainbow-pro.css`: the single final owner of every Rainbow Pro (prism) rule, loaded after shared responsive/device styling.
-- `effects/workspace-ambient-field.css`: shared full-workspace particle and glass field for all themes.
-- `components/sidebar-spectrum-edge.css`: shared sidebar spectrum edge; its fill and ambient layer are theme-variable driven.
-- Other files in `themes/`: theme-specific effects and refinements, being consolidated.
-- `components/`: reusable UI component styling.
+- `themes/rainbow-pro.css`: Rainbow Pro OLED palette and base component treatment.
+- `themes/rainbow-pro-atmosphere.css`: Rainbow Pro viewport gradient, particle layering and transparent workspace surfaces; loaded last.
+- `components/`: reusable UI component styling, including the shared sidebar spectrum edge.
 - `brand/`: logos, brand assets and brand-specific presentation.
 - `motion/`: SVG and interface motion.
 - `responsive/`: viewport-specific composition and touch layouts.
@@ -29,6 +26,6 @@ Do not move an import between entrypoints without checking the script and styles
 
 ## Migration status
 
-The first extraction moved the 29 real inline style blocks out of `index.html` without changing their declarations. The original large foundation stylesheet is now `core/foundation.css`. Several pre-existing root-level CSS files are still loaded by the entrypoints and will be moved only after their use by other HTML pages is checked.
+The first extraction moved real inline style blocks out of `index.html` while preserving their order. Styles found inside JavaScript template strings (such as the Mermaid preview's `iframe.srcdoc`) are not page stylesheets and must remain part of that script unless their embedded-document loading is deliberately redesigned.
 
-**Important:** extraction is not the same as consolidation. Theme palette ownership is now consolidated: standard theme tokens live in `themes/theme-palettes.css`, shared component surfaces in `themes/theme-surfaces.css`, and Rainbow Pro tokens in `themes/rainbow-pro.css`. Rainbow Pro rules were consolidated into one final theme module. Shared sidebar edge and workspace ambience now live under `components/` and `effects/`, not under `themes/`. Avoid adding another late override as a quick fix; edit the owning module once ownership is established.
+Standard theme palette ownership is consolidated. Rainbow Pro has a separate base palette and a final atmosphere module. Repeated component selectors in the legacy root-level stylesheets are still being audited before cleanup. Avoid adding late override patches; update the owning module.
