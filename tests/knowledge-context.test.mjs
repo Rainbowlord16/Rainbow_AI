@@ -32,3 +32,13 @@ test("Document Intelligence sends extracted text through the configured Rainbow 
   assert.match(source, /not independently verified/);
   assert.match(source, /no-independent-source-verification/);
 });
+
+test("Workspace catalogue distinguishes implemented local modules from partial integrations", async () => {
+  const knowledge = await read("js/features/knowledge-memory.js");
+  const agents = await read("js/features/agents-studio.js");
+  const truth = await read("js/features/truthlens.js");
+  assert.match(knowledge, /knowledge-graph",\{name:"Knowledge Graph",status:"available"/);
+  assert.match(knowledge, /memory-vault",\{name:"Memory Vault",status:"available"/);
+  assert.match(agents, /register\("agents",\{name:"Rainbow Agents",status:"partial"/);
+  assert.match(truth, /register\("truthlens",\{name:"TruthLens",status:"partial"/);
+});
