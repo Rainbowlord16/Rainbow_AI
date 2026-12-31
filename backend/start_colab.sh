@@ -92,7 +92,7 @@ curl -fsS -X PUT "$PUBLIC_GATEWAY/_admin/backend-url" \
   -H "Authorization: Bearer $UPDATE_TOKEN" \
   -H "Content-Type: application/json" \
   --data-binary "{\"url\":\"$URL\"}" \
-  || { echo "ERROR: Stable gateway update failed. Check BACKEND_UPDATE_TOKEN and Worker KV binding."; exit 7; }
+  || { echo "ERROR: Stable gateway update failed. Check RAINBOW_BACKEND_UPDATE_TOKEN and Worker KV binding."; exit 7; }
 echo
 echo "RAINBOW_GATEWAY_URL=$PUBLIC_GATEWAY"
 echo "COLAB_QUICK_TUNNEL_URL=$URL"
