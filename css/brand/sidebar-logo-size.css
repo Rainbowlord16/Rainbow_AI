@@ -30,7 +30,6 @@
   flex:0 0 44px!important;display:flex!important;align-items:center!important;justify-content:center!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-logo-lockup{
-  display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
-  max-width:42px!important;max-height:42px!important;object-fit:contain!important;
+  display:none!important;
 }
 #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-wordmark{display:none!important}
