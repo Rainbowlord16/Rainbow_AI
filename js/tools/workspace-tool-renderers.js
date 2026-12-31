@@ -35,7 +35,7 @@ const moduleInfo=[
  ["focus-mode","Focus Mode",["focus-timer","session-totals"]],
  ["file-hub","File Hub",["indexed-document-search","excerpt-reuse"]]
 ];
-moduleInfo.forEach(([id,name,capabilities])=>{if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register(id,{name,capabilities});});
+moduleInfo.forEach(([id,name,capabilities])=>{if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register(id,{name,status:"available",capabilities});});
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function listFiles(){
  const names=window.RainbowWorkspace?.documents?.list?.()||[];
