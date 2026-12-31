@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+test("Worker replaces browser-supplied inference credentials with its secret", async () => {
+  const worker = await read("backend/worker.js");
+  assert.match(worker, /env\.RAINBOW_BACKEND_SHARED_SECRET/);
+  assert.match(worker, /headers\.delete\("X-Rainbow-Internal-Auth"\)/);
+  assert.match(worker, /headers\.set\("X-Rainbow-Internal-Auth", internalSecret\)/);
+  assert.match(worker, /internalSecret\.length < 32/);
+});
+
+test("FastAPI authenticates inference before parsing and bounds direct tunnel bodies", async () => {
+  const api = await read("backend/rainbow_fastapi.py");
+  assert.match(api, /class InferenceSecurityMiddleware/);
+  assert.match(api, /hmac\.compare_digest\(supplied, expected\)/);
+  assert.match(api, /app\.add_middleware\(InferenceSecurityMiddleware\)/);
+  assert.match(api, /MAX_REQUEST_BYTES/);
+  assert.match(api, /body\.extend\(message\.get\("body", b""\)\)/);
+  assert.match(api, /status": 413/);
+});
+
+test("Colab launcher refuses to expose an unauthenticated inference tunnel", async () => {
+  const launcher = await read("backend/start_colab.sh");
+  assert.match(launcher, /RAINBOW_BACKEND_SHARED_SECRET/);
+  assert.match(launcher, /\$\{#BACKEND_SHARED_SECRET\}.*-lt 32/);
+  assert.match(launcher, /export RAINBOW_BACKEND_SHARED_SECRET/);
+});
+
+test("StoryWorld only mutates local state after successful persistence", async () => {
+  const hub = await read("js/tools/workspace-tool-renderers.js");
+  assert.match(hub, /const nextStories=stories\.filter\(\(_,i\)=>i!==index\)/);
+  assert.match(hub, /stories=nextStories;renderStories\(\)/);
+  assert.match(hub, /Could not save this story because browser storage is unavailable/);
+  assert.doesNotMatch(hub, /stories\.shift\(\);return/);
+});
