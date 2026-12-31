@@ -626,15 +626,6 @@
   grid-area: intro;
   min-width: 0;
 }
-#appShell .welcome-screen > div:nth-child(2)::before {
-  content: "YOUR AI WORKSPACE";
-  display: block;
-  margin-bottom: 8px;
-  color: var(--accent-primary);
-  font-size: .68rem;
-  font-weight: 750;
-  letter-spacing: .16em;
-}
 #appShell .welcome-heading {
   max-width: 720px;
   font-size: clamp(2rem, 4vw, 3.15rem);
@@ -825,7 +816,6 @@
     text-align: center;
   }
   #appShell .welcome-screen > div:nth-child(2) { text-align: center; }
-  #appShell .welcome-screen > div:nth-child(2)::before { margin-bottom: 7px; }
   #appShell .welcome-heading { font-size: clamp(1.8rem, 7vw, 2.45rem); }
   #appShell .welcome-subtext { margin-inline: auto; }
   #appShell .welcome-capabilities { justify-content: center; }

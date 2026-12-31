@@ -8,7 +8,9 @@ on:
       - "index.html"
       - "js/platform/**"
       - "css/platform/**"
-      - "tests/platform-experience.test.mjs"
+      - "tests/**"
+      - "backend/**"
+      - "js/tools/workspace-tool-renderers.js"
       - "scripts/build-mobile.mjs"
       - "package.json"
       - "package-lock.json"
@@ -56,6 +58,6 @@ jobs:
       - name: Validate platform detector
         run: node --check js/core/platform-experience.js
       - name: Run platform detection and isolation tests
-        run: node --test tests/platform-experience.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Compile platform stylesheets
         run: npx esbuild css/platform/ios-ipados.css css/platform/macos.css css/platform/android.css css/platform/windows.css --outdir=platform-css-check

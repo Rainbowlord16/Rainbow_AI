@@ -5,8 +5,8 @@ const $=id=>document.getElementById(id);
 const overlay=$("rainbowHubOverlay");
 if(!overlay)return;
 const store=window.RainbowWorkspace?.storage;
-const read=(key,fallback)=>store?.get("hub:"+key,fallback)??fallback;
-const write=(key,value)=>store?.set("hub:"+key,value);
+const read=(key,fallback)=>store?.get("hub."+key,fallback)??fallback;
+const write=(key,value)=>store?.set("hub."+key,value);
 const names={overview:"Rainbow Hub",files:"File Hub",flow:"FlowForge",code:"Code Arena",sim:"Rainbow Simulator",story:"StoryWorld",api:"API Playground",focus:"Focus Mode",dashboard:"Personal Dashboard"};
 function open(tab="overview"){
  overlay.classList.add("open");document.body.style.overflow="hidden";select(tab);
@@ -50,7 +50,7 @@ function listFiles(){
  });
 }
 function showFile(name){
- const excerpts=window.RainbowWorkspace?.documents?.retrieve?.(name)||"";
+ const excerpts=window.RainbowWorkspace?.documents?.retrieve?.(name,name)||"";
  const row=document.createElement("div");row.className="rh-item";
  const title=document.createElement("strong");title.textContent=name;
  const pre=document.createElement("pre");pre.textContent=excerpts||"No matching excerpt could be retrieved. Try searching for a phrase from the document.";
@@ -80,7 +80,7 @@ function renderFlow(){
  });
 }
 $("rhAddStep")?.addEventListener("click",()=>{flow.steps.push("New workflow step");renderFlow();});
-$("rhSaveFlow")?.addEventListener("click",()=>{flow.name=$("rhFlowName").value.trim()||"Untitled workflow";flow.steps=flow.steps.map(x=>String(x).trim()).filter(Boolean);write("flow",flow);$("rhFlowStatus").textContent="Workflow saved locally.";renderFlow();});
+$("rhSaveFlow")?.addEventListener("click",()=>{flow.name=$("rhFlowName").value.trim()||"Untitled workflow";flow.steps=flow.steps.map(x=>String(x).trim()).filter(Boolean);if(write("flow",flow)!==true){$("rhFlowStatus").textContent="Could not save this workflow. Check available browser storage.";return;} $("rhFlowStatus").textContent="Workflow saved locally.";renderFlow();});
 $("rhExportFlow")?.addEventListener("click",()=>{flow.name=$("rhFlowName").value.trim()||"Untitled workflow";const blob=new Blob([JSON.stringify({schema:"rainbow.flowforge.v1",...flow},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rainbow-workflow.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 function populateChat(text){
  const input=$("composerInput");if(!input){$("rhFlowStatus").textContent="Chat composer was not found.";return;}
@@ -104,9 +104,9 @@ $("rhRunSim")?.addEventListener("click",()=>{
 let stories=read("stories",[]);
 function renderStories(){
  const list=$("rhStoryList");list.replaceChildren();
- stories.forEach((story,index)=>{const row=document.createElement("div");row.className="rh-item";const title=document.createElement("strong");title.textContent=story.title;const p=document.createElement("p");p.className="rh-muted";p.textContent=(story.world||"").slice(0,180);const load=document.createElement("button");load.className="rh-btn";load.textContent="Load";load.addEventListener("click",()=>{$("rhStoryTitle").value=story.title;$("rhStoryWorld").value=story.world;$("rhStoryScene").value=story.scene;});const remove=document.createElement("button");remove.className="rh-btn";remove.textContent="Delete";remove.addEventListener("click",()=>{stories.splice(index,1);write("stories",stories);renderStories();});row.append(title,p,load,remove);list.append(row);});
+ stories.forEach((story,index)=>{const row=document.createElement("div");row.className="rh-item";const title=document.createElement("strong");title.textContent=story.title;const p=document.createElement("p");p.className="rh-muted";p.textContent=(story.world||"").slice(0,180);const load=document.createElement("button");load.className="rh-btn";load.textContent="Load";load.addEventListener("click",()=>{$("rhStoryTitle").value=story.title;$("rhStoryWorld").value=story.world;$("rhStoryScene").value=story.scene;});const remove=document.createElement("button");remove.className="rh-btn";remove.textContent="Delete";remove.addEventListener("click",()=>{const nextStories=stories.filter((_,i)=>i!==index);if(write("stories",nextStories)!==true){const status=$("rhStoryStatus");if(status)status.textContent="Could not delete this story because browser storage is unavailable.";return;}stories=nextStories;renderStories();});row.append(title,p,load,remove);list.append(row);});
 }
-$("rhSaveStory")?.addEventListener("click",()=>{const title=$("rhStoryTitle").value.trim();if(!title){$("rhStoryTitle").focus();return;}stories.unshift({title,world:$("rhStoryWorld").value,scene:$("rhStoryScene").value,updatedAt:Date.now()});stories=stories.slice(0,100);write("stories",stories);renderStories();});
+$("rhSaveStory")?.addEventListener("click",()=>{const title=$("rhStoryTitle").value.trim();if(!title){$("rhStoryTitle").focus();return;}const nextStories=[{title,world:$("rhStoryWorld").value,scene:$("rhStoryScene").value,updatedAt:Date.now()},...stories].slice(0,100);if(write("stories",nextStories)!==true){const status=$("rhStoryStatus");if(status)status.textContent="Could not save this story because browser storage is unavailable.";return;}stories=nextStories;renderStories();});
 $("rhSendStory")?.addEventListener("click",()=>{const title=$("rhStoryTitle").value.trim()||"Untitled world";populateChat("Help me develop this story scene.\\nWorld: "+title+"\\nWorld and characters: "+$("rhStoryWorld").value+"\\nScene: "+$("rhStoryScene").value);});
 $("rhApiRun")?.addEventListener("click",async()=>{
  const path=$("rhApiPath").value.trim(),method=$("rhApiMethod").value;
@@ -120,7 +120,7 @@ $("rhApiRun")?.addEventListener("click",async()=>{
 let focusRemaining=25*60,focusTimer=null,focusCompleted=read("focusCompleted",0);
 function renderTimer(){const m=Math.floor(focusRemaining/60),sec=focusRemaining%60;$("rhTimer").textContent=String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");$("rhFocusStats").textContent="Completed focus minutes: "+focusCompleted;}
 function pauseTimer(){if(focusTimer){clearInterval(focusTimer);focusTimer=null;}}
-$("rhFocusStart")?.addEventListener("click",()=>{if(focusTimer)return;focusTimer=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderTimer();if(!focusRemaining){pauseTimer();focusCompleted+=25;write("focusCompleted",focusCompleted);renderTimer();}},1000);});
+$("rhFocusStart")?.addEventListener("click",()=>{if(focusTimer)return;focusTimer=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderTimer();if(!focusRemaining){pauseTimer();focusCompleted+=25;if(write("focusCompleted",focusCompleted)!==true)console.warn("[Rainbow Hub] Focus total could not be saved.");renderTimer();}},1000);});
 $("rhFocusPause")?.addEventListener("click",pauseTimer);
 $("rhFocusReset")?.addEventListener("click",()=>{pauseTimer();focusRemaining=25*60;renderTimer();});
 function renderDashboard(){

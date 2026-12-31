@@ -69,7 +69,7 @@
     }else if(action.dataset.promptAction==="edit"){
       $("#editPromptIdInput").value=item.id;$("#newPromptTitleInput").value=item.name;$("#newPromptContentInput").value=item.prompt;$("#newPromptCategorySelect").value=item.category||"custom";$("#promptEditorForm")?.classList.remove("hidden");
     }else if(action.dataset.promptAction==="delete"){
-      if(window.confirm("Delete this saved prompt?")){custom=custom.filter(x=>x.id!==id);if(saveCustom()){render();toast("Prompt deleted.");}}
+      if(await window.confirm("Delete this saved prompt?")){custom=custom.filter(x=>x.id!==id);if(saveCustom()){render();toast("Prompt deleted.");}}
     }
   },true);
   document.addEventListener("input",event=>{if(event.target?.id==="promptStudioSearchInput")render();},true);

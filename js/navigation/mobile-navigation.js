@@ -22,14 +22,48 @@
       item.tabIndex = item === button ? 0 : -1;
     });
   }
+  function installIOSDockMotion(nav) {
+    if (window.RainbowPlatform?.os !== "ios" || nav.dataset.rwIOSMotion === "true") return;
+    nav.dataset.rwIOSMotion = "true";
+    let lastTop = 0;
+    const setHidden = hidden => { nav.dataset.rwDockHidden = hidden ? "true" : "false"; };
+    const scroller = document.getElementById("chatScrollContainer");
+    setHidden(false);
+    scroller?.addEventListener("scroll", () => {
+      const currentTop = Math.max(0, scroller.scrollTop || 0);
+      if (currentTop < 28) setHidden(false);
+      else if (currentTop - lastTop > 5) setHidden(true);
+      else if (lastTop - currentTop > 5) setHidden(false);
+      lastTop = currentTop;
+    }, { passive: true });
+    const syncKeyboard = () => {
+      const active = document.activeElement;
+      const editing = Boolean(active && /^(INPUT|TEXTAREA)$/.test(active.tagName));
+      const viewport = window.visualViewport;
+      const keyboardOpen = Boolean(editing && viewport && viewport.height < window.innerHeight * 0.78);
+      nav.dataset.rwKeyboardOpen = keyboardOpen ? "true" : "false";
+      if (keyboardOpen) setHidden(true);
+      else if (!editing) setHidden(false);
+    };
+    window.visualViewport?.addEventListener("resize", syncKeyboard);
+    document.addEventListener("focusin", syncKeyboard);
+    document.addEventListener("focusout", syncKeyboard);
+    nav.addEventListener("pointerdown", () => setHidden(false), { passive: true });
+  }
   function activate(action, button) {
     setActiveButton(button);
     const click = selector => document.querySelector(selector)?.click();
     const sidebar = document.getElementById("sidebar");
     const shell = document.getElementById("appShell");
     if (action === "chat") {
-      sidebar?.classList.remove("open");
-      shell?.classList.remove("mobile-sidebar-open");
+      if (typeof window.RainbowAppRuntime?.closeMobileSidebar === "function") {
+        window.RainbowAppRuntime.closeMobileSidebar();
+      } else {
+        sidebar?.classList.remove("open");
+        shell?.classList.remove("mobile-sidebar-open");
+        document.getElementById("sidebarBackdrop")?.classList.remove("visible");
+        document.body.classList.remove("mobile-nav-open");
+      }
       document.getElementById("chatScrollContainer")?.scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("composerInput")?.focus({ preventScroll: true });
     } else if (action === "history") {
@@ -61,6 +95,7 @@
     }
     const currentButton = nav.querySelector("button[aria-current='page']");
     navButtons.forEach(button => { button.tabIndex = button === currentButton ? 0 : -1; });
+    installIOSDockMotion(nav);
     if (nav.dataset.rwBound === "true") return;
     nav.dataset.rwBound = "true";
     nav.addEventListener("click", event => {

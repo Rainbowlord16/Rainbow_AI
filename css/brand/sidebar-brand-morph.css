@@ -38,3 +38,32 @@
       }
     }
   
+/* The collapsed rail gets a dedicated, persistent navigation glyph.
+   It is a real standalone SVG in the brand slot, not a hover-only phantom. */
+@media (min-width: 1025px) {
+  #appShell.sidebar-collapsed #brandHomeBtn .brand-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+  #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-lockup {
+    display: none !important;
+  }
+  #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > svg.brand-collapse-glyph {
+    display: block !important;
+    width: 25px !important;
+    height: 25px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: var(--text-primary, currentColor) !important;
+  }
+  #appShell.sidebar-collapsed #brandHomeBtn {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 7px 0 !important;
+  }
+}

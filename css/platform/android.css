@@ -35,3 +35,35 @@ html[data-rw-platform="android"] #appShell :where(input, textarea, select) {
     transition: none !important;
   }
 }
+
+
+/* Android input and scrolling compatibility.
+   No visual reskin: retain the shared Rainbow navigation and theme surfaces. */
+html[data-rw-platform="android"] #appShell #chatScrollContainer {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+html[data-rw-platform="android"] #appShell .composer-region {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+html[data-rw-platform="android"] #appShell :where(button, [role="button"], a) {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-rw-platform="android"] #appShell :where(input, textarea, select) {
+  scroll-margin-block: 18px;
+}
+@media (max-width: 767px) {
+  html[data-rw-platform="android"][data-rw-keyboard-open="true"] #appShell #chatScrollContainer {
+    scroll-padding-bottom: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  html[data-rw-platform="android"] body > nav.rw-mobile-tabbar {
+    min-height: 52px;
+    padding-block: 3px;
+  }
+  html[data-rw-platform="android"] body > nav.rw-mobile-tabbar > button {
+    min-height: 42px;
+  }
+}

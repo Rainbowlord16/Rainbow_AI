@@ -74,6 +74,23 @@ export default {
       return json({ error: "Method not allowed" }, 405, cors);
     }
 
+    if (url.pathname === "/call/predict" && request.method === "POST") {
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!env.RAINBOW_INFERENCE_LIMITER) {
+        return json({ error: "Inference protection is not configured. Contact the Rainbow AI administrator." }, 503, cors);
+      }
+      const limit = await env.RAINBOW_INFERENCE_LIMITER.limit({ key: clientIp });
+      if (!limit.success) return json({ error: "Too many inference requests. Please wait before trying again." }, 429, cors);
+      const declaredLength = Number(request.headers.get("Content-Length") || 0);
+      const maxBodyBytes = 56 * 1024 * 1024;
+      if (declaredLength > maxBodyBytes) return json({ error: "Request body exceeds the 56 MB gateway limit." }, 413, cors);
+      const bodyBytes = await request.arrayBuffer();
+      if (bodyBytes.byteLength > maxBodyBytes) return json({ error: "Request body exceeds the 56 MB gateway limit." }, 413, cors);
+      const safeHeaders = new Headers(request.headers);
+      safeHeaders.delete("Content-Length");
+      request = new Request(request.url, { method: request.method, headers: safeHeaders, body: bodyBytes });
+    }
+
     const backendOrigin = await env.BACKEND_CONFIG.get("BACKEND_URL");
     if (!backendOrigin) return json({ error: "Inference backend is offline. Start the Colab launcher." }, 503, cors);
 
@@ -85,6 +102,16 @@ export default {
       const headers = new Headers(request.headers);
       headers.delete("Host");
       headers.delete("Content-Length");
+
+      if (url.pathname === "/call/predict" && request.method === "POST") {
+        const internalSecret = env.RAINBOW_BACKEND_SHARED_SECRET;
+        if (typeof internalSecret !== "string" || internalSecret.length < 32) {
+          return json({ error: "Backend request authentication is not configured." }, 503, cors);
+        }
+        // Never trust or forward a credential supplied by the browser.
+        headers.delete("X-Rainbow-Internal-Auth");
+        headers.set("X-Rainbow-Internal-Auth", internalSecret);
+      }
 
       const upstreamRequest = new Request(upstream.toString(), {
         method: request.method,

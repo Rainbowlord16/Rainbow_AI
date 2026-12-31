@@ -215,7 +215,7 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v93/);
+  assert.match(sw, /rainbow-ai-shell-v97/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/css\/platform\/android\.css/);
@@ -347,4 +347,91 @@ test("welcome eyebrow is absent and small UI labels no longer use tracked all-ca
   assert.match(promptCategory, /text-transform:\s*none/);
   assert.match(promptCategory, /letter-spacing:\s*normal/);
   assert.match(promptCategory, /font-weight:\s*500/);
+});
+
+
+test("security and runtime regressions stay fixed", async () => {
+  const runtime = await readFile(new URL("../js/core/app-runtime.js", import.meta.url), "utf8");
+  const decisionLab = await readFile(new URL("../js/features/decision-lab.js", import.meta.url), "utf8");
+  const worker = await readFile(new URL("../backend/worker.js", import.meta.url), "utf8");
+  const mobile = await readFile(new URL("../js/navigation/mobile-navigation.js", import.meta.url), "utf8");
+  const windows = await readFile(new URL("../js/workspace/workspace-window-manager.js", import.meta.url), "utf8");
+  const personalization = await readFile(new URL("../js/workspace/navigation-personalization.js", import.meta.url), "utf8");
+  const prompts = await readFile(new URL("../js/prompts/prompt-library-renderer.js", import.meta.url), "utf8");
+  const registry = await readFile(new URL("../js/core/workspace-registry.js", import.meta.url), "utf8");
+  const hub = await readFile(new URL("../js/tools/workspace-tool-renderers.js", import.meta.url), "utf8");
+
+  assert.ok(runtime.includes("if(chat.locked&&!state.unlockedIds.has(chat.id))continue"));
+  assert.ok(runtime.includes("fetch(`${base}/health`"));
+  assert.ok(runtime.includes("closeMobileSidebar,"));
+  assert.ok(runtime.includes("conversations: state.conversations.filter(chat=>!chat.locked||state.unlockedIds.has(chat.id))"));
+  assert.ok(decisionLab.includes("data-criterion-name") && decisionLab.includes("esc(c.id)"));
+  assert.ok(runtime.includes("key !== STORAGE_KEY"));
+  assert.ok(worker.includes("RAINBOW_INFERENCE_LIMITER.limit"));
+  assert.ok(worker.includes("56 * 1024 * 1024"));
+  assert.ok(mobile.includes("RainbowAppRuntime?.closeMobileSidebar"));
+  assert.ok(windows.includes("const next=await prompt"));
+  assert.ok(personalization.includes("async()=>{if(!await confirm"));
+  assert.ok(prompts.includes("await window.confirm"));
+  assert.ok(registry.includes("status:descriptor.status||current.status||\"active\""));
+  assert.ok(hub.includes('"hub."+key'));
+  assert.ok(hub.includes("retrieve?.(name,name)"));
+});
+
+
+test("non-Prism themes do not inherit the Rainbow Pro sidebar spectrum edge", async () => {
+  const css = await readFile(new URL("../css/components/sidebar-spectrum-edge.css", import.meta.url), "utf8");
+  assert.match(css, /html\[data-theme="prism"\] #appShell #sidebar\.sidebar/);
+  assert.match(css, /border: 1px solid var\(--border-subtle/);
+});
+
+test("collapsed sidebar has a persistent standalone navigation glyph", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../css/brand/sidebar-brand-morph.css", import.meta.url), "utf8");
+  assert.match(html, /class="brand-collapse-glyph"/);
+  assert.match(css, /#appShell\.sidebar-collapsed #brandHomeBtn \.brand-icon > svg\.brand-collapse-glyph/);
+  assert.match(css, /opacity: 1 !important/);
+});
+
+test("Windows receives its own Fluent-style compact touch navigation without changing Android", async () => {
+  const windows = await readFile(new URL("../css/platform/windows.css", import.meta.url), "utf8");
+  const android = await readFile(new URL("../css/platform/android.css", import.meta.url), "utf8");
+  assert.match(windows, /Windows 11 touch and window-size refinements/);
+  assert.match(windows, /max-width: 1024px\) and \(pointer: coarse\)/);
+  assert.match(windows, /backdrop-filter: blur\(22px\) saturate\(1\.25\)/);
+  assert.match(windows, /sidebar-nav-btn\.active/);
+  assert.match(android, /overscroll-behavior-y: contain/);
+  assert.match(android, /scroll-padding-bottom/);
+  assert.match(android, /orientation: landscape/);
+  assert.doesNotMatch(android, /Fluent-style|Windows 11/);
+});
+
+test("Android remains visually shared while adapting keyboard, scroll and landscape behavior", async () => {
+  const android = await readFile(new URL("../css/platform/android.css", import.meta.url), "utf8");
+  assert.match(android, /data-rw-keyboard-open="true"/);
+  assert.match(android, /--rw-android-visual-height/);
+  assert.match(android, /-webkit-overflow-scrolling: touch/);
+  assert.match(android, /safe-area-inset-bottom/);
+  assert.match(android, /prefers-reduced-motion: reduce/);
+});
+
+
+test("macOS, iOS and iPadOS get native scrolling and selection ergonomics", async () => {
+  const mac = await readFile(new URL("../css/platform/macos.css", import.meta.url), "utf8");
+  const appleMobile = await readFile(new URL("../css/platform/ios-ipados.css", import.meta.url), "utf8");
+  assert.match(mac, /scrollbar-width: thin/);
+  assert.match(mac, /overscroll-behavior: contain/);
+  assert.match(mac, /::selection/);
+  assert.match(appleMobile, /-webkit-overflow-scrolling: touch/);
+  assert.match(appleMobile, /-webkit-tap-highlight-color: transparent/);
+  assert.match(appleMobile, /data-rw-platform="ipados"/);
+  assert.match(appleMobile, /::selection/);
+});
+
+test("Windows Fluent scrollbars respect the active Rainbow accent", async () => {
+  const windows = await readFile(new URL("../css/platform/windows.css", import.meta.url), "utf8");
+  assert.match(windows, /scrollbar-width: thin/);
+  assert.match(windows, /::-webkit-scrollbar-thumb:hover/);
+  assert.match(windows, /--accent-primary/);
+  assert.match(windows, /forced-colors: active/);
 });

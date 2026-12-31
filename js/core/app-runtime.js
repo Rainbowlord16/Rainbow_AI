@@ -75,7 +75,7 @@
 
 let rainbowFileChunks=[];
 function indexRainbowText(name,text){const clean=String(text||"").slice(0,120000),size=1100,overlap=180;for(let i=0;i<clean.length;i+=size-overlap){const chunk=clean.slice(i,i+size);if(chunk.trim())rainbowFileChunks.push({name,text:chunk});}if(rainbowFileChunks.length>180)rainbowFileChunks=rainbowFileChunks.slice(-180);}
-function retrieveRainbowContext(query){const terms=String(query).toLowerCase().match(/[a-z0-9]{3,}/g)||[];if(!terms.length||!rainbowFileChunks.length)return "";const ranked=rainbowFileChunks.map(c=>{const hay=c.text.toLowerCase();let score=0;for(const term of terms){const count=hay.split(term).length-1;if(count)score+=Math.min(count,4)*(term.length>6?2:1);}return {...c,score};}).filter(c=>c.score>0).sort((a,b)=>b.score-a.score).slice(0,4);return ranked.map(c=>"SOURCE "+c.name+":\n"+c.text).join("\n\n---\n\n");}
+function retrieveRainbowContext(query,sourceName=null){const terms=String(query).toLowerCase().match(/[a-z0-9]{3,}/g)||[];if(!terms.length||!rainbowFileChunks.length)return "";const ranked=rainbowFileChunks.filter(c=>!sourceName||c.name===sourceName).map(c=>{const hay=c.text.toLowerCase();let score=0;for(const term of terms){const count=hay.split(term).length-1;if(count)score+=Math.min(count,4)*(term.length>6?2:1);}return {...c,score};}).filter(c=>c.score>0).sort((a,b)=>b.score-a.score).slice(0,4);return ranked.map(c=>"SOURCE "+c.name+":\n"+c.text).join("\n\n---\n\n");}
 window.RainbowWorkspace=window.RainbowWorkspace||{};window.RainbowWorkspace.documents={retrieve:retrieveRainbowContext,list:()=>[...new Set(rainbowFileChunks.map(x=>x.name))],count:()=>rainbowFileChunks.length,add:indexRainbowText};
 const secondaryWrap=document.createElement("div");secondaryWrap.className="form-group";secondaryWrap.innerHTML='<label class="form-label" for="secondaryGatewayInput">Optional backup gateway</label><input id="secondaryGatewayInput" class="form-input" type="url" placeholder="https://your-backup-gateway.example"><p class="form-help">Used only after a primary network, 502 or 504 failure. Leave blank to disable fallback.</p>';const gatewayPanel=$("#settingsTabGateway");if(gatewayPanel){const primary=$("#gatewayUrlInput")?.closest(".form-group");if(primary)primary.after(secondaryWrap);else gatewayPanel.appendChild(secondaryWrap);}const secondaryInput=$("#secondaryGatewayInput");if(secondaryInput){try{secondaryInput.value=localStorage.getItem("rainbow_ai_secondary_gateway")||"";}catch{}secondaryInput.addEventListener("change",()=>{const value=secondaryInput.value.trim();if(!value){localStorage.removeItem("rainbow_ai_secondary_gateway");notify("Backup gateway disabled.");return;}try{const safe=safeGateway(value);localStorage.setItem("rainbow_ai_secondary_gateway",safe);secondaryInput.value=safe;notify("Backup gateway saved on this device.");}catch(e){notify(e.message);}});}
 async function requestGatewayWithFallback(prompt,signal,personaOverride=null,attachments=[]){try{return await requestGateway(prompt,signal,personaOverride,null,attachments);}catch(error){if(signal?.aborted||error.name==="AbortError")throw error;const eligible=[502,503,504].includes(error.status)||error.name==="TimeoutError"||error.name==="TypeError"||/failed to fetch|network/i.test(error.message||"");let backup="";try{backup=localStorage.getItem("rainbow_ai_secondary_gateway")||"";}catch{}if(!eligible||!backup)throw error;let safeBackup;try{safeBackup=safeGateway(backup);}catch{throw error;}const primary=safeGateway(el.gateway?.value.trim()||state.gateway||DEFAULT_GATEWAY);if(safeBackup===primary)throw error;setStatus("Trying backup gateway…",null);return requestGateway(prompt,signal,personaOverride,safeBackup,attachments);}}
@@ -1207,7 +1207,7 @@ body{padding:16px}
           const timeout = setTimeout(() => controller.abort(), 8000);
           try {
             const base = safeGateway(el.gateway?.value || state.gateway);
-            const response = await fetch(`${base}/`, {
+            const response = await fetch(`${base}/health`, {
               method: "GET",
               headers: { "Accept": "application/json" },
               signal: controller.signal,
@@ -1217,13 +1217,12 @@ body{padding:16px}
               ? await response.json()
               : null;
             if (!response.ok) throw new Error(`Gateway health check returned HTTP ${response.status}.`);
-            if (payload?.adapter_status !== "online") {
-              throw new Error("The URL responded, but it did not identify itself as the Rainbow AI FastAPI adapter.");
+            if (!payload || typeof payload !== "object" || !("model_server" in payload)) {
+              throw new Error("The URL did not return the Rainbow AI FastAPI health response.");
             }
-            const backend = payload.llama_cpp_backend || "unknown";
-            notify(backend === "connected"
+            notify(payload.status === "ok" && payload.model_server === true
               ? "FastAPI adapter is online and llama.cpp is connected."
-              : `FastAPI adapter is online, but llama.cpp is ${backend}. Inference may not work yet.`);
+              : "FastAPI adapter is online, but llama.cpp is not ready. Inference may not work yet.");
           } catch (error) {
             notify(error.name === "AbortError"
               ? "Gateway health check timed out after 8 seconds."
@@ -1452,7 +1451,7 @@ body{padding:16px}
             exportedAt: new Date().toISOString(),
             app: "Rainbow AI",
             state: {
-              conversations: state.conversations,
+              conversations: state.conversations.filter(chat=>!chat.locked||state.unlockedIds.has(chat.id)),
               activeId: state.activeId,
               gateway: state.gateway,
               theme: state.theme,
@@ -1468,7 +1467,7 @@ body{padding:16px}
               try {
                 for (let i = 0; i < localStorage.length; i++) {
                   const key = localStorage.key(i);
-                  if (key && (keys.has(key) || prefixes.some(prefix => key.startsWith(prefix))) && key !== "rainbow:handoff:v1") {
+                  if (key && key !== STORAGE_KEY && (keys.has(key) || prefixes.some(prefix => key.startsWith(prefix))) && key !== "rainbow:handoff:v1") {
                     const value = localStorage.getItem(key);
                     if (value !== null) data[key] = value;
                   }
@@ -1709,7 +1708,7 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
 
         // Global Search across saved chat titles and messages.
         const globalSearchInput=$("#globalSearchInput"), globalSearchResults=$("#globalSearchResults"), globalSearchStats=$("#globalSearchStats");
-        function runGlobalSearch(){if(!globalSearchInput||!globalSearchResults)return;const q=globalSearchInput.value.trim().toLowerCase();globalSearchResults.replaceChildren();if(!q){if(globalSearchStats)globalSearchStats.textContent="Type a keyword or phrase to search your entire local history.";return;}let found=0;for(const chat of state.conversations){const titleHit=(chat.title||"").toLowerCase().includes(q);const match=(chat.messages||[]).find(m=>String(m.content||"").toLowerCase().includes(q));if(!titleHit&&!match)continue;found++;const b=document.createElement("button");b.type="button";b.className="global-search-result";const title=document.createElement("strong");title.textContent=chat.title||"New Conversation";const detail=document.createElement("span");detail.textContent=titleHit?"Chat title match":String(match.content).slice(0,160);b.append(title,detail);b.addEventListener("click",()=>{state.activeId=chat.id;save();renderAll();closeModal("searchModal");});globalSearchResults.appendChild(b);}if(globalSearchStats)globalSearchStats.textContent=found+" conversation(s) matched.";if(!found){const empty=document.createElement("p");empty.textContent="No matching conversations or messages.";globalSearchResults.appendChild(empty);}}
+        function runGlobalSearch(){if(!globalSearchInput||!globalSearchResults)return;const q=globalSearchInput.value.trim().toLowerCase();globalSearchResults.replaceChildren();if(!q){if(globalSearchStats)globalSearchStats.textContent="Type a keyword or phrase to search your entire local history.";return;}let found=0;for(const chat of state.conversations){if(chat.locked&&!state.unlockedIds.has(chat.id))continue;const titleHit=(chat.title||"").toLowerCase().includes(q);const match=(chat.messages||[]).find(m=>String(m.content||"").toLowerCase().includes(q));if(!titleHit&&!match)continue;found++;const b=document.createElement("button");b.type="button";b.className="global-search-result";const title=document.createElement("strong");title.textContent=chat.title||"New Conversation";const detail=document.createElement("span");detail.textContent=titleHit?"Chat title match":String(match.content).slice(0,160);b.append(title,detail);b.addEventListener("click",()=>{state.activeId=chat.id;save();renderAll();closeModal("searchModal");});globalSearchResults.appendChild(b);}if(globalSearchStats)globalSearchStats.textContent=found+" conversation(s) matched.";if(!found){const empty=document.createElement("p");empty.textContent="No matching conversations or messages.";globalSearchResults.appendChild(empty);}}
         globalSearchInput?.addEventListener("input",runGlobalSearch);
         $("#openSearchModalBtn")?.addEventListener("click",()=>{openModal("searchModal");runGlobalSearch();globalSearchInput?.focus();});
         // Rename conversation dialog.
@@ -1945,6 +1944,7 @@ addCanvasTool("canvasDiffBtn","Suggest patch",()=>{const e=$("#canvasTextarea");
         // Public, intentionally small bridge for separately loaded feature modules.
         window.RainbowAppRuntime = Object.freeze({
           version: 1,
+          closeMobileSidebar,
           $,
           notify,
           setStatus,
