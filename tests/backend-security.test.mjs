@@ -6,7 +6,7 @@ const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 test("Worker replaces browser-supplied inference credentials with its secret", async () => {
   const worker = await read("backend/worker.js");
-  assert.match(worker, /env\.RAINBOW_BACKEND_SHARED_SECRET/);
+  assert.match(worker, /env\.RAINBOW_BACKEND_SHARED_SECRET/);\n  assert.match(worker, /env\.RAINBOW_BACKEND_UPDATE_TOKEN/);
   assert.match(worker, /headers\.delete\("X-Rainbow-Internal-Auth"\)/);
   assert.match(worker, /headers\.set\("X-Rainbow-Internal-Auth", internalSecret\)/);
   assert.match(worker, /internalSecret\.length < 32/);
