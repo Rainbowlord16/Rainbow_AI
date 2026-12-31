@@ -31,6 +31,7 @@ test("Document Intelligence sends extracted text through the configured Rainbow 
   assert.match(source, /documentText\.length>24000/);
   assert.match(source, /not independently verified/);
   assert.match(source, /no-independent-source-verification/);
+  assert.match(source, /knowledge:context-request/);
 });
 
 test("Workspace catalogue distinguishes implemented local modules from partial integrations", async () => {
