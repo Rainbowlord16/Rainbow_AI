@@ -388,11 +388,13 @@ test("non-Prism themes do not inherit the Rainbow Pro sidebar spectrum edge", as
 test("collapsed sidebar uses the original glossy Rainbow logo asset", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../css/brand/sidebar-brand-morph.css", import.meta.url), "utf8");
+  const sizing = await readFile(new URL("../css/brand/sidebar-logo-size.css", import.meta.url), "utf8");
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
   assert.match(html, /<img src="\.\/rainbow-logo-cutout\.png" alt="" class="brand-collapse-glyph brand-collapsed-logo" \/>/);
   assert.doesNotMatch(html, /<svg class="brand-collapse-glyph"/);
   assert.match(css, /img\.brand-collapse-glyph\.brand-collapsed-logo/);
   assert.match(css, /opacity: 1 !important/);
+  assert.match(sizing, /#appShell\.sidebar-collapsed[\s\S]*?\.brand-logo-lockup\{\s*display:none!important/);
   assert.match(sw, /"\.\/rainbow-logo-cutout\.png"/);
 });
 
