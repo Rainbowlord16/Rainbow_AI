@@ -246,9 +246,18 @@ def workspace_capabilities():
             "native_visual_understanding": False,
             "audio_video": False,
         },
-        "external_source_retrieval": False,
+        "external_source_retrieval": "worker-mediated-public-https-html-and-text",
+        "truthlens": {
+            "enabled": True,
+            "retrieval_layer": "Cloudflare Worker",
+            "supported_content_types": ["text/html", "application/xhtml+xml", "text/plain"],
+            "max_sources": 5,
+            "max_source_bytes": 1_000_000,
+            "requires_https": True,
+            "automatic_web_search": False,
+        },
         "external_tool_execution": False,
-        "workspace_api": ["GET /api/health", "GET /api/capabilities"],
+        "workspace_api": ["GET /api/health", "GET /api/capabilities", "POST /api/truthlens/analyze"],
     }
 
 
