@@ -385,12 +385,15 @@ test("non-Prism themes do not inherit the Rainbow Pro sidebar spectrum edge", as
   assert.match(css, /border: 1px solid var\(--border-subtle/);
 });
 
-test("collapsed sidebar has a persistent standalone navigation glyph", async () => {
+test("collapsed sidebar uses the original glossy Rainbow logo asset", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../css/brand/sidebar-brand-morph.css", import.meta.url), "utf8");
-  assert.match(html, /class="brand-collapse-glyph"/);
-  assert.match(css, /#appShell\.sidebar-collapsed #brandHomeBtn \.brand-icon > svg\.brand-collapse-glyph/);
+  const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
+  assert.match(html, /<img src="\.\/rainbow-logo-cutout\.png" alt="" class="brand-collapse-glyph brand-collapsed-logo" \/>/);
+  assert.doesNotMatch(html, /<svg class="brand-collapse-glyph"/);
+  assert.match(css, /img\.brand-collapse-glyph\.brand-collapsed-logo/);
   assert.match(css, /opacity: 1 !important/);
+  assert.match(sw, /"\.\/rainbow-logo-cutout\.png"/);
 });
 
 test("Windows receives its own Fluent-style compact touch navigation without changing Android", async () => {
