@@ -218,7 +218,7 @@ def health():
 @app.post("/call/predict")
 def predict(request: PredictRequest):
     prompt = str(request.data[0] if request.data else "").strip()
-    model = str(request.data[1] if len(request.data) > 1 else os.getenv("RAINBOW_MODEL_NAME", "Rainbow-AI-Unified-12B"))
+    model = str(request.data[1] if len(request.data) > 1 else os.getenv("RAINBOW_MODEL_NAME", "Rainbow-AI-12B-Unified"))
     if not prompt and not request.attachments:
         raise HTTPException(400, "A prompt or at least one attachment is required.")
 
