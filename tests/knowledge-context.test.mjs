@@ -43,3 +43,12 @@ test("Workspace catalogue distinguishes implemented local modules from partial i
   assert.match(agents, /register\("agents",\{name:"Rainbow Agents",status:"partial"/);
   assert.match(truth, /register\("truthlens",\{name:"TruthLens",status:"partial"/);
 });
+
+test("Application and gateway identify the published Rainbow AI checkpoint consistently", async () => {
+  const runtime = await read("js/core/app-runtime.js");
+  const workspace = await read("js/core/workspace-registry.js");
+  const backend = await read("backend/rainbow_fastapi.py");
+  assert.match(runtime, /const MODEL = "Rainbow-AI-12B-Unified"/);
+  assert.match(workspace, /model:"Rainbow-AI-12B-Unified"/);
+  assert.match(backend, /RAINBOW_MODEL_NAME", "Rainbow-AI-12B-Unified"/);
+});
