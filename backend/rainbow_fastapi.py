@@ -43,7 +43,7 @@ class InferenceSecurityMiddleware:
         self.inner_app = inner_app
 
     async def __call__(self, scope, receive, send):
-        if scope.get("type") != "http" or scope.get("path") != "/call/predict" or scope.get("method") != "POST":
+        if scope.get("type") != "http" or scope.get("path") not in {"/call/predict", "/api/truthlens/analyze"} or scope.get("method") != "POST":
             await self.inner_app(scope, receive, send)
             return
 
