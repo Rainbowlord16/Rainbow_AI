@@ -45,8 +45,8 @@ test("TruthLens never displays a supported verdict without retrieved evidence", 
   assert.match(ui, /payload\.evidence_checked/);
   assert.match(ui, /sourceNames\.has\(id\)/);
   assert.match(worker, /No supplied sources could be retrieved and inspected/);
-  assert.match(worker, /"verdict": "Unverified"/);
-  assert.match(worker, /"evidence_checked": false/);
+  assert.match(worker, /verdict: "Unverified"/);
+  assert.match(worker, /evidence_checked: false/);
   assert.match(ui, /No source evidence was checked/);
 });
 
