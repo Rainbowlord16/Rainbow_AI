@@ -166,7 +166,11 @@ async function retrieveEvidenceSource(rawUrl, index) {
       const declaredLength = Number(request.headers.get("Content-Length") || 0);
       if (declaredLength > 32_000) return json({ error: "TruthLens request exceeds the 32 KB limit." }, 413, cors);
       let body;
-      try { body = await request.json(); } catch { return json({ error: "Expected a JSON evidence request." }, 400, cors); }
+      try { body = JSON.parse(await readLimitedBody(request, 32_000)); }
+      catch (error) {
+        const message = String(error?.message || "Expected a JSON evidence request within the 32 KB limit.");
+        return json({ error: message }, /exceeds/i.test(message) ? 413 : 400, cors);
+      }
       const claim = String(body?.claim || "").trim();
       const links = Array.isArray(body?.sources) ? body.sources : [];
       if (!claim || claim.length > 12_000) return json({ error: "Enter a claim of 1 to 12,000 characters." }, 400, cors);
