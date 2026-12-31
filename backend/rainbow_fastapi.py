@@ -361,7 +361,7 @@ def truthlens_analyze(request: TruthLensRequest):
         response = requests.post(
             LLAMA_URL,
             json={
-                "prompt": prompt,
+                "prompt": "User: " + prompt + "\nAssistant:",
                 "n_predict": min(900, int(os.getenv("RAINBOW_TRUTHLENS_N_PREDICT", "700"))),
                 "temperature": 0.1,
                 "stop": ["User:"],
@@ -388,10 +388,12 @@ def truthlens_analyze(request: TruthLensRequest):
     except (ValueError, TypeError):
         raise HTTPException(502, "TruthLens model returned malformed evidence-report JSON.")
 
+    if not isinstance(report, dict):
+        raise HTTPException(502, "TruthLens model returned a non-object evidence report.")
+
     allowed_verdicts = {"Supported", "Contradicted", "Partially supported", "Misleading", "Unverified"}
-    verdict = report.get("verdict")
-    if verdict not in allowed_verdicts:
-        verdict = "Unverified"
+    raw_verdict = report.get("verdict")
+    verdict = raw_verdict if isinstance(raw_verdict, str) and raw_verdict in allowed_verdicts else "Unverified"
     try:
         confidence = max(0, min(100, int(report.get("confidence", 0))))
     except (ValueError, TypeError):
@@ -407,7 +409,7 @@ def truthlens_analyze(request: TruthLensRequest):
         cited = [source_id for source_id in cited if isinstance(source_id, str) and source_id in source_ids]
         claims.append({
             "claim": str(item.get("claim", ""))[:1000],
-            "verdict": item.get("verdict") if item.get("verdict") in allowed_verdicts else "Unverified",
+            "verdict": item.get("verdict") if isinstance(item.get("verdict"), str) and item.get("verdict") in allowed_verdicts else "Unverified",
             "reasoning": str(item.get("reasoning", ""))[:2400],
             "source_ids": cited,
         })
@@ -417,6 +419,14 @@ def truthlens_analyze(request: TruthLensRequest):
         raise HTTPException(502, "TruthLens model returned an empty evidence summary.")
     raw_cited = report.get("cited_source_ids") or []
     cited_source_ids = [source_id for source_id in raw_cited if isinstance(source_id, str) and source_id in source_ids] if isinstance(raw_cited, list) else []
+    for item in claims:
+        for source_id in item["source_ids"]:
+            if source_id not in cited_source_ids:
+                cited_source_ids.append(source_id)
+    if verdict != "Unverified" and not cited_source_ids:
+        verdict = "Unverified"
+        confidence = 0
+        summary += " The model did not provide a valid citation to any retrieved source, so TruthLens cannot support a factual verdict."
     return {
         "verdict": verdict,
         "confidence": confidence,
