@@ -831,7 +831,7 @@ body{padding:16px}
         }
         const ACCENT_KEY = "rainbow_ai_accent_preset";
         function applyAccent(accent, persist = true) {
-          const allowed = ["rainbow", "ocean", "emerald", "sunset", "violet"];
+          const allowed = ["rainbow", "ocean", "emerald", "sunset", "violet", "rose", "gold", "lime", "sky", "ruby", "orchid", "coral", "ice"];
           const selected = allowed.includes(accent) ? accent : "rainbow";
           document.documentElement.dataset.accent = selected;
           if ($("#accentSelect")) $("#accentSelect").value = selected;
@@ -1524,7 +1524,7 @@ body{padding:16px}
             state.conversations = normalized;
             state.activeId = normalized.some(c => c.id === imported.activeId) ? imported.activeId : normalized[0].id;
             if (["dark","midnight","light"].includes(imported.theme)) state.theme = imported.theme;
-            if (["rainbow","ocean","emerald","sunset","violet"].includes(imported.accent)) applyAccent(imported.accent);
+            if (["rainbow","ocean","emerald","sunset","violet","rose","gold","lime","sky","ruby","orchid","coral","ice"].includes(imported.accent)) applyAccent(imported.accent);
             if (typeof imported.customSystemPrompt === "string" && $("#customSystemPromptInput")) { $("#customSystemPromptInput").value = imported.customSystemPrompt.slice(0, 12000); try { localStorage.setItem(CUSTOM_SYSTEM_PROMPT_KEY, $("#customSystemPromptInput").value); } catch {} }
             if (typeof imported.gateway === "string") {
               try { state.gateway = safeGateway(imported.gateway); } catch {}

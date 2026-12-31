@@ -219,6 +219,22 @@ test("welcome logo renders directly without a surrounding badge box", async () =
   assert.doesNotMatch(html, /welcome-prism-badge/);
 });
 
+
+test("Rainbow accent is a real spectrum and the expanded accent palette is selectable", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const runtime = await readFile(new URL("../js/core/app-runtime.js", import.meta.url), "utf8");
+  const foundation = await readFile(new URL("../css/core/foundation.css", import.meta.url), "utf8");
+  const logo = await readFile(new URL("../css/brand/logo-render-fix.css", import.meta.url), "utf8");
+  assert.match(html, /<option value="rainbow">Rainbow Spectrum<\/option>/);
+  for (const accent of ["rose","gold","lime","sky","ruby","orchid","coral","ice"]) {
+    assert.match(html, new RegExp('value="' + accent + '"'));
+    assert.match(runtime, new RegExp('"' + accent + '"'));
+    assert.match(foundation, new RegExp('data-accent="' + accent + '"'));
+  }
+  assert.match(foundation, /--accent-spectrum:linear-gradient\(100deg/);
+  assert.match(logo, /width:78px!important;height:52px!important/);
+});
+
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
   assert.match(sw, /rainbow-ai-shell-v101/);

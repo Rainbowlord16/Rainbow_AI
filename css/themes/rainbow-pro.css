@@ -51,3 +51,34 @@ html[data-theme="prism"] .send-button{
 }
 html[data-theme="prism"] :focus-visible{outline:1px solid #888!important;outline-offset:2px}
 
+/* Rainbow Prism is a true spectrum accent, including in the OLED theme. */
+html[data-theme="prism"][data-accent="rainbow"] {
+  --accent-primary:#ff4f91!important;
+  --accent-primary-hover:#ff79ad!important;
+  --accent-secondary:#8060ff!important;
+  --accent-soft:rgba(255,79,145,.18)!important;
+  --accent-glow:rgba(255,79,145,.36)!important;
+  --border-accent:rgba(255,113,184,.62)!important;
+}
+html[data-accent="rainbow"] #appShell :is(.btn-primary,.primary-button,.send-button,.new-chat-btn) {
+  background:var(--accent-spectrum)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:0 3px 18px rgba(171,83,220,.22)!important;
+}
+html[data-accent="rainbow"] #appShell :is(.sidebar-nav-btn.active,.chat-item.active,[aria-current="page"]) {
+  border-color:var(--border-accent)!important;
+}
+html[data-accent="rainbow"] #appShell :is(button,a,input,textarea,select,[role="button"]):focus-visible {
+  outline-color:#ff6eae!important;
+}
+html[data-theme="prism"][data-accent="rainbow"] #appShell :is(.btn-primary,.primary-button,.send-button,.new-chat-btn) {
+  background:var(--accent-spectrum)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:0 3px 20px rgba(171,83,220,.26)!important;
+}
+html[data-theme="prism"][data-accent="rainbow"] #appShell :focus-visible {
+  outline:2px solid #ff6eae!important;
+  outline-offset:3px;
+}

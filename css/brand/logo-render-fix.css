@@ -24,10 +24,10 @@
   object-fit:contain!important;border-radius:0!important;
 }
 .welcome-hero>.welcome-logo-image{
-  display:block!important;width:52px!important;height:34px!important;max-width:52px!important;
-  max-height:34px!important;object-fit:contain!important;object-position:center!important;
+  display:block!important;width:78px!important;height:52px!important;max-width:78px!important;
+  max-height:52px!important;object-fit:contain!important;object-position:center!important;
   border-radius:0!important;flex:none!important;
 }
 @media(max-width:600px){
- .welcome-hero>.welcome-logo-image{width:46px!important;height:30px!important;max-width:46px!important;max-height:30px!important}
+ .welcome-hero>.welcome-logo-image{width:68px!important;height:45px!important;max-width:68px!important;max-height:45px!important}
 }
