@@ -2,7 +2,7 @@
 (() => {
   const runtime = window.RainbowAppRuntime;
   if (!runtime) { console.error("Decision Lab could not start: RainbowAppRuntime is unavailable."); return; }
-  const { heartfeltErrorMessage } = runtime;
+  const { heartfeltErrorMessage, requestGatewayWithFallback } = runtime;
 /* RAINBOW_SECOND_WAVE_DECISION_LAB_V1 */
 (function(){
   "use strict";
@@ -41,7 +41,7 @@
     content.querySelector("#rw2Save").onclick=()=>{persist();content.querySelector("#rw2Saved").textContent="Saved on this device.";};
     content.querySelector("#rw2Export").onclick=()=>{const blob=new Blob([JSON.stringify({question:state.question,criteria:state.criteria,options:state.options,weightedScores:ranked.map(o=>({name:o.name,score:Number(score(o).toFixed(3))}))},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rainbow-decision.json";a.click();URL.revokeObjectURL(a.href);};
   }
-  function renderDocuments(){content.innerHTML='<div class="rw2-grid"><div class="rw2-card"><h3>Document Intelligence</h3><p class="rw2-muted">Load text-based files or paste content for local inspection. This prototype does not claim AI summarization or parse binary PDF/DOCX files.</p><label class="rw2-field">Choose TXT, MD, CSV or JSON<input id="rw2File" type="file" accept="*/*"></label><label class="rw2-field">Or paste document text<textarea id="rw2DocText" placeholder="Paste text to inspect…"></textarea></label><button class="rw2-action primary" id="rw2Inspect">Inspect locally</button></div><div class="rw2-card"><h3>Inspection report</h3><div id="rw2DocReport" class="rw2-muted">No document loaded yet.</div></div></div>';}
+  function renderDocuments(){content.innerHTML='<div class="rw2-grid"><div class="rw2-card"><h3>Document Intelligence</h3><p class="rw2-muted">Extract text from supported documents, inspect it locally, or ask Rainbow to analyze the supplied text. Images provide OCR text only. Audio and video are not supported.</p><label class="rw2-field">Choose a supported file<input id="rw2File" type="file" accept=".txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.log,.yaml,.yml,.toml,.py,.js,.ts,.css,.sql,.sh,.pdf,.docx,.xlsx,.xlsm,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff"></label><label class="rw2-field">Or paste document text<textarea id="rw2DocText" placeholder="Paste text to inspect or analyze…"></textarea></label><div class="rw2-row"><button class="rw2-action" id="rw2Inspect">Inspect locally</button><button class="rw2-action primary" id="rw2AskRainbow">Analyze with Rainbow</button></div></div><div class="rw2-card"><h3>Inspection and analysis</h3><div id="rw2DocReport" class="rw2-muted">No document loaded yet.</div></div></div>';}
   function inspect(textValue){const words=textValue.trim()?textValue.trim().split(/\s+/).length:0,lines=textValue?textValue.split(/\r?\n/).length:0,chars=textValue.length;const terms=(textValue.toLowerCase().match(/[a-z][a-z0-9-]{3,}/g)||[]).reduce((m,w)=>(m[w]=(m[w]||0)+1,m),{});const top=Object.entries(terms).sort((a,b)=>b[1]-a[1]).slice(0,8);content.querySelector("#rw2DocReport").innerHTML='<div class="rw2-result">'+words.toLocaleString()+' words</div><p>'+chars.toLocaleString()+' characters · '+lines.toLocaleString()+' lines</p><strong>Frequent terms</strong><p>'+esc(top.map(x=>x[0]+' ('+x[1]+')').join(" · ")||"No recurring terms detected")+'</p><p class="rw2-muted">Local text statistics only. No external source verification or semantic summary was performed.</p>';}
   function render(tab){backdrop.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="decision")renderDecision();else renderDocuments();}
   function open(tab="decision"){backdrop.classList.add("open");render(tab);}
@@ -49,12 +49,28 @@
   backdrop.addEventListener("click",e=>{if(e.target===backdrop||e.target.closest("[data-close]"))close();});
   backdrop.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.tab)));
   backdrop.addEventListener("change",async e=>{if(e.target.id==="rw2File"&&e.target.files?.[0]){const file=e.target.files[0],report=content.querySelector("#rw2DocReport");report.textContent="Inspecting "+file.name+"…";try{const result=await window.RainbowFileIntelligence.extract(file);if(result.text){content.querySelector("#rw2DocText").value=result.text;inspect(result.text);if(result.note){const note=document.createElement("p");note.className="rw2-muted";note.textContent=result.note;report.appendChild(note);}}else{report.textContent=result.note+" File: "+result.meta.name+" · "+result.meta.type+" · "+result.meta.size.toLocaleString()+" bytes";}}catch(error){report.textContent=heartfeltErrorMessage((error.message||"This file could not be extracted.")+". Please check that the file is supported, readable, and not damaged, then try again. Your original file has not been modified.");}}});
-  backdrop.addEventListener("click",e=>{if(e.target.id==="rw2Inspect")inspect(content.querySelector("#rw2DocText").value);});
+  backdrop.addEventListener("click",async e=>{
+    if(e.target.id==="rw2Inspect"){inspect(content.querySelector("#rw2DocText").value);return;}
+    if(e.target.id==="rw2AskRainbow"){
+      const field=content.querySelector("#rw2DocText"),report=content.querySelector("#rw2DocReport"),button=e.target;
+      const documentText=String(field?.value||"").trim();
+      if(!documentText){report.textContent="Load or paste a text-readable document first.";return;}
+      if(documentText.length>24000){report.textContent="This analysis is limited to 24,000 characters. Reduce the document text and try again.";return;}
+      if(typeof requestGatewayWithFallback!=="function"){report.textContent="Rainbow's inference gateway is not available in this workspace.";return;}
+      button.disabled=true;button.textContent="Analyzing…";report.textContent="Rainbow is analyzing the supplied document text. This is model-generated analysis, not independent source verification.";
+      try{
+        const prompt="[DOCUMENT INTELLIGENCE TASK]\\nAnalyze the following user-provided document. Provide: (1) a concise summary, (2) key points and entities, (3) important claims and assumptions, (4) inconsistencies or missing information, (5) practical follow-up questions. Clearly distinguish what the document states from your interpretation. Do not invent citations, external verification, or facts absent from the supplied text.\\n\\n[DOCUMENT TEXT]\\n"+documentText+"\\n[END DOCUMENT]";
+        const result=await requestGatewayWithFallback(prompt,new AbortController().signal,null);
+        report.textContent="AI-assisted document analysis (not independently verified):\\n\\n"+String(result||"No analysis was returned.");
+      }catch(error){report.textContent=heartfeltErrorMessage("Rainbow could not analyze this document: "+(error?.message||"The inference service is unavailable")+". Your extracted text remains in the editor.");}
+      finally{button.disabled=false;button.textContent="Analyze with Rainbow";}
+    }
+  });
   document.getElementById("decisionLabSidebarBtn")?.addEventListener("click",()=>open());
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&backdrop.classList.contains("open"))close();});
   ws?.register?.("decision-lab",{name:"Decision Lab",status:"available",capabilities:["weighted-decision-matrix","local-persistence","json-export"]});
   
-  ws?.register?.("document-intelligence",{name:"Document Intelligence",status:"local-preview",capabilities:["text-file-inspection","word-count","term-frequency"]});
+  ws?.register?.("document-intelligence",{name:"Document Intelligence",status:"partial",capabilities:["text-file-extraction","local-statistics","gateway-assisted-analysis","no-independent-source-verification"]});
   renderDecision();
 })();
 /* END RAINBOW_SECOND_WAVE_DECISION_LAB_V1 */
