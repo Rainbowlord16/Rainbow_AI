@@ -105,3 +105,66 @@ html[data-rw-platform="ios"] input,html[data-rw-platform="ios"] textarea,html[da
   padding-bottom:calc(var(--space-md,16px) + env(safe-area-inset-bottom,0px))!important;
  }
 }
+
+
+/* iPhone: native-feeling bottom tab bar with scroll-aware slide-away motion. */
+html[data-rw-platform="ios"] .workspace-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg-surface-1, #171923) 76%, transparent);
+  border-bottom: 1px solid var(--rw-apple-glass-edge);
+  -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  backdrop-filter: blur(24px) saturate(1.55);
+}
+html[data-rw-platform="ios"] body > nav.rw-mobile-tabbar {
+  transition: transform 320ms cubic-bezier(.2,.8,.2,1), opacity 220ms ease;
+  will-change: transform, opacity;
+}
+html[data-rw-platform="ios"] body > nav.rw-mobile-tabbar[data-rw-dock-hidden="true"],
+html[data-rw-platform="ios"] body > nav.rw-mobile-tabbar[data-rw-keyboard-open="true"] {
+  transform: translate3d(0, calc(100% + var(--rw-apple-safe-bottom) + 20px), 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html[data-rw-platform="ios"] #appShell .composer-region {
+  padding-bottom: calc(100px + var(--rw-apple-safe-bottom)) !important;
+}
+
+/* iPadOS: floating top navigation and a persistent glass sidebar in wide layouts. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  html[data-rw-platform="ipados"] body > nav.rw-mobile-tabbar {
+    background: color-mix(in srgb, var(--bg-surface-1, #171923) 70%, transparent) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(1.65) !important;
+    backdrop-filter: blur(32px) saturate(1.65) !important;
+    box-shadow: 0 14px 40px rgba(0,0,0,.17), inset 0 1px var(--rw-apple-glass-highlight) !important;
+    border: 1px solid var(--rw-apple-glass-edge) !important;
+    animation: rw-ipad-nav-arrive 420ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  html[data-rw-platform="ipados"] #appShell > .workspace-main > .workspace-header {
+    background: color-mix(in srgb, var(--bg-surface-1, #171923) 76%, transparent);
+    border-bottom: 1px solid var(--rw-apple-glass-edge);
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    backdrop-filter: blur(22px) saturate(1.45);
+  }
+}
+@media (min-width: 1025px) {
+  html[data-rw-platform="ipados"] #appShell > .sidebar,
+  html[data-rw-platform="ipados"] #appShell > .workspace-main > .workspace-header {
+    background: color-mix(in srgb, var(--bg-surface-1, #171923) 76%, transparent);
+    border-color: var(--rw-apple-glass-edge);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+  }
+}
+@keyframes rw-ipad-nav-arrive {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-rw-platform="ios"] body > nav.rw-mobile-tabbar,
+  html[data-rw-platform="ipados"] body > nav.rw-mobile-tabbar {
+    animation: none !important;
+    transition: none !important;
+  }
+}

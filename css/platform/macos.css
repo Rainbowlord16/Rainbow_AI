@@ -116,3 +116,60 @@ html[data-rw-platform="macos"] #appShell select {
     outline-color: Highlight;
   }
 }
+
+
+/* macOS desktop hierarchy: persistent sidebar and a unified glass toolbar. */
+html[data-rw-platform="macos"] body > nav.rw-mobile-tabbar {
+  display: none !important;
+}
+html[data-rw-platform="macos"] #appShell > .sidebar {
+  background: color-mix(in srgb, var(--bg-sidebar, var(--bg-surface-1, #171923)) 76%, transparent);
+  border-right: 1px solid var(--rw-mac-glass-edge);
+  box-shadow: inset -1px 0 var(--rw-mac-glass-highlight), 8px 0 30px rgba(0, 0, 0, .045);
+}
+html[data-rw-platform="macos"] #appShell > .workspace-main > .workspace-header {
+  min-height: 66px;
+  padding-inline: clamp(18px, 2.2vw, 34px);
+  gap: 14px;
+  background: color-mix(in srgb, var(--bg-surface-1, #171923) 72%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.55);
+  backdrop-filter: blur(30px) saturate(1.55);
+}
+html[data-rw-platform="macos"] #appShell .header-left,
+html[data-rw-platform="macos"] #appShell .header-right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+html[data-rw-platform="macos"] #appShell .header-right {
+  margin-left: auto;
+}
+html[data-rw-platform="macos"] #appShell .sidebar-header {
+  min-height: 68px;
+  border-bottom: 1px solid var(--rw-mac-glass-edge);
+}
+html[data-rw-platform="macos"] #appShell .sidebar-nav-btn,
+html[data-rw-platform="macos"] #appShell .sidebar-explore-btn {
+  min-height: 38px;
+  border-radius: 10px;
+}
+html[data-rw-platform="macos"] #appShell .sidebar-nav-btn.active {
+  background: color-mix(in srgb, var(--accent-primary, #9b8cff) 13%, transparent);
+  box-shadow: inset 2px 0 var(--accent-primary, #9b8cff);
+}
+html[data-rw-platform="macos"] #appShell .control-pill-select,
+html[data-rw-platform="macos"] #appShell .mode-toggle-btn,
+html[data-rw-platform="macos"] #appShell .icon-btn {
+  border-radius: 11px;
+}
+html[data-rw-platform="macos"] #appShell .composer-box {
+  border-radius: 19px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .075), inset 0 1px var(--rw-mac-glass-highlight);
+}
+@media (max-width: 1024px) {
+  html[data-rw-platform="macos"] #appShell > .workspace-main > .workspace-header {
+    min-height: 58px;
+    padding-inline: 14px;
+  }
+}
