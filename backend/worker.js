@@ -112,7 +112,8 @@ async function retrieveEvidenceSource(rawUrl, index) {
   return { id: "source-" + (index + 1), url: current.href, title, content_type: contentType, text: textContent };
 }
 
-\nexport default {
+
+export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const cors = corsHeaders(origin);
