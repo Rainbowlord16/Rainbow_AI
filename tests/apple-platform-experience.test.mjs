@@ -32,6 +32,12 @@ test("iPadOS receives its own floating top navigation and wide glass sidebar", a
   assert.match(css, /data-rw-platform="ipados"/);
 });
 
+test("the accent-based YOUR AI WORKSPACE eyebrow and its typography are removed at source", async () => {
+  const css = await read("css/components/squircle-polish.css");
+  assert.doesNotMatch(css, /YOUR AI WORKSPACE/i);
+  assert.doesNotMatch(css, /welcome-screen > div:nth-child\\(2\\)::before/);
+});
+
 test("Apple platform styling respects reduced-motion preferences", async () => {
   const css = await read("css/platform/ios-ipados.css");
   assert.match(css, /prefers-reduced-motion: reduce/);
