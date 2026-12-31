@@ -55,7 +55,7 @@
     if(e.target.id==="rw2AskRainbow"){
       const field=content.querySelector("#rw2DocText"),report=content.querySelector("#rw2DocReport"),button=e.target;
       const documentText=String(field?.value||"").trim();
-      const imageFile=selectedDocumentFile&&((selectedDocumentFile.type||"").startsWith("image/")||/\\.(png|jpe?g|webp|bmp|tiff?)$/i.test(selectedDocumentFile.name))?selectedDocumentFile:null;
+      const imageFile=selectedDocumentFile&&((selectedDocumentFile.type||"").startsWith("image/")||/\.(png|jpe?g|webp|bmp|tiff?)$/i.test(selectedDocumentFile.name))?selectedDocumentFile:null;
       if(!documentText&&!imageFile){report.textContent="Load a text-readable document, attach an image for OCR, or paste document text first.";return;}
       if(documentText.length>24000){report.textContent="This analysis is limited to 24,000 characters. Reduce the document text and try again.";return;}
       if(typeof requestGatewayWithFallback!=="function"){report.textContent="Rainbow's inference gateway is not available in this workspace.";return;}
