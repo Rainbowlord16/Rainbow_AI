@@ -176,9 +176,15 @@ def _extract_document(name: str, mime: str, raw: bytes) -> str:
     raise ValueError(f"Unsupported document format: {ext or mime}")
 
 def _ocr_image(name: str, raw: bytes) -> str:
+    import warnings
     from PIL import Image, ImageOps
     import pytesseract
-    image = Image.open(io.BytesIO(raw))
+    # Reject decompression-bomb images before decoding them into large pixel buffers.
+    Image.MAX_IMAGE_PIXELS = min(Image.MAX_IMAGE_PIXELS or 40_000_000, 40_000_000)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", Image.DecompressionBombWarning)
+        image = Image.open(io.BytesIO(raw))
+        image.load()
     image = ImageOps.exif_transpose(image).convert("RGB")
     image.thumbnail((2400, 2400))
     return pytesseract.image_to_string(image)[:MAX_EXTRACTED_CHARS]
