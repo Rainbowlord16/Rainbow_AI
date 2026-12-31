@@ -41,3 +41,14 @@ test("StoryWorld only mutates local state after successful persistence", async (
   assert.match(hub, /Could not save this story because browser storage is unavailable/);
   assert.doesNotMatch(hub, /stories\.shift\(\);return/);
 });
+
+test("Workspace capability report documents implemented and unsupported backend features", async () => {
+  const api = await read("backend/rainbow_fastapi.py");
+  const index = await read("index.html");
+  assert.match(api, /@app\.get\("\/api\/capabilities"\)/);
+  assert.match(api, /"images": "ocr-only"/);
+  assert.match(api, /"native_visual_understanding": False/);
+  assert.match(api, /"external_source_retrieval": False/);
+  assert.match(api, /"external_tool_execution": False/);
+  assert.match(index, /id="rhApiPath" value="\/api\/capabilities"/);
+});
