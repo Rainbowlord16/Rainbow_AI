@@ -5,7 +5,7 @@
   const { heartfeltErrorMessage } = runtime;
 /* TRUTHLENS_V1 — evidence-first client */
 (function(){
-  if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register("truthlens",{name:"TruthLens",capabilities:["claim-analysis","source-links","evidence-report"]});
+  if(typeof window.RainbowWorkspace?.register==="function")window.RainbowWorkspace.register("truthlens",{name:"TruthLens",status:"partial",capabilities:["claim-analysis-ui","source-links-ui","evidence-api-not-connected"]});
   const trigger=document.getElementById("truthLensSidebarBtn");
   if(!trigger)return;
   const modal=document.createElement("section");
