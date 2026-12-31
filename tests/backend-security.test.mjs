@@ -22,6 +22,8 @@ test("FastAPI authenticates inference before parsing and bounds direct tunnel bo
   assert.match(api, /app\.add_middleware\(InferenceSecurityMiddleware\)/);
   assert.match(api, /MAX_REQUEST_BYTES/);
   assert.match(api, /body\.extend\(message\.get\("body", b""\)\)/);
+  assert.match(api, /Image\.MAX_IMAGE_PIXELS = min\(Image\.MAX_IMAGE_PIXELS or 40_000_000, 40_000_000\)/);
+  assert.match(api, /warnings\.simplefilter\("error", Image\.DecompressionBombWarning\)/);
   assert.match(api, /status": 413/);
   assert.match(api, /@app\.get\("\/api\/health"\)/);
   assert.match(api, /def workspace_health\(\):[\s\S]*return health\(\)/);
