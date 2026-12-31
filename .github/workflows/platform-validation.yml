@@ -51,12 +51,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install dependencies
         run: npm install
       - name: Build mobile web bundle
         run: npm run build:mobile
-      - name: Validate platform detector
-        run: node --check js/core/platform-experience.js
+      - name: Validate platform and evidence-service syntax
+        run: |
+          node --check js/core/platform-experience.js
+          node --check js/features/truthlens.js
+          node --check backend/worker.js
+          python -m py_compile backend/rainbow_fastapi.py
       - name: Run platform detection and isolation tests
         run: node --test tests/*.test.mjs
       - name: Compile platform stylesheets
