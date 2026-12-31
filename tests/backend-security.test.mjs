@@ -10,6 +10,9 @@ test("Worker replaces browser-supplied inference credentials with its secret", a
   assert.match(worker, /headers\.delete\("X-Rainbow-Internal-Auth"\)/);
   assert.match(worker, /headers\.set\("X-Rainbow-Internal-Auth", internalSecret\)/);
   assert.match(worker, /internalSecret\.length < 32/);
+  assert.match(worker, /body: \["GET", "HEAD"\]\.includes\(request\.method\) \? undefined : request\.body/);
+  assert.doesNotMatch(worker, /request\.arrayBuffer\(\)/);
+  assert.match(worker, /FastAPI[\s\S]*enforces the same limit|independently enforces the same limit/);
 });
 
 test("FastAPI authenticates inference before parsing and bounds direct tunnel bodies", async () => {
