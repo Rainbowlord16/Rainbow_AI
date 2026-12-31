@@ -1,64 +1,36 @@
-/* Extracted from index.html style#rw-sidebar-brand-morph-final.
- * Stage 1 migration: source rules intentionally unchanged; original cascade position preserved.
- */
-    /* The two raster logo variants are the default state only. On hover/focus
-       they must fully yield the same icon slot to the toggle SVG. */
-    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-dark,
-    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-light {
-      opacity: 1 !important;
-      visibility: visible !important;
-      transform: scale(1) !important;
-      transition: opacity .16s ease, transform .18s ease, visibility .16s ease !important;
-    }
-    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > img.brand-logo-dark,
-    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > img.brand-logo-light,
-    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > img.brand-logo-dark,
-    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > img.brand-logo-light {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      transform: scale(.78) !important;
-    }
-    #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > svg.brand-collapse-glyph {
-      display: block !important;
-      opacity: 0 !important;
-      visibility: hidden !important;
-      transform: scale(.78) !important;
-      transition: opacity .16s ease, transform .18s ease, visibility .16s ease !important;
-    }
-    #appShell.sidebar-collapsed #brandHomeBtn:hover .brand-icon > svg.brand-collapse-glyph,
-    #appShell.sidebar-collapsed #brandHomeBtn:focus-visible .brand-icon > svg.brand-collapse-glyph {
-      opacity: 1 !important;
-      visibility: visible !important;
-      transform: scale(1) !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img,
-      #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > svg.brand-collapse-glyph {
-        transition: none !important;
-      }
-    }
-  
-/* The collapsed rail gets a dedicated, persistent navigation glyph.
-   It is a real standalone SVG in the brand slot, not a hover-only phantom. */
+/* The collapsed desktop rail uses the original glossy Rainbow arch PNG.
+   It is the same brand mark, not a substitute navigation glyph. */
 @media (min-width: 1025px) {
   #appShell.sidebar-collapsed #brandHomeBtn .brand-icon {
     display: grid !important;
     place-items: center !important;
-    width: 44px !important;
-    height: 44px !important;
+    width: 56px !important;
+    height: 56px !important;
+    flex: 0 0 56px !important;
+    overflow: visible !important;
   }
+
   #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > img.brand-logo-lockup {
     display: none !important;
   }
-  #appShell.sidebar-collapsed #brandHomeBtn .brand-icon > svg.brand-collapse-glyph {
+
+  #appShell.sidebar-collapsed .sidebar-header #brandHomeBtn .brand-icon > img.brand-collapse-glyph.brand-collapsed-logo {
     display: block !important;
-    width: 25px !important;
-    height: 25px !important;
+    position: static !important;
+    inset: auto !important;
+    width: 54px !important;
+    height: 54px !important;
+    max-width: 54px !important;
+    max-height: 54px !important;
+    object-fit: contain !important;
+    object-position: center !important;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
-    color: var(--text-primary, currentColor) !important;
+    filter: none !important;
+    pointer-events: none !important;
   }
+
   #appShell.sidebar-collapsed #brandHomeBtn {
     display: grid !important;
     place-items: center !important;

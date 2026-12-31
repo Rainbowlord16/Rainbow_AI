@@ -1,4 +1,4 @@
-const CACHE_NAME = "rainbow-ai-shell-v97";
+const CACHE_NAME = "rainbow-ai-shell-v99";
 const APP_SHELL = [
   "./RAINBOW_favicon.svg",
   "./RAINBOW_logo.svg",
@@ -107,6 +107,7 @@ const APP_SHELL = [
   "./languagebook.html",
   "./manifest.webmanifest",
   "./rainbow-ai-mark.svg",
+  "./rainbow-logo-cutout.png",
   "./rainbow-logo-polished.svg"
 ];
 
@@ -145,11 +146,14 @@ self.addEventListener("fetch", event => {
       const refreshToken = pageUrl?.searchParams.get("_rw_refresh");
       const target = new URL(request.url);
 
-      // During an explicit update, version every same-origin asset request too.
-      // This prevents the browser HTTP cache from reusing old CSS or JavaScript.
-      if (refreshVersion && refreshToken && target.origin === self.location.origin) {
+      // A version marker alone is sufficient to request a fresh shell.
+      // The refresh token remains optional for compatibility with older update links.
+      // Propagate the marker to every same-origin asset so the browser HTTP cache
+      // cannot mix old CSS/JavaScript with the newly requested document.
+      const explicitRefresh = Boolean(refreshVersion);
+      if (explicitRefresh && target.origin === self.location.origin) {
         target.searchParams.set("_rw_version", refreshVersion);
-        target.searchParams.set("_rw_refresh", refreshToken);
+        if (refreshToken) target.searchParams.set("_rw_refresh", refreshToken);
       }
 
       const freshRequest = new Request(target.toString(), {
@@ -162,7 +166,7 @@ self.addEventListener("fetch", event => {
         cache: "no-store"
       });
       const response = await fetch(freshRequest);
-      if (response.ok && !(refreshVersion && refreshToken)) {
+      if (response.ok && !explicitRefresh) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
       }
