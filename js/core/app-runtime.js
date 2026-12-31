@@ -23,7 +23,7 @@
         }, true);
 
 
-        const MODEL = "Rainbow-AI-Unified-12B";
+        const MODEL = "Rainbow-AI-12B-Unified";
         const DEFAULT_GATEWAY = "https://holy-mode-e139.herish-kondeti.workers.dev";
         const STORAGE_KEY = "rainbow_ai_part3_state";
         const DEFAULT_REQUEST_TIMEOUT = 45000;
