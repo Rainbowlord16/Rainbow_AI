@@ -377,3 +377,18 @@ test("security and runtime regressions stay fixed", async () => {
   assert.ok(hub.includes('"hub."+key'));
   assert.ok(hub.includes("retrieve?.(name,name)"));
 });
+
+
+test("non-Prism themes do not inherit the Rainbow Pro sidebar spectrum edge", async () => {
+  const css = await readFile(new URL("../css/components/sidebar-spectrum-edge.css", import.meta.url), "utf8");
+  assert.match(css, /html\[data-theme="prism"\] #appShell #sidebar\.sidebar/);
+  assert.match(css, /border: 1px solid var\(--border-subtle/);
+});
+
+test("collapsed sidebar has a persistent standalone navigation glyph", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../css/brand/sidebar-brand-morph.css", import.meta.url), "utf8");
+  assert.match(html, /class="brand-collapse-glyph"/);
+  assert.match(css, /#appShell\.sidebar-collapsed #brandHomeBtn \.brand-icon > svg\.brand-collapse-glyph/);
+  assert.match(css, /opacity: 1 !important/);
+});
