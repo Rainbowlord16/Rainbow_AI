@@ -215,7 +215,7 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v95/);
+  assert.match(sw, /rainbow-ai-shell-v96/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/css\/platform\/android\.css/);
@@ -391,4 +391,26 @@ test("collapsed sidebar has a persistent standalone navigation glyph", async () 
   assert.match(html, /class="brand-collapse-glyph"/);
   assert.match(css, /#appShell\.sidebar-collapsed #brandHomeBtn \.brand-icon > svg\.brand-collapse-glyph/);
   assert.match(css, /opacity: 1 !important/);
+});
+
+test("Windows receives its own Fluent-style compact touch navigation without changing Android", async () => {
+  const windows = await readFile(new URL("../css/platform/windows.css", import.meta.url), "utf8");
+  const android = await readFile(new URL("../css/platform/android.css", import.meta.url), "utf8");
+  assert.match(windows, /Windows 11 touch and window-size refinements/);
+  assert.match(windows, /max-width: 1024px\) and \(pointer: coarse\)/);
+  assert.match(windows, /backdrop-filter: blur\(22px\) saturate\(1\.25\)/);
+  assert.match(windows, /sidebar-nav-btn\.active/);
+  assert.match(android, /overscroll-behavior-y: contain/);
+  assert.match(android, /scroll-padding-bottom/);
+  assert.match(android, /orientation: landscape/);
+  assert.doesNotMatch(android, /Fluent-style|Windows 11/);
+});
+
+test("Android remains visually shared while adapting keyboard, scroll and landscape behavior", async () => {
+  const android = await readFile(new URL("../css/platform/android.css", import.meta.url), "utf8");
+  assert.match(android, /data-rw-keyboard-open="true"/);
+  assert.match(android, /--rw-android-visual-height/);
+  assert.match(android, /-webkit-overflow-scrolling: touch/);
+  assert.match(android, /safe-area-inset-bottom/);
+  assert.match(android, /prefers-reduced-motion: reduce/);
 });
