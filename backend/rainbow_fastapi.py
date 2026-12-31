@@ -215,6 +215,12 @@ def health():
         model_ready = False
     return {"status": "ok" if model_ready else "degraded", "model_server": model_ready, "gateway_version": "2.0.1"}
 
+@app.get("/api/health")
+def workspace_health():
+    """Expose the same readiness check through the workspace API namespace."""
+    return health()
+
+
 @app.post("/call/predict")
 def predict(request: PredictRequest):
     prompt = str(request.data[0] if request.data else "").strip()
