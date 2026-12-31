@@ -66,3 +66,8 @@ test("Nova uses relevant uploaded documents and opted-in saved knowledge", async
   assert.match(source, /Relevant user-provided document excerpts/);
   assert.match(source, /Relevant saved knowledge/);
 });
+
+test("Implemented local Rainbow Hub tools are not left labelled planned", async () => {
+  const source = await read("js/tools/workspace-tool-renderers.js");
+  assert.match(source, /register\(id,\{name,status:"available",capabilities\}\)/);
+});
