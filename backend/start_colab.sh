@@ -22,11 +22,18 @@ LLAMA_LOG="$ROOT/llama_server.log"
 TUNNEL_LOG="$ROOT/cloudflared.log"
 PUBLIC_GATEWAY="${RAINBOW_PUBLIC_GATEWAY_URL:-https://holy-mode-e139.herish-kondeti.workers.dev}"
 UPDATE_TOKEN="${RAINBOW_BACKEND_UPDATE_TOKEN:-}"
+BACKEND_SHARED_SECRET="${RAINBOW_BACKEND_SHARED_SECRET:-}"
 
 if [[ -z "$UPDATE_TOKEN" ]]; then
   echo "ERROR: Set Colab secret RAINBOW_BACKEND_UPDATE_TOKEN before starting the backend."
   exit 6
 fi
+if [[ "${#BACKEND_SHARED_SECRET}" -lt 32 ]]; then
+  echo "ERROR: Set Colab secret RAINBOW_BACKEND_SHARED_SECRET (at least 32 characters) before starting the backend."
+  exit 6
+fi
+export RAINBOW_BACKEND_SHARED_SECRET="$BACKEND_SHARED_SECRET"
+unset BACKEND_SHARED_SECRET
 
 if [[ ! -f "$MODEL" ]]; then echo "ERROR: GGUF model not found: $MODEL"; exit 2; fi
 if [[ ! -x "$LLAMA_BIN" ]]; then echo "ERROR: llama-server not executable: $LLAMA_BIN"; exit 2; fi
