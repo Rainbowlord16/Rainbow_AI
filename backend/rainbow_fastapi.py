@@ -221,6 +221,31 @@ def workspace_health():
     return health()
 
 
+@app.get("/api/capabilities")
+def workspace_capabilities():
+    """Report implemented backend capabilities without implying unsupported features."""
+    readiness = health()
+    return {
+        "status": readiness["status"],
+        "gateway_version": readiness["gateway_version"],
+        "model": os.getenv("RAINBOW_MODEL_NAME", "Rainbow-AI-12B-Unified"),
+        "model_server": readiness["model_server"],
+        "inference": "text-generation",
+        "attachments": {
+            "max_files": 8,
+            "max_file_bytes": MAX_FILE_BYTES,
+            "max_total_bytes": MAX_TOTAL_BYTES,
+            "documents": ["txt", "md", "csv", "tsv", "json", "xml", "html", "yaml", "toml", "py", "js", "ts", "css", "sql", "sh", "pdf", "docx", "xlsx", "xlsm", "rtf"],
+            "images": "ocr-only",
+            "native_visual_understanding": False,
+            "audio_video": False,
+        },
+        "external_source_retrieval": False,
+        "external_tool_execution": False,
+        "workspace_api": ["GET /api/health", "GET /api/capabilities"],
+    }
+
+
 @app.post("/call/predict")
 def predict(request: PredictRequest):
     prompt = str(request.data[0] if request.data else "").strip()
