@@ -168,3 +168,28 @@ html[data-rw-platform="ios"] #appShell .composer-region {
     transition: none !important;
   }
 }
+
+
+/* iOS/iPadOS touch ergonomics: native momentum scrolling and quiet tap feedback. */
+html[data-rw-platform="ios"] #appShell :where(
+  #chatScrollContainer, .sidebar-content, .workspace-body, .modal-body
+),
+html[data-rw-platform="ipados"] #appShell :where(
+  #chatScrollContainer, .sidebar-content, .workspace-body, .modal-body
+) {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+html[data-rw-platform="ios"] #appShell :where(button, a, [role="button"]),
+html[data-rw-platform="ipados"] #appShell :where(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html[data-rw-platform="ios"] #appShell :where(button, a, [role="button"]):active,
+html[data-rw-platform="ipados"] #appShell :where(button, a, [role="button"]):active {
+  opacity: .88;
+}
+html[data-rw-platform="ios"] ::selection,
+html[data-rw-platform="ipados"] ::selection {
+  background: color-mix(in srgb, var(--accent-primary, #a78bfa) 34%, transparent);
+}

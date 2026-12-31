@@ -215,7 +215,7 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
 
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v96/);
+  assert.match(sw, /rainbow-ai-shell-v97/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/css\/platform\/android\.css/);
@@ -413,4 +413,25 @@ test("Android remains visually shared while adapting keyboard, scroll and landsc
   assert.match(android, /-webkit-overflow-scrolling: touch/);
   assert.match(android, /safe-area-inset-bottom/);
   assert.match(android, /prefers-reduced-motion: reduce/);
+});
+
+
+test("macOS, iOS and iPadOS get native scrolling and selection ergonomics", async () => {
+  const mac = await readFile(new URL("../css/platform/macos.css", import.meta.url), "utf8");
+  const appleMobile = await readFile(new URL("../css/platform/ios-ipados.css", import.meta.url), "utf8");
+  assert.match(mac, /scrollbar-width: thin/);
+  assert.match(mac, /overscroll-behavior: contain/);
+  assert.match(mac, /::selection/);
+  assert.match(appleMobile, /-webkit-overflow-scrolling: touch/);
+  assert.match(appleMobile, /-webkit-tap-highlight-color: transparent/);
+  assert.match(appleMobile, /data-rw-platform="ipados"/);
+  assert.match(appleMobile, /::selection/);
+});
+
+test("Windows Fluent scrollbars respect the active Rainbow accent", async () => {
+  const windows = await readFile(new URL("../css/platform/windows.css", import.meta.url), "utf8");
+  assert.match(windows, /scrollbar-width: thin/);
+  assert.match(windows, /::-webkit-scrollbar-thumb:hover/);
+  assert.match(windows, /--accent-primary/);
+  assert.match(windows, /forced-colors: active/);
 });

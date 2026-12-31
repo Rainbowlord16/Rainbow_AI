@@ -173,3 +173,36 @@ html[data-rw-platform="macos"] #appShell .composer-box {
     padding-inline: 14px;
   }
 }
+
+
+/* macOS finishing details: quiet native-feeling scroll surfaces and selection. */
+html[data-rw-platform="macos"] ::selection {
+  color: var(--text-primary, #fff);
+  background: color-mix(in srgb, var(--accent-primary, #9b8cff) 34%, transparent);
+}
+html[data-rw-platform="macos"] #appShell :where(
+  #chatScrollContainer, .sidebar-content, .workspace-body, .modal-body
+) {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-primary, #fff) 24%, transparent) transparent;
+  overscroll-behavior: contain;
+}
+html[data-rw-platform="macos"] #appShell :where(
+  #chatScrollContainer, .sidebar-content, .workspace-body, .modal-body
+)::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-rw-platform="macos"] #appShell :where(
+  #chatScrollContainer, .sidebar-content, .workspace-body, .modal-body
+)::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-primary, #fff) 22%, transparent);
+  background-clip: padding-box;
+}
+html[data-rw-platform="macos"] #appShell :where(
+  #chatScrollContainer, .sidebar-content, .workspace-body, .modal-body
+)::-webkit-scrollbar-track {
+  background: transparent;
+}
