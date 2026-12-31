@@ -103,6 +103,16 @@ export default {
       headers.delete("Host");
       headers.delete("Content-Length");
 
+      if (url.pathname === "/call/predict" && request.method === "POST") {
+        const internalSecret = env.RAINBOW_BACKEND_SHARED_SECRET;
+        if (typeof internalSecret !== "string" || internalSecret.length < 32) {
+          return json({ error: "Backend request authentication is not configured." }, 503, cors);
+        }
+        // Never trust or forward a credential supplied by the browser.
+        headers.delete("X-Rainbow-Internal-Auth");
+        headers.set("X-Rainbow-Internal-Auth", internalSecret);
+      }
+
       const upstreamRequest = new Request(upstream.toString(), {
         method: request.method,
         headers,
