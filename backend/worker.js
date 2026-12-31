@@ -34,7 +34,7 @@ function validatePublicSourceUrl(raw) {
   let url;
   try { url = new URL(String(raw || "")); } catch { throw new Error("Each evidence link must be a valid public HTTPS URL."); }
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  const blockedHost = !host || host === "localhost" || host.endsWith(".localhost") ||
+  const blockedHost = !host || host === "localhost" || host === "holy-mode-e139.herish-kondeti.workers.dev" || host.endsWith(".localhost") ||
     host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".test") ||
     host.endsWith(".invalid") || host.endsWith(".example") || host.endsWith(".nip.io") || host.endsWith(".sslip.io") || host.endsWith(".localtest.me") || !host.includes(".") ||
     /^\d+(?:\.\d+){3}$/.test(host) || host.includes(":");
@@ -130,7 +130,7 @@ async function retrieveEvidenceSource(rawUrl, index) {
 
     if (url.pathname === "/_admin/backend-url") {
       if (request.method !== "PUT") return json({ error: "Method not allowed" }, 405, cors);
-      const expected = env.BACKEND_UPDATE_TOKEN;
+      const expected = env.RAINBOW_BACKEND_UPDATE_TOKEN || env.BACKEND_UPDATE_TOKEN;
       const supplied = request.headers.get("Authorization") || "";
       if (!expected) return json({ error: "Backend update authentication is not configured." }, 503, cors);
       if (!safeEqual(supplied, "Bearer " + expected)) return json({ error: "Unauthorized" }, 401, cors);
