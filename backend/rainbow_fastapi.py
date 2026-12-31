@@ -12,6 +12,7 @@ import binascii
 import io
 import os
 import re
+import hmac
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +32,75 @@ ALLOWED_ORIGINS = [
     ).split(",") if x.strip()
 ]
 
+MAX_REQUEST_BYTES = int(os.getenv("RAINBOW_MAX_REQUEST_BYTES", str(56 * 1024 * 1024)))
+INTERNAL_AUTH_HEADER = b"x-rainbow-internal-auth"
+
+
+class InferenceSecurityMiddleware:
+    """Authenticate and bound direct tunnel requests before FastAPI parses JSON."""
+
+    def __init__(self, inner_app):
+        self.inner_app = inner_app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") != "http" or scope.get("path") != "/call/predict" or scope.get("method") != "POST":
+            await self.inner_app(scope, receive, send)
+            return
+
+        expected = os.getenv("RAINBOW_BACKEND_SHARED_SECRET", "")
+        supplied = dict(scope.get("headers", [])).get(INTERNAL_AUTH_HEADER, b"").decode("latin-1")
+        if len(expected) < 32:
+            payload = b'{"detail":"Backend request authentication is not configured."}'
+            await send({"type": "http.response.start", "status": 503, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(payload)).encode())]})
+            await send({"type": "http.response.body", "body": payload})
+            return
+        if not hmac.compare_digest(supplied, expected):
+            payload = b'{"detail":"Unauthorized"}'
+            await send({"type": "http.response.start", "status": 401, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(payload)).encode())]})
+            await send({"type": "http.response.body", "body": payload})
+            return
+
+        raw_length = dict(scope.get("headers", [])).get(b"content-length", b"0")
+        try:
+            if int(raw_length or b"0") > MAX_REQUEST_BYTES:
+                raise ValueError("too large")
+        except ValueError:
+            payload = b'{"detail":"Request body exceeds the gateway limit."}'
+            await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(payload)).encode())]})
+            await send({"type": "http.response.body", "body": payload})
+            return
+
+        # Bound chunked requests too. Buffer no more than the configured maximum,
+        # then replay the bounded body to FastAPI's normal request parser.
+        body = bytearray()
+        more_body = True
+        while more_body:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            if message["type"] != "http.request":
+                continue
+            body.extend(message.get("body", b""))
+            if len(body) > MAX_REQUEST_BYTES:
+                payload = b'{"detail":"Request body exceeds the gateway limit."}'
+                await send({"type": "http.response.start", "status": 413, "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(payload)).encode())]})
+                await send({"type": "http.response.body", "body": payload})
+                return
+            more_body = message.get("more_body", False)
+
+        replayed = False
+        async def replay_receive():
+            nonlocal replayed
+            if not replayed:
+                replayed = True
+                return {"type": "http.request", "body": bytes(body), "more_body": False}
+            return {"type": "http.request", "body": b"", "more_body": False}
+
+        await self.inner_app(scope, replay_receive, send)
+
+
 app = FastAPI(title="Rainbow AI Gateway", version="2.0.1")
+app.add_middleware(InferenceSecurityMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
