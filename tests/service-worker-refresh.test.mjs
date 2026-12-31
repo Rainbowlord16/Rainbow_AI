@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 const serviceWorker = await readFile(new URL("../sw.js", import.meta.url), "utf8");
 
 test("service worker cache version advances when shell refresh behavior changes", () => {
-  assert.match(serviceWorker, /rainbow-ai-shell-v99/);
+  assert.match(serviceWorker, /rainbow-ai-shell-v102/);
 });
 
 test("a version query alone activates the explicit fresh-shell path", () => {
