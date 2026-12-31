@@ -3,13 +3,19 @@
  */
 /* A subtle but clearly visible spectrum edge, shared by every theme.
    #sidebar follows #sidebarBackdrop inside #appShell, so it is not a direct child. */
+/* Non-Prism themes use their own semantic border colour. The rainbow spectrum
+   is a Rainbow Pro brand treatment only, never a shared theme decoration. */
 #appShell #sidebar.sidebar {
+  border: 1px solid var(--border-subtle, rgba(127,127,127,.24)) !important;
+  border-radius: 22px !important;
+  background: var(--bg-sidebar, var(--bg-app, #000)) !important;
+}
+
+html[data-theme="prism"] #appShell #sidebar.sidebar {
   border: 1px solid transparent !important;
   border-radius: 22px !important;
-  /* The interior is a single opaque theme surface. The spectrum is painted
-     only in the border-box layer, never as an ambient fill over the panel. */
   background:
-    linear-gradient(var(--sidebar-spectrum-fill, var(--bg-sidebar, var(--bg-app, #000))), var(--sidebar-spectrum-fill, var(--bg-sidebar, var(--bg-app, #000)))) padding-box,
+    linear-gradient(var(--sidebar-spectrum-fill, var(--bg-sidebar, #000)), var(--sidebar-spectrum-fill, var(--bg-sidebar, #000))) padding-box,
     linear-gradient(135deg,
       color-mix(in srgb, var(--rainbow-red, #ff526b) 28%, transparent) 0%,
       color-mix(in srgb, var(--rainbow-orange, #ffad45) 28%, transparent) 18%,
