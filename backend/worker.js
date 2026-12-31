@@ -36,7 +36,7 @@ function validatePublicSourceUrl(raw) {
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
   const blockedHost = !host || host === "localhost" || host.endsWith(".localhost") ||
     host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".test") ||
-    host.endsWith(".invalid") || host.endsWith(".example") || !host.includes(".") ||
+    host.endsWith(".invalid") || host.endsWith(".example") || host.endsWith(".nip.io") || host.endsWith(".sslip.io") || host.endsWith(".localtest.me") || !host.includes(".") ||
     /^\d+(?:\.\d+){3}$/.test(host) || host.includes(":");
   if (url.protocol !== "https:" || blockedHost || url.username || url.password ||
       (url.port && url.port !== "443") || url.hash) {
@@ -69,16 +69,12 @@ async function retrieveEvidenceSource(rawUrl, index) {
   let current = validatePublicSourceUrl(rawUrl);
   let response = null;
   for (let hop = 0; hop <= 3; hop++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
-    try {
-      response = await fetch(current.href, {
-        method: "GET",
-        redirect: "manual",
-        signal: controller.signal,
-        headers: { "Accept": "text/html, text/plain;q=0.9", "User-Agent": "RainbowTruthLens/1.0 (+https://rainbow-ai.pages.dev)" }
-      });
-    } finally { clearTimeout(timer); }
+    response = await fetch(current.href, {
+      method: "GET",
+      redirect: "manual",
+      signal: AbortSignal.timeout(12000),
+      headers: { "Accept": "text/html, text/plain;q=0.9", "User-Agent": "RainbowTruthLens/1.0 (+https://rainbow-ai.pages.dev)" }
+    });
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       if (hop === 3) throw new Error("Evidence page redirected too many times.");
       const location = response.headers.get("Location");
@@ -104,7 +100,7 @@ async function retrieveEvidenceSource(rawUrl, index) {
     let inTitle = false;
     const transformed = new HTMLRewriter()
       .on("script,style,noscript,svg,canvas,nav,footer,header,form,aside", { element(element) { element.remove(); } })
-      .on("title", { element() { inTitle = true; }, text(text) { if (inTitle) titleText += text.text; }, end() { inTitle = false; } })
+      .on("title", { text(text) { titleText += text.text; } })
       .on("body", { text(text) { if (chunks.join("").length < MAX_SOURCE_CHARS * 2) chunks.push(text.text); } })
       .transform(new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
     await transformed.text();
