@@ -84,11 +84,10 @@ export default {
       const declaredLength = Number(request.headers.get("Content-Length") || 0);
       const maxBodyBytes = 56 * 1024 * 1024;
       if (declaredLength > maxBodyBytes) return json({ error: "Request body exceeds the 56 MB gateway limit." }, 413, cors);
-      const bodyBytes = await request.arrayBuffer();
-      if (bodyBytes.byteLength > maxBodyBytes) return json({ error: "Request body exceeds the 56 MB gateway limit." }, 413, cors);
-      const safeHeaders = new Headers(request.headers);
-      safeHeaders.delete("Content-Length");
-      request = new Request(request.url, { method: request.method, headers: safeHeaders, body: bodyBytes });
+      // Keep the incoming JSON stream intact. Buffering a base64-encoded image
+      // payload here duplicates tens of megabytes in Worker memory. The FastAPI
+      // gateway independently enforces the same limit for streamed/chunked bodies.
+
     }
 
     const backendOrigin = await env.BACKEND_CONFIG.get("BACKEND_URL");
