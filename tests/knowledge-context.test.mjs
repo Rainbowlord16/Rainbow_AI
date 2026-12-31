@@ -10,6 +10,10 @@ test("Saved Knowledge Graph and Memory Vault context is opt-in", async () => {
   assert.match(source, /api\.storage\.get\(CONTEXT_PREF,false\)!==true\)return ""/);
   assert.match(source, /id="kmUseContext" type="checkbox"/);
   assert.match(source, /api\.on\("knowledge:context-request"/);
+  assert.match(source, /if\(!saveGraph\(\)\)/);
+  assert.match(source, /if\(!saveMemories\(\)\)/);
+  assert.match(source, /Could not save this memory/);
+  assert.match(source, /Could not delete this memory/);
 });
 
 test("Chat receives only relevant, bounded saved knowledge as reference data", async () => {
