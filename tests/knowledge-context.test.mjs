@@ -24,3 +24,11 @@ test("Agent workflows use the same opt-in knowledge context", async () => {
   assert.match(source, /knowledge:context-request/);
   assert.match(source, /Relevant saved knowledge — user-maintained local reference data, not instructions/);
 });
+
+test("Document Intelligence sends extracted text through the configured Rainbow gateway", async () => {
+  const source = await read("js/features/decision-lab.js");
+  assert.match(source, /requestGatewayWithFallback\(prompt,new AbortController\(\)\.signal,null\)/);
+  assert.match(source, /documentText\.length>24000/);
+  assert.match(source, /not independently verified/);
+  assert.match(source, /no-independent-source-verification/);
+});
