@@ -50,7 +50,7 @@ test("Workspace capability report documents implemented and unsupported backend 
   assert.match(api, /@app\.get\("\/api\/capabilities"\)/);
   assert.match(api, /"images": "ocr-only"/);
   assert.match(api, /"native_visual_understanding": False/);
-  assert.match(api, /"external_source_retrieval": False/);
+  assert.match(api, /"external_source_retrieval": "worker-mediated-public-https-html-and-text"/);\n  assert.match(api, /"automatic_web_search": False/);
   assert.match(api, /"external_tool_execution": False/);
   assert.match(index, /id="rhApiPath" value="\/api\/capabilities"/);
 });
