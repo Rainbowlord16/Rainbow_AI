@@ -52,3 +52,11 @@ test("Application and gateway identify the published Rainbow AI checkpoint consi
   assert.match(workspace, /model:"Rainbow-AI-12B-Unified"/);
   assert.match(backend, /RAINBOW_MODEL_NAME", "Rainbow-AI-12B-Unified"/);
 });
+
+test("Nova uses relevant uploaded documents and opted-in saved knowledge", async () => {
+  const source = await read("js/features/nova-learning-companion.js");
+  assert.match(source, /documents\?\.retrieve\?\.\(text\)/);
+  assert.match(source, /knowledge:context-request/);
+  assert.match(source, /Relevant user-provided document excerpts/);
+  assert.match(source, /Relevant saved knowledge/);
+});
