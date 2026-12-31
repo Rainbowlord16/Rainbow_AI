@@ -23,6 +23,8 @@ test("FastAPI authenticates inference before parsing and bounds direct tunnel bo
   assert.match(api, /MAX_REQUEST_BYTES/);
   assert.match(api, /body\.extend\(message\.get\("body", b""\)\)/);
   assert.match(api, /status": 413/);
+  assert.match(api, /@app\.get\("\/api\/health"\)/);
+  assert.match(api, /def workspace_health\(\):[\s\S]*return health\(\)/);
 });
 
 test("Colab launcher refuses to expose an unauthenticated inference tunnel", async () => {
