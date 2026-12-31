@@ -121,6 +121,19 @@ class PredictRequest(BaseModel):
     data: list[Any] = Field(min_length=1)
     attachments: list[Attachment] = Field(default_factory=list, max_length=8)
 
+class TruthLensSource(BaseModel):
+    id: str = Field(min_length=1, max_length=40)
+    url: str = Field(min_length=8, max_length=2048)
+    title: str = Field(default="", max_length=240)
+    content_type: str = Field(default="text/html", max_length=80)
+    text: str = Field(min_length=80, max_length=12000)
+
+
+class TruthLensRequest(BaseModel):
+    claim: str = Field(min_length=1, max_length=12000)
+    sources: list[TruthLensSource] = Field(min_length=1, max_length=5)
+
+
 def _safe_name(name: str) -> str:
     name = Path(name.replace("\\", "/")).name
     return re.sub(r"[^A-Za-z0-9._ ()-]", "_", name)[:160] or "attachment"
