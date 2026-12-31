@@ -213,9 +213,15 @@ test("macOS displays Command glyphs for shortcut hints", async () => {
   assert.equal(keyHint.textContent, "⌘K");
 });
 
+test("welcome logo renders directly without a surrounding badge box", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /<div class="welcome-hero">\s*<img[^>]+class="welcome-logo-image"[^>]+aria-hidden="true"\s*\/>/);
+  assert.doesNotMatch(html, /welcome-prism-badge/);
+});
+
 test("service worker precaches every platform asset", async () => {
   const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /rainbow-ai-shell-v100/);
+  assert.match(sw, /rainbow-ai-shell-v101/);
   assert.match(sw, /\.\/css\/platform\/ios-ipados\.css/);
   assert.match(sw, /\.\/css\/platform\/macos\.css/);
   assert.match(sw, /\.\/css\/platform\/android\.css/);
